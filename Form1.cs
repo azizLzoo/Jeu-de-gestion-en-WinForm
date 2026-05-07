@@ -13,6 +13,7 @@ namespace ProjetStargate
 {
     public partial class Form1 : Form
     {
+        SQLiteConnection cx;
         public Form1()
         {
             InitializeComponent();
@@ -20,7 +21,8 @@ namespace ProjetStargate
 
         private void Form1_Load(object sender, EventArgs e)
         {
-
+            MessageBox.Show(Connexion.Connec.State.ToString());
+            //MesDatas.DsGlobal();
         }
     }
 }
