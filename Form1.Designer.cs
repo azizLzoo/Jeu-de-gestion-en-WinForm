@@ -46,7 +46,7 @@
             // 
             // button2
             // 
-            this.button2.Location = new System.Drawing.Point(659, 238);
+            this.button2.Location = new System.Drawing.Point(257, 0);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(187, 65);
             this.button2.TabIndex = 1;
@@ -55,7 +55,7 @@
             // 
             // btnTableau
             // 
-            this.btnTableau.Location = new System.Drawing.Point(337, 338);
+            this.btnTableau.Location = new System.Drawing.Point(441, 0);
             this.btnTableau.Name = "btnTableau";
             this.btnTableau.Size = new System.Drawing.Size(210, 97);
             this.btnTableau.TabIndex = 2;
@@ -64,7 +64,7 @@
             // 
             // button4
             // 
-            this.button4.Location = new System.Drawing.Point(162, 250);
+            this.button4.Location = new System.Drawing.Point(648, 0);
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(187, 65);
             this.button4.TabIndex = 3;
@@ -73,7 +73,7 @@
             // 
             // button5
             // 
-            this.button5.Location = new System.Drawing.Point(932, 338);
+            this.button5.Location = new System.Drawing.Point(831, 0);
             this.button5.Name = "button5";
             this.button5.Size = new System.Drawing.Size(206, 65);
             this.button5.TabIndex = 4;
