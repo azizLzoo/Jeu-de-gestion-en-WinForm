@@ -44,6 +44,7 @@
             this.btnMission.TabIndex = 0;
             this.btnMission.Text = "Nouvelle mission";
             this.btnMission.UseVisualStyleBackColor = true;
+            this.btnMission.Click += new System.EventHandler(this.btnMission_Click);
             // 
             // btnInfo
             // 
