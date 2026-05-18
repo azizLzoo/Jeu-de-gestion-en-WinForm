@@ -1,0 +1,17 @@
+C:\Users\zyach\source\repos\ProjetStargate\bin\Debug\ProjetStargate.exe.config
+C:\Users\zyach\source\repos\ProjetStargate\bin\Debug\ProjetStargate.exe
+C:\Users\zyach\source\repos\ProjetStargate\bin\Debug\ProjetStargate.pdb
+C:\Users\zyach\source\repos\ProjetStargate\bin\Debug\BCrypt.Net-Core.dll
+C:\Users\zyach\source\repos\ProjetStargate\bin\Debug\System.Data.SQLite.dll
+C:\Users\zyach\source\repos\ProjetStargate\bin\Debug\BCrypt.Net-Core.pdb
+C:\Users\zyach\source\repos\ProjetStargate\bin\Debug\System.Data.SQLite.xml
+C:\Users\zyach\source\repos\ProjetStargate\obj\Debug\ProjetStargate.csproj.AssemblyReference.cache
+C:\Users\zyach\source\repos\ProjetStargate\obj\Debug\ProjetStargate.Form1.resources
+C:\Users\zyach\source\repos\ProjetStargate\obj\Debug\ProjetStargate.Properties.Resources.resources
+C:\Users\zyach\source\repos\ProjetStargate\obj\Debug\ProjetStargate.csproj.GenerateResource.cache
+C:\Users\zyach\source\repos\ProjetStargate\obj\Debug\ProjetStargate.csproj.CoreCompileInputs.cache
+C:\Users\zyach\source\repos\ProjetStargate\obj\Debug\ProjetSt.BAC89F60.Up2Date
+C:\Users\zyach\source\repos\ProjetStargate\obj\Debug\ProjetStargate.exe
+C:\Users\zyach\source\repos\ProjetStargate\obj\Debug\ProjetStargate.pdb
+C:\Users\zyach\source\repos\ProjetStargate\obj\Debug\ProjetStargate.Form3.resources
+C:\Users\zyach\source\repos\ProjetStargate\obj\Debug\ProjetStargate.NouvelleMission.resources
