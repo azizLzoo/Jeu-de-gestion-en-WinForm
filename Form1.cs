@@ -29,6 +29,11 @@ namespace ProjetStargate
         {
             Form3 authentification = new Form3();
             authentification.ShowDialog();
+            if (authentification.DialogResult == DialogResult.OK)
+            {
+                NouvelleMission mission = new NouvelleMission();
+                mission.ShowDialog();
+            }
         }
     }
 }

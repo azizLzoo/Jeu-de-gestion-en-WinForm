@@ -32,8 +32,8 @@
             this.btnInfo = new System.Windows.Forms.Button();
             this.btnTableau = new System.Windows.Forms.Button();
             this.btnRace = new System.Windows.Forms.Button();
-            this.checkBox1 = new System.Windows.Forms.CheckBox();
-            this.checkBox2 = new System.Windows.Forms.CheckBox();
+            this.cboAllie = new System.Windows.Forms.CheckBox();
+            this.cboEnnemi = new System.Windows.Forms.CheckBox();
             this.SuspendLayout();
             // 
             // btnMission
@@ -73,33 +73,34 @@
             this.btnRace.Text = "Découverte des races";
             this.btnRace.UseVisualStyleBackColor = true;
             // 
-            // checkBox1
+            // cboAllie
             // 
-            this.checkBox1.AutoSize = true;
-            this.checkBox1.Location = new System.Drawing.Point(914, 0);
-            this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Size = new System.Drawing.Size(150, 29);
-            this.checkBox1.TabIndex = 4;
-            this.checkBox1.Text = "checkBox1";
-            this.checkBox1.UseVisualStyleBackColor = true;
+            this.cboAllie.AutoSize = true;
+            this.cboAllie.Location = new System.Drawing.Point(914, 0);
+            this.cboAllie.Name = "cboAllie";
+            this.cboAllie.Size = new System.Drawing.Size(161, 29);
+            this.cboAllie.TabIndex = 4;
+            this.cboAllie.Text = "Races alliés";
+            this.cboAllie.UseVisualStyleBackColor = true;
             // 
-            // checkBox2
+            // cboEnnemi
             // 
-            this.checkBox2.AutoSize = true;
-            this.checkBox2.Location = new System.Drawing.Point(914, 36);
-            this.checkBox2.Name = "checkBox2";
-            this.checkBox2.Size = new System.Drawing.Size(150, 29);
-            this.checkBox2.TabIndex = 5;
-            this.checkBox2.Text = "checkBox2";
-            this.checkBox2.UseVisualStyleBackColor = true;
+            this.cboEnnemi.AutoSize = true;
+            this.cboEnnemi.Location = new System.Drawing.Point(914, 36);
+            this.cboEnnemi.Name = "cboEnnemi";
+            this.cboEnnemi.Size = new System.Drawing.Size(192, 29);
+            this.cboEnnemi.TabIndex = 5;
+            this.cboEnnemi.Text = "Races ennemis";
+            this.cboEnnemi.UseVisualStyleBackColor = true;
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(1124, 696);
-            this.Controls.Add(this.checkBox2);
-            this.Controls.Add(this.checkBox1);
+            this.Controls.Add(this.cboEnnemi);
+            this.Controls.Add(this.cboAllie);
             this.Controls.Add(this.btnRace);
             this.Controls.Add(this.btnTableau);
             this.Controls.Add(this.btnInfo);
@@ -118,8 +119,8 @@
         private System.Windows.Forms.Button btnInfo;
         private System.Windows.Forms.Button btnTableau;
         private System.Windows.Forms.Button btnRace;
-        private System.Windows.Forms.CheckBox checkBox1;
-        private System.Windows.Forms.CheckBox checkBox2;
+        private System.Windows.Forms.CheckBox cboAllie;
+        private System.Windows.Forms.CheckBox cboEnnemi;
     }
 }
 
