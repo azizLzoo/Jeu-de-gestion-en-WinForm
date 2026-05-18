@@ -16,12 +16,13 @@ namespace ProjetStargate
         public Form3()
         {
             InitializeComponent();
-            txtLogin.Focus();
+            
 
         }
 
         private void Form3_Load(object sender, EventArgs e)
         {
+            txtLogin.Select();
         }
 
         private void btnValider_Click(object sender, EventArgs e)
@@ -48,7 +49,7 @@ namespace ProjetStargate
                         }
                         else
                         {
-                            MessageBox.Show("Accès refusé", "Authentification");
+                            MessageBox.Show("Accès refusé.\nLe mot de passe ne corespond pas.", "Authentification");
                         }
                     }
                     else
@@ -64,6 +65,14 @@ namespace ProjetStargate
             else
             {
                 MessageBox.Show("Saisissez un login");
+            }
+        }
+
+        private void txtLogin_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if(e.KeyChar == 13)
+            {
+                txtMdp.Focus();
             }
         }
     }
