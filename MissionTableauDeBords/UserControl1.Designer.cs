@@ -80,9 +80,9 @@
             this.lblBudget.AutoSize = true;
             this.lblBudget.Location = new System.Drawing.Point(482, 135);
             this.lblBudget.Name = "lblBudget";
-            this.lblBudget.Size = new System.Drawing.Size(98, 25);
+            this.lblBudget.Size = new System.Drawing.Size(110, 25);
             this.lblBudget.TabIndex = 4;
-            this.lblBudget.Text = "Budget : ";
+            this.lblBudget.Text = "Budget   : ";
             // 
             // lblChef
             // 
