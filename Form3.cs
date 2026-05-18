@@ -16,11 +16,12 @@ namespace ProjetStargate
         public Form3()
         {
             InitializeComponent();
+            txtLogin.Focus();
+
         }
 
         private void Form3_Load(object sender, EventArgs e)
         {
-
         }
 
         private void btnValider_Click(object sender, EventArgs e)
@@ -42,6 +43,8 @@ namespace ProjetStargate
                         if (valide)
                         {
                             MessageBox.Show("Accès autorisé", "Authentification");
+                            this.DialogResult = DialogResult.OK;
+                            this.Close();
                         }
                         else
                         {

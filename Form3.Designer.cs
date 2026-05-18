@@ -29,12 +29,12 @@
         private void InitializeComponent()
         {
             this.grpAuthentification = new System.Windows.Forms.GroupBox();
-            this.lblAccesRestreint = new System.Windows.Forms.Label();
-            this.lblLogin = new System.Windows.Forms.Label();
-            this.lblMdp = new System.Windows.Forms.Label();
-            this.txtMdp = new System.Windows.Forms.TextBox();
-            this.txtLogin = new System.Windows.Forms.TextBox();
             this.btnValider = new System.Windows.Forms.Button();
+            this.txtLogin = new System.Windows.Forms.TextBox();
+            this.txtMdp = new System.Windows.Forms.TextBox();
+            this.lblMdp = new System.Windows.Forms.Label();
+            this.lblLogin = new System.Windows.Forms.Label();
+            this.lblAccesRestreint = new System.Windows.Forms.Label();
             this.grpAuthentification.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -46,70 +46,76 @@
             this.grpAuthentification.Controls.Add(this.lblMdp);
             this.grpAuthentification.Controls.Add(this.lblLogin);
             this.grpAuthentification.Controls.Add(this.lblAccesRestreint);
-            this.grpAuthentification.Location = new System.Drawing.Point(50, 23);
+            this.grpAuthentification.Location = new System.Drawing.Point(40, 41);
             this.grpAuthentification.Name = "grpAuthentification";
-            this.grpAuthentification.Size = new System.Drawing.Size(689, 404);
+            this.grpAuthentification.Size = new System.Drawing.Size(935, 339);
             this.grpAuthentification.TabIndex = 0;
             this.grpAuthentification.TabStop = false;
             this.grpAuthentification.Text = "Authentification";
             // 
-            // lblAccesRestreint
+            // btnValider
             // 
-            this.lblAccesRestreint.AutoSize = true;
-            this.lblAccesRestreint.ForeColor = System.Drawing.Color.Red;
-            this.lblAccesRestreint.Location = new System.Drawing.Point(238, 50);
-            this.lblAccesRestreint.Name = "lblAccesRestreint";
-            this.lblAccesRestreint.Size = new System.Drawing.Size(163, 25);
-            this.lblAccesRestreint.TabIndex = 0;
-            this.lblAccesRestreint.Text = "Accès Restreint";
+            this.btnValider.Location = new System.Drawing.Point(715, 250);
+            this.btnValider.Name = "btnValider";
+            this.btnValider.Size = new System.Drawing.Size(193, 48);
+            this.btnValider.TabIndex = 5;
+            this.btnValider.Text = "Se connecter";
+            this.btnValider.UseVisualStyleBackColor = true;
+            this.btnValider.Click += new System.EventHandler(this.btnValider_Click);
             // 
-            // lblLogin
+            // txtLogin
             // 
-            this.lblLogin.AutoSize = true;
-            this.lblLogin.Location = new System.Drawing.Point(57, 142);
-            this.lblLogin.Name = "lblLogin";
-            this.lblLogin.Size = new System.Drawing.Size(77, 25);
-            this.lblLogin.TabIndex = 1;
-            this.lblLogin.Text = "Login :";
+            this.txtLogin.Location = new System.Drawing.Point(252, 146);
+            this.txtLogin.Multiline = true;
+            this.txtLogin.Name = "txtLogin";
+            this.txtLogin.Size = new System.Drawing.Size(251, 48);
+            this.txtLogin.TabIndex = 4;
+            // 
+            // txtMdp
+            // 
+            this.txtMdp.Location = new System.Drawing.Point(252, 250);
+            this.txtMdp.Multiline = true;
+            this.txtMdp.Name = "txtMdp";
+            this.txtMdp.Size = new System.Drawing.Size(251, 48);
+            this.txtMdp.TabIndex = 3;
+            this.txtMdp.UseSystemPasswordChar = true;
             // 
             // lblMdp
             // 
             this.lblMdp.AutoSize = true;
-            this.lblMdp.Location = new System.Drawing.Point(57, 224);
+            this.lblMdp.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblMdp.Location = new System.Drawing.Point(246, 206);
             this.lblMdp.Name = "lblMdp";
-            this.lblMdp.Size = new System.Drawing.Size(154, 25);
+            this.lblMdp.Size = new System.Drawing.Size(191, 31);
             this.lblMdp.TabIndex = 2;
             this.lblMdp.Text = "Mot de passe :";
             // 
-            // txtMdp
+            // lblLogin
             // 
-            this.txtMdp.Location = new System.Drawing.Point(243, 221);
-            this.txtMdp.Name = "txtMdp";
-            this.txtMdp.Size = new System.Drawing.Size(251, 31);
-            this.txtMdp.TabIndex = 3;
+            this.lblLogin.AutoSize = true;
+            this.lblLogin.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblLogin.Location = new System.Drawing.Point(246, 100);
+            this.lblLogin.Name = "lblLogin";
+            this.lblLogin.Size = new System.Drawing.Size(95, 31);
+            this.lblLogin.TabIndex = 1;
+            this.lblLogin.Text = "Login :";
             // 
-            // txtLogin
+            // lblAccesRestreint
             // 
-            this.txtLogin.Location = new System.Drawing.Point(243, 139);
-            this.txtLogin.Name = "txtLogin";
-            this.txtLogin.Size = new System.Drawing.Size(251, 31);
-            this.txtLogin.TabIndex = 4;
-            // 
-            // btnValider
-            // 
-            this.btnValider.Location = new System.Drawing.Point(495, 348);
-            this.btnValider.Name = "btnValider";
-            this.btnValider.Size = new System.Drawing.Size(134, 50);
-            this.btnValider.TabIndex = 5;
-            this.btnValider.Text = "Valider";
-            this.btnValider.UseVisualStyleBackColor = true;
-            this.btnValider.Click += new System.EventHandler(this.btnValider_Click);
+            this.lblAccesRestreint.AutoSize = true;
+            this.lblAccesRestreint.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblAccesRestreint.ForeColor = System.Drawing.Color.Red;
+            this.lblAccesRestreint.Location = new System.Drawing.Point(295, 27);
+            this.lblAccesRestreint.Name = "lblAccesRestreint";
+            this.lblAccesRestreint.Size = new System.Drawing.Size(360, 55);
+            this.lblAccesRestreint.TabIndex = 0;
+            this.lblAccesRestreint.Text = "Accès Restreint";
             // 
             // Form3
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(1011, 429);
             this.Controls.Add(this.grpAuthentification);
             this.Name = "Form3";
             this.Text = "Form3";

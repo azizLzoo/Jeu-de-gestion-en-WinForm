@@ -68,6 +68,12 @@
       <DependentUpon>Form3.cs</DependentUpon>
     </Compile>
     <Compile Include="mesDatas.cs" />
+    <Compile Include="NouvelleMission.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="NouvelleMission.Designer.cs">
+      <DependentUpon>NouvelleMission.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Form1.resx">
@@ -75,6 +81,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Form3.resx">
       <DependentUpon>Form3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="NouvelleMission.resx">
+      <DependentUpon>NouvelleMission.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
