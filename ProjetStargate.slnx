@@ -1,4 +1,4 @@
 <Solution>
-  <Project Path="../MissionTableauDeBords/MissionTableauDeBords.csproj" Id="a94a01bf-bf49-4ba9-9e09-d2f30588c828" />
+  <Project Path="MissionTableauDeBords/MissionTableauDeBords.csproj" Id="a94a01bf-bf49-4ba9-9e09-d2f30588c828" />
   <Project Path="ProjetStargate.csproj" Id="368d2bf0-51f9-46cc-8d07-1ac0e4d5fe72" />
 </Solution>
