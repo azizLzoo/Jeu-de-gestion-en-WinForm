@@ -99,7 +99,7 @@
             // picLoupe
             // 
             this.picLoupe.BackColor = System.Drawing.Color.Transparent;
-            this.picLoupe.BackgroundImage = global::MissionTableauDeBords.Properties.Resources.loupe1;
+            this.picLoupe.BackgroundImage = global::MissionTableauDeBords.Properties.Resources.loupe;
             this.picLoupe.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.picLoupe.Cursor = System.Windows.Forms.Cursors.Hand;
             this.picLoupe.Location = new System.Drawing.Point(913, 57);
