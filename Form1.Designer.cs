@@ -139,7 +139,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.BackgroundImage = global::ProjetStargate.Properties.Resources.cockpit1;
+            this.BackgroundImage = global::ProjetStargate.Properties.Resources.cockpit;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.ClientSize = new System.Drawing.Size(1447, 825);
             this.Controls.Add(this.userControl11);
