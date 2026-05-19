@@ -21,8 +21,19 @@ namespace ProjetStargate
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            MessageBox.Show(Connexion.Connec.State.ToString());
-            
+            string sqlNbMission = "SELECT COUNT(*) FROM Mission";
+            int nbMission;
+            string sql = "SELECT nomPlanete || '-' || numero AS nom, ";
+           /* try
+            {
+                SQLiteCommand cmdNb = new SQLiteCommand(sqlNbMission, Connexion.Connec);
+                nbMission = Convert.ToInt32(cmdNb.ExecuteScalar());
+                for(int i=0; i<nbMission; i++)
+                {
+
+                }
+
+            }*/
         }
 
         private void btnMission_Click(object sender, EventArgs e)

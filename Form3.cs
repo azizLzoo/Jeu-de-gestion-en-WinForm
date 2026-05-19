@@ -72,6 +72,7 @@ namespace ProjetStargate
         {
             if(e.KeyChar == 13)
             {
+                e.Handled = true;
                 txtMdp.Focus();
             }
         }

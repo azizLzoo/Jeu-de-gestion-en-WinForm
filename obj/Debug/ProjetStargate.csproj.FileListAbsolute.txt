@@ -32,3 +32,6 @@ C:\Users\zyach\source\repos\sae-stargate\obj\Debug\ProjetStargate.csproj.CoreCom
 C:\Users\zyach\source\repos\sae-stargate\obj\Debug\ProjetSt.BAC89F60.Up2Date
 C:\Users\zyach\source\repos\sae-stargate\obj\Debug\ProjetStargate.exe
 C:\Users\zyach\source\repos\sae-stargate\obj\Debug\ProjetStargate.pdb
+C:\Users\zyach\source\repos\ProjetStargate\obj\Debug\ProjetStargate.parametreNouvelleMission.resources
+C:\Users\zyach\source\repos\ProjetStargate\bin\Debug\MissionTableauDeBords.dll
+C:\Users\zyach\source\repos\ProjetStargate\bin\Debug\MissionTableauDeBords.pdb
