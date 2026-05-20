@@ -38,6 +38,12 @@ namespace ProjetStargate
 
         private void btnMission_Click(object sender, EventArgs e)
         {
+            btnTableau.Height = 45;
+            btnInfo.Height = 45;
+            btnRace.Height = 45;
+            btnMission.Height = 65;
+
+
             Form3 authentification = new Form3();
             authentification.ShowDialog();
             if (authentification.DialogResult == DialogResult.OK)
@@ -49,12 +55,56 @@ namespace ProjetStargate
 
         private void btnInfo_Click(object sender, EventArgs e)
         {
+            btnTableau.Height = 45;
+            btnInfo.Height = 65;
+            btnRace.Height = 45;
+            btnMission.Height = 45;
 
             userControl11.Visible = false;
-            grpBox67.Visible = true;
+            pnlPlanete.Visible = true;
+            pnlPlanete.Controls.Clear();
 
+            // Charger les planètes depuis la base de données
+            string sql = "SELECT nom, temperature, gravite, databazON FROM Planete";
+            SQLiteDataAdapter da = new SQLiteDataAdapter(sql, Connexion.Connec);
 
+            if (MesDatas.DsGlobal.Tables.Contains("Planete"))
+                MesDatas.DsGlobal.Tables["Planete"].Clear();
+
+            da.Fill(MesDatas.DsGlobal, "Planete");
+            Connexion.FermerConnexion();
+
+            // Créer un UC par planète et l'ajouter dans le groupbox
+            int x = 10;
+            int y = 20;
+            foreach (DataRow row in MesDatas.DsGlobal.Tables["Planete"].Rows)
+            {
+                string nom = row["nom"].ToString();
+
+                double temperature = row["temperature"] != DBNull.Value ?
+                    Convert.ToDouble(row["temperature"]) : 0;
+
+                double gravite = row["gravite"] != DBNull.Value ?
+                    Convert.ToDouble(row["gravite"]) : 0;
+
+                int databaz = row["databazON"] != DBNull.Value ?
+                    Convert.ToInt32(row["databazON"]) : 0;
+
+                UcPlanete uc = new UcPlanete(nom, temperature, gravite, databaz);
+                uc.Location = new System.Drawing.Point(x, y);
+                pnlPlanete.Controls.Add(uc);
+
+                x += 10000;
+                if (x > pnlPlanete.Width - 130)
+                {
+                    x = 10;
+                    y += 130;
+                }
+            }
         }
+
+
+            
 
         private void userControl11_Load(object sender, EventArgs e)
         {
@@ -68,14 +118,25 @@ namespace ProjetStargate
 
         private void btnRace_Click(object sender, EventArgs e)
         {
+            btnTableau.Height = 45;
+            btnInfo.Height = 45;
+            btnRace.Height = 65;
+            btnMission.Height = 45;
+
             userControl11.Visible = false;
-            grpBox67.Visible = false;
+            pnlPlanete.Visible = false;
         }
 
         private void btnTableau_Click(object sender, EventArgs e)
         {
+            btnTableau.Height = 65;
+            btnInfo.Height = 45;
+            btnRace.Height = 45;
+            btnMission.Height = 45;
+            
+
             userControl11.Visible = true;
-            grpBox67.Visible = false;
+            pnlPlanete.Visible = false;
         }
 
         private void pictureBox1_Click(object sender, EventArgs e)
