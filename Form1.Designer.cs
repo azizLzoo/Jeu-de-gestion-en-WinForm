@@ -35,6 +35,9 @@
             this.cboAllie = new System.Windows.Forms.CheckBox();
             this.cboEnnemi = new System.Windows.Forms.CheckBox();
             this.userControl11 = new MissionTableauDeBords.UserControl1();
+            this.grpBox67 = new System.Windows.Forms.GroupBox();
+            this.ucPlanete1 = new ProjetStargate.UcPlanete();
+            this.grpBox67.SuspendLayout();
             this.SuspendLayout();
             // 
             // btnMission
@@ -46,8 +49,9 @@
             this.btnMission.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnMission.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(246)))), ((int)(((byte)(255)))));
             this.btnMission.Location = new System.Drawing.Point(0, 0);
+            this.btnMission.Margin = new System.Windows.Forms.Padding(2);
             this.btnMission.Name = "btnMission";
-            this.btnMission.Size = new System.Drawing.Size(345, 65);
+            this.btnMission.Size = new System.Drawing.Size(230, 42);
             this.btnMission.TabIndex = 0;
             this.btnMission.Text = "Nouvelle mission";
             this.btnMission.UseVisualStyleBackColor = false;
@@ -61,12 +65,14 @@
             this.btnInfo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnInfo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(246)))), ((int)(((byte)(255)))));
-            this.btnInfo.Location = new System.Drawing.Point(346, 0);
+            this.btnInfo.Location = new System.Drawing.Point(231, 0);
+            this.btnInfo.Margin = new System.Windows.Forms.Padding(2);
             this.btnInfo.Name = "btnInfo";
-            this.btnInfo.Size = new System.Drawing.Size(203, 65);
+            this.btnInfo.Size = new System.Drawing.Size(135, 42);
             this.btnInfo.TabIndex = 1;
             this.btnInfo.Text = "Infos planètes";
             this.btnInfo.UseVisualStyleBackColor = false;
+            this.btnInfo.Click += new System.EventHandler(this.btnInfo_Click);
             // 
             // btnTableau
             // 
@@ -76,12 +82,14 @@
             this.btnTableau.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnTableau.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnTableau.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(246)))), ((int)(((byte)(255)))));
-            this.btnTableau.Location = new System.Drawing.Point(549, 0);
+            this.btnTableau.Location = new System.Drawing.Point(366, 0);
+            this.btnTableau.Margin = new System.Windows.Forms.Padding(2);
             this.btnTableau.Name = "btnTableau";
-            this.btnTableau.Size = new System.Drawing.Size(433, 102);
+            this.btnTableau.Size = new System.Drawing.Size(289, 65);
             this.btnTableau.TabIndex = 2;
             this.btnTableau.Text = "Tableau de bord";
             this.btnTableau.UseVisualStyleBackColor = false;
+            this.btnTableau.Click += new System.EventHandler(this.btnTableau_Click);
             // 
             // btnRace
             // 
@@ -91,12 +99,14 @@
             this.btnRace.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRace.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnRace.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(246)))), ((int)(((byte)(255)))));
-            this.btnRace.Location = new System.Drawing.Point(982, 0);
+            this.btnRace.Location = new System.Drawing.Point(655, 0);
+            this.btnRace.Margin = new System.Windows.Forms.Padding(2);
             this.btnRace.Name = "btnRace";
-            this.btnRace.Size = new System.Drawing.Size(465, 77);
+            this.btnRace.Size = new System.Drawing.Size(310, 49);
             this.btnRace.TabIndex = 3;
             this.btnRace.Text = "Découverte des races";
             this.btnRace.UseVisualStyleBackColor = false;
+            this.btnRace.Click += new System.EventHandler(this.btnRace_Click);
             // 
             // cboAllie
             // 
@@ -105,9 +115,10 @@
             this.cboAllie.Cursor = System.Windows.Forms.Cursors.Hand;
             this.cboAllie.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.075F);
             this.cboAllie.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(246)))), ((int)(((byte)(255)))));
-            this.cboAllie.Location = new System.Drawing.Point(988, 83);
+            this.cboAllie.Location = new System.Drawing.Point(659, 53);
+            this.cboAllie.Margin = new System.Windows.Forms.Padding(2);
             this.cboAllie.Name = "cboAllie";
-            this.cboAllie.Size = new System.Drawing.Size(193, 35);
+            this.cboAllie.Size = new System.Drawing.Size(123, 24);
             this.cboAllie.TabIndex = 4;
             this.cboAllie.Text = "Races alliés";
             this.cboAllie.UseVisualStyleBackColor = false;
@@ -119,9 +130,10 @@
             this.cboEnnemi.Cursor = System.Windows.Forms.Cursors.Hand;
             this.cboEnnemi.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.075F);
             this.cboEnnemi.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(246)))), ((int)(((byte)(255)))));
-            this.cboEnnemi.Location = new System.Drawing.Point(1213, 83);
+            this.cboEnnemi.Location = new System.Drawing.Point(809, 53);
+            this.cboEnnemi.Margin = new System.Windows.Forms.Padding(2);
             this.cboEnnemi.Name = "cboEnnemi";
-            this.cboEnnemi.Size = new System.Drawing.Size(233, 35);
+            this.cboEnnemi.Size = new System.Drawing.Size(147, 24);
             this.cboEnnemi.TabIndex = 5;
             this.cboEnnemi.Text = "Races ennemis";
             this.cboEnnemi.UseVisualStyleBackColor = false;
@@ -129,19 +141,42 @@
             // userControl11
             // 
             this.userControl11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(34)))));
-            this.userControl11.Location = new System.Drawing.Point(179, 161);
+            this.userControl11.Location = new System.Drawing.Point(128, 103);
+            this.userControl11.Margin = new System.Windows.Forms.Padding(1);
             this.userControl11.Name = "userControl11";
-            this.userControl11.Size = new System.Drawing.Size(1100, 209);
+            this.userControl11.Size = new System.Drawing.Size(724, 134);
             this.userControl11.TabIndex = 6;
+            this.userControl11.Load += new System.EventHandler(this.userControl11_Load);
+            // 
+            // grpBox67
+            // 
+            this.grpBox67.BackColor = System.Drawing.Color.Transparent;
+            this.grpBox67.Controls.Add(this.ucPlanete1);
+            this.grpBox67.Location = new System.Drawing.Point(26, 82);
+            this.grpBox67.Name = "grpBox67";
+            this.grpBox67.Size = new System.Drawing.Size(908, 439);
+            this.grpBox67.TabIndex = 7;
+            this.grpBox67.TabStop = false;
+            this.grpBox67.Visible = false;
+            this.grpBox67.Enter += new System.EventHandler(this.grpBox67_Enter);
+            // 
+            // ucPlanete1
+            // 
+            this.ucPlanete1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(34)))));
+            this.ucPlanete1.Location = new System.Drawing.Point(40, 54);
+            this.ucPlanete1.Name = "ucPlanete1";
+            this.ucPlanete1.Size = new System.Drawing.Size(123, 221);
+            this.ucPlanete1.TabIndex = 0;
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.BackgroundImage = global::ProjetStargate.Properties.Resources.cockpit;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-            this.ClientSize = new System.Drawing.Size(1447, 825);
+            this.ClientSize = new System.Drawing.Size(965, 528);
+            this.Controls.Add(this.grpBox67);
             this.Controls.Add(this.userControl11);
             this.Controls.Add(this.cboEnnemi);
             this.Controls.Add(this.cboAllie);
@@ -149,9 +184,11 @@
             this.Controls.Add(this.btnTableau);
             this.Controls.Add(this.btnInfo);
             this.Controls.Add(this.btnMission);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "Form1";
             this.Text = "Form1";
             this.Load += new System.EventHandler(this.Form1_Load);
+            this.grpBox67.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -166,6 +203,8 @@
         private System.Windows.Forms.CheckBox cboAllie;
         private System.Windows.Forms.CheckBox cboEnnemi;
         private MissionTableauDeBords.UserControl1 userControl11;
+        private System.Windows.Forms.GroupBox grpBox67;
+        private UcPlanete ucPlanete1;
     }
 }
 

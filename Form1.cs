@@ -46,5 +46,41 @@ namespace ProjetStargate
                 mission.ShowDialog();
             }
         }
+
+        private void btnInfo_Click(object sender, EventArgs e)
+        {
+
+            userControl11.Visible = false;
+            grpBox67.Visible = true;
+
+
+        }
+
+        private void userControl11_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void grpBox67_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnRace_Click(object sender, EventArgs e)
+        {
+            userControl11.Visible = false;
+            grpBox67.Visible = false;
+        }
+
+        private void btnTableau_Click(object sender, EventArgs e)
+        {
+            userControl11.Visible = true;
+            grpBox67.Visible = false;
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

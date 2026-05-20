@@ -123,6 +123,10 @@
       <Project>{A94A01BF-BF49-4BA9-9E09-D2F30588C828}</Project>
       <Name>MissionTableauDeBords</Name>
     </ProjectReference>
+    <ProjectReference Include="UcPlantete\UcPlantete.csproj">
+      <Project>{F5568445-C8B9-4B53-A0CC-A40C65017233}</Project>
+      <Name>UcPlantete</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="bin\Debug\cockpit.jpg" />
