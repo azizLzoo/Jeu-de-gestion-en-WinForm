@@ -44,7 +44,7 @@
             this.picPlanete.BackColor = System.Drawing.SystemColors.ControlDarkDark;
             this.picPlanete.Location = new System.Drawing.Point(20, 19);
             this.picPlanete.Name = "picPlanete";
-            this.picPlanete.Size = new System.Drawing.Size(80, 80);
+            this.picPlanete.Size = new System.Drawing.Size(90, 90);
             this.picPlanete.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picPlanete.TabIndex = 0;
             this.picPlanete.TabStop = false;
@@ -52,10 +52,11 @@
             // lblNom
             // 
             this.lblNom.AutoSize = true;
+            this.lblNom.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNom.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(184)))), ((int)(((byte)(212)))), ((int)(((byte)(227)))));
-            this.lblNom.Location = new System.Drawing.Point(10, 108);
+            this.lblNom.Location = new System.Drawing.Point(140, 20);
             this.lblNom.Name = "lblNom";
-            this.lblNom.Size = new System.Drawing.Size(36, 16);
+            this.lblNom.Size = new System.Drawing.Size(47, 20);
             this.lblNom.TabIndex = 1;
             this.lblNom.Text = "Nom";
             this.lblNom.Click += new System.EventHandler(this.label1_Click);
@@ -63,30 +64,33 @@
             // lblTemp
             // 
             this.lblTemp.AutoSize = true;
+            this.lblTemp.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTemp.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(184)))), ((int)(((byte)(212)))), ((int)(((byte)(227)))));
-            this.lblTemp.Location = new System.Drawing.Point(10, 129);
+            this.lblTemp.Location = new System.Drawing.Point(140, 41);
             this.lblTemp.Name = "lblTemp";
-            this.lblTemp.Size = new System.Drawing.Size(85, 16);
+            this.lblTemp.Size = new System.Drawing.Size(104, 20);
             this.lblTemp.TabIndex = 2;
             this.lblTemp.Text = "Température";
             // 
             // lblGravite
             // 
             this.lblGravite.AutoSize = true;
+            this.lblGravite.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblGravite.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(184)))), ((int)(((byte)(212)))), ((int)(((byte)(227)))));
-            this.lblGravite.Location = new System.Drawing.Point(10, 150);
+            this.lblGravite.Location = new System.Drawing.Point(140, 62);
             this.lblGravite.Name = "lblGravite";
-            this.lblGravite.Size = new System.Drawing.Size(50, 16);
+            this.lblGravite.Size = new System.Drawing.Size(63, 20);
             this.lblGravite.TabIndex = 3;
             this.lblGravite.Text = "Gravité";
             // 
             // lblDatabaz
             // 
             this.lblDatabaz.AutoSize = true;
+            this.lblDatabaz.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDatabaz.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(184)))), ((int)(((byte)(212)))), ((int)(((byte)(227)))));
-            this.lblDatabaz.Location = new System.Drawing.Point(10, 171);
+            this.lblDatabaz.Location = new System.Drawing.Point(140, 83);
             this.lblDatabaz.Name = "lblDatabaz";
-            this.lblDatabaz.Size = new System.Drawing.Size(58, 16);
+            this.lblDatabaz.Size = new System.Drawing.Size(72, 20);
             this.lblDatabaz.TabIndex = 4;
             this.lblDatabaz.Text = "Databaz";
             // 
@@ -95,7 +99,7 @@
             this.pictureBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(183)))), ((int)(((byte)(255)))));
             this.pictureBox1.Location = new System.Drawing.Point(-1, 0);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(466, 13);
+            this.pictureBox1.Size = new System.Drawing.Size(1151, 13);
             this.pictureBox1.TabIndex = 5;
             this.pictureBox1.TabStop = false;
             // 
@@ -111,7 +115,7 @@
             this.Controls.Add(this.lblNom);
             this.Controls.Add(this.picPlanete);
             this.Name = "UcPlanete";
-            this.Size = new System.Drawing.Size(461, 236);
+            this.Size = new System.Drawing.Size(925, 125);
             this.Load += new System.EventHandler(this.UserControl1_Load);
             ((System.ComponentModel.ISupportInitialize)(this.picPlanete)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
