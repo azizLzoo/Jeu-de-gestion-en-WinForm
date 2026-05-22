@@ -115,13 +115,14 @@
             this.cboAllie.Cursor = System.Windows.Forms.Cursors.Hand;
             this.cboAllie.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.075F);
             this.cboAllie.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(246)))), ((int)(((byte)(255)))));
-            this.cboAllie.Location = new System.Drawing.Point(659, 53);
+            this.cboAllie.Location = new System.Drawing.Point(659, 79);
             this.cboAllie.Margin = new System.Windows.Forms.Padding(2);
             this.cboAllie.Name = "cboAllie";
             this.cboAllie.Size = new System.Drawing.Size(123, 24);
             this.cboAllie.TabIndex = 4;
             this.cboAllie.Text = "Races alliés";
             this.cboAllie.UseVisualStyleBackColor = false;
+            this.cboAllie.Visible = false;
             // 
             // cboEnnemi
             // 
@@ -130,13 +131,14 @@
             this.cboEnnemi.Cursor = System.Windows.Forms.Cursors.Hand;
             this.cboEnnemi.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.075F);
             this.cboEnnemi.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(246)))), ((int)(((byte)(255)))));
-            this.cboEnnemi.Location = new System.Drawing.Point(809, 53);
+            this.cboEnnemi.Location = new System.Drawing.Point(809, 79);
             this.cboEnnemi.Margin = new System.Windows.Forms.Padding(2);
             this.cboEnnemi.Name = "cboEnnemi";
             this.cboEnnemi.Size = new System.Drawing.Size(147, 24);
             this.cboEnnemi.TabIndex = 5;
             this.cboEnnemi.Text = "Races ennemis";
             this.cboEnnemi.UseVisualStyleBackColor = false;
+            this.cboEnnemi.Visible = false;
             // 
             // userControl11
             // 
@@ -153,18 +155,18 @@
             this.pnlPlanete.AutoScroll = true;
             this.pnlPlanete.BackColor = System.Drawing.Color.Black;
             this.pnlPlanete.Controls.Add(this.ucPlanete1);
-            this.pnlPlanete.Location = new System.Drawing.Point(0, 43);
+            this.pnlPlanete.Location = new System.Drawing.Point(0, 39);
             this.pnlPlanete.Name = "pnlPlanete";
-            this.pnlPlanete.Size = new System.Drawing.Size(965, 489);
+            this.pnlPlanete.Size = new System.Drawing.Size(966, 493);
             this.pnlPlanete.TabIndex = 7;
             this.pnlPlanete.Visible = false;
             // 
             // ucPlanete1
             // 
             this.ucPlanete1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(34)))));
-            this.ucPlanete1.Location = new System.Drawing.Point(20, 54);
+            this.ucPlanete1.Location = new System.Drawing.Point(-1, -81);
             this.ucPlanete1.Name = "ucPlanete1";
-            this.ucPlanete1.Size = new System.Drawing.Size(925, 125);
+            this.ucPlanete1.Size = new System.Drawing.Size(966, 260);
             this.ucPlanete1.TabIndex = 0;
             // 
             // Form1
@@ -175,14 +177,14 @@
             this.BackgroundImage = global::ProjetStargate.Properties.Resources.cockpit;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(965, 528);
+            this.Controls.Add(this.cboAllie);
+            this.Controls.Add(this.cboEnnemi);
+            this.Controls.Add(this.btnMission);
             this.Controls.Add(this.btnRace);
             this.Controls.Add(this.btnInfo);
             this.Controls.Add(this.btnTableau);
             this.Controls.Add(this.pnlPlanete);
             this.Controls.Add(this.userControl11);
-            this.Controls.Add(this.cboEnnemi);
-            this.Controls.Add(this.cboAllie);
-            this.Controls.Add(this.btnMission);
             this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "Form1";
             this.Text = "Form1";

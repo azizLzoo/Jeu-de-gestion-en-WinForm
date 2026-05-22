@@ -38,10 +38,18 @@ namespace ProjetStargate
 
         private void btnMission_Click(object sender, EventArgs e)
         {
+            cboAllie.Visible = false;
+            cboEnnemi.Visible = false;
+
             btnTableau.Height = 45;
             btnInfo.Height = 45;
             btnRace.Height = 45;
             btnMission.Height = 65;
+
+            btnInfo.Font = new Font(btnInfo.Font, FontStyle.Regular);
+            btnTableau.Font = new Font(btnTableau.Font, FontStyle.Regular);
+            btnMission.Font = new Font(btnMission.Font, FontStyle.Bold);
+            btnRace.Font = new Font(btnRace.Font, FontStyle.Regular);
 
 
             Form3 authentification = new Form3();
@@ -55,10 +63,18 @@ namespace ProjetStargate
 
         private void btnInfo_Click(object sender, EventArgs e)
         {
+            cboAllie.Visible = false;
+            cboEnnemi.Visible = false;
+
             btnTableau.Height = 45;
             btnInfo.Height = 65;
             btnRace.Height = 45;
             btnMission.Height = 45;
+
+            btnInfo.Font = new Font(btnInfo.Font, FontStyle.Bold);
+            btnTableau.Font = new Font(btnTableau.Font, FontStyle.Regular);
+            btnMission.Font = new Font(btnMission.Font, FontStyle.Regular);
+            btnRace.Font = new Font(btnRace.Font, FontStyle.Regular);
 
             userControl11.Visible = false;
             pnlPlanete.Visible = true;
@@ -76,7 +92,7 @@ namespace ProjetStargate
 
             // Créer un UC par planète et l'ajouter dans le groupbox
             int x = 10;
-            int y = 20;
+            int y = 50;
             foreach (DataRow row in MesDatas.DsGlobal.Tables["Planete"].Rows)
             {
                 string nom = row["nom"].ToString();
@@ -118,10 +134,18 @@ namespace ProjetStargate
 
         private void btnRace_Click(object sender, EventArgs e)
         {
+            cboAllie.Visible = true;
+            cboEnnemi.Visible = true;
+
             btnTableau.Height = 45;
             btnInfo.Height = 45;
             btnRace.Height = 65;
             btnMission.Height = 45;
+
+            btnInfo.Font = new Font(btnInfo.Font, FontStyle.Regular);
+            btnTableau.Font = new Font(btnTableau.Font, FontStyle.Regular);
+            btnMission.Font = new Font(btnMission.Font, FontStyle.Regular);
+            btnRace.Font = new Font(btnRace.Font, FontStyle.Bold);
 
             userControl11.Visible = false;
             pnlPlanete.Visible = false;
@@ -129,11 +153,19 @@ namespace ProjetStargate
 
         private void btnTableau_Click(object sender, EventArgs e)
         {
+            cboAllie.Visible = false;
+            cboEnnemi.Visible = false;
+
             btnTableau.Height = 65;
             btnInfo.Height = 45;
             btnRace.Height = 45;
             btnMission.Height = 45;
-            
+
+            btnInfo.Font = new Font(btnInfo.Font, FontStyle.Regular);
+            btnTableau.Font = new Font(btnTableau.Font, FontStyle.Bold);
+            btnMission.Font = new Font(btnMission.Font, FontStyle.Regular);
+            btnRace.Font = new Font(btnRace.Font, FontStyle.Regular);
+
 
             userControl11.Visible = true;
             pnlPlanete.Visible = false;

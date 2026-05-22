@@ -16,3 +16,12 @@ C:\Users\zakar\Desktop\Stargate\MissionTableauDeBords\obj\Debug\MissionTableauDe
 C:\Users\zakar\Desktop\Stargate\MissionTableauDeBords\obj\Debug\MissionTableauDeBords.csproj.CoreCompileInputs.cache
 C:\Users\zakar\Desktop\Stargate\MissionTableauDeBords\obj\Debug\MissionTableauDeBords.dll
 C:\Users\zakar\Desktop\Stargate\MissionTableauDeBords\obj\Debug\MissionTableauDeBords.pdb
+C:\Users\zakar\source\repos\Stargate\MissionTableauDeBords\bin\Debug\MissionTableauDeBords.dll
+C:\Users\zakar\source\repos\Stargate\MissionTableauDeBords\bin\Debug\MissionTableauDeBords.pdb
+C:\Users\zakar\source\repos\Stargate\MissionTableauDeBords\obj\Debug\MissionTableauDeBords.csproj.AssemblyReference.cache
+C:\Users\zakar\source\repos\Stargate\MissionTableauDeBords\obj\Debug\MissionTableauDeBords.Properties.Resources.resources
+C:\Users\zakar\source\repos\Stargate\MissionTableauDeBords\obj\Debug\MissionTableauDeBords.UserControl1.resources
+C:\Users\zakar\source\repos\Stargate\MissionTableauDeBords\obj\Debug\MissionTableauDeBords.csproj.GenerateResource.cache
+C:\Users\zakar\source\repos\Stargate\MissionTableauDeBords\obj\Debug\MissionTableauDeBords.csproj.CoreCompileInputs.cache
+C:\Users\zakar\source\repos\Stargate\MissionTableauDeBords\obj\Debug\MissionTableauDeBords.dll
+C:\Users\zakar\source\repos\Stargate\MissionTableauDeBords\obj\Debug\MissionTableauDeBords.pdb
