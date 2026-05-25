@@ -30,23 +30,45 @@
         {
             this.lblParametreMission = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.lblDateDepart = new System.Windows.Forms.Label();
-            this.txtFeuileRoute = new System.Windows.Forms.TextBox();
-            this.lblFeuilleRoute = new System.Windows.Forms.Label();
-            this.dateDepart = new System.Windows.Forms.DateTimePicker();
-            this.dateRetour = new System.Windows.Forms.DateTimePicker();
-            this.lblDateRetour = new System.Windows.Forms.Label();
-            this.lblNbPrsn = new System.Windows.Forms.Label();
-            this.txtNbPrsn = new System.Windows.Forms.TextBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.lblObjectif = new System.Windows.Forms.Label();
-            this.txtObjectif = new System.Windows.Forms.TextBox();
-            this.label5 = new System.Windows.Forms.Label();
-            this.lblBudget = new System.Windows.Forms.Label();
-            this.txtBudget = new System.Windows.Forms.TextBox();
-            this.label4 = new System.Windows.Forms.Label();
+            this.grpObjectif = new System.Windows.Forms.GroupBox();
+            this.lstAffectation = new System.Windows.Forms.ListBox();
+            this.btnEffacerObjectif = new System.Windows.Forms.Button();
+            this.btnEffacer = new System.Windows.Forms.Button();
+            this.button1 = new System.Windows.Forms.Button();
+            this.btnValiderObjectif = new System.Windows.Forms.Button();
+            this.txtCapture = new System.Windows.Forms.TextBox();
+            this.btnAjouter2 = new System.Windows.Forms.Button();
+            this.btnAjouter = new System.Windows.Forms.Button();
+            this.nudCapture = new System.Windows.Forms.NumericUpDown();
+            this.txtAffectation = new System.Windows.Forms.TextBox();
+            this.cboCapture = new System.Windows.Forms.ComboBox();
+            this.lblCapture = new System.Windows.Forms.Label();
+            this.cboAffectation = new System.Windows.Forms.ComboBox();
+            this.lblAffectation = new System.Windows.Forms.Label();
+            this.label8 = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
+            this.nbPrsn = new System.Windows.Forms.NumericUpDown();
+            this.lblChef = new System.Windows.Forms.Label();
+            this.lblMission = new System.Windows.Forms.Label();
             this.btnValider = new System.Windows.Forms.Button();
+            this.label4 = new System.Windows.Forms.Label();
+            this.txtBudget = new System.Windows.Forms.TextBox();
+            this.lblBudget = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
+            this.txtObjectif = new System.Windows.Forms.TextBox();
+            this.lblObjectif = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
+            this.lblNbPrsn = new System.Windows.Forms.Label();
+            this.lblDateRetour = new System.Windows.Forms.Label();
+            this.dateRetour = new System.Windows.Forms.DateTimePicker();
+            this.dateDepart = new System.Windows.Forms.DateTimePicker();
+            this.lblFeuilleRoute = new System.Windows.Forms.Label();
+            this.txtFeuileRoute = new System.Windows.Forms.TextBox();
+            this.lblDateDepart = new System.Windows.Forms.Label();
             this.groupBox1.SuspendLayout();
+            this.grpObjectif.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nudCapture)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nbPrsn)).BeginInit();
             this.SuspendLayout();
             // 
             // lblParametreMission
@@ -54,7 +76,7 @@
             this.lblParametreMission.AutoSize = true;
             this.lblParametreMission.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.5F);
             this.lblParametreMission.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblParametreMission.Location = new System.Drawing.Point(78, 56);
+            this.lblParametreMission.Location = new System.Drawing.Point(402, 148);
             this.lblParametreMission.Name = "lblParametreMission";
             this.lblParametreMission.Size = new System.Drawing.Size(457, 40);
             this.lblParametreMission.TabIndex = 22;
@@ -62,6 +84,10 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.grpObjectif);
+            this.groupBox1.Controls.Add(this.nbPrsn);
+            this.groupBox1.Controls.Add(this.lblChef);
+            this.groupBox1.Controls.Add(this.lblMission);
             this.groupBox1.Controls.Add(this.btnValider);
             this.groupBox1.Controls.Add(this.label4);
             this.groupBox1.Controls.Add(this.txtBudget);
@@ -70,7 +96,6 @@
             this.groupBox1.Controls.Add(this.txtObjectif);
             this.groupBox1.Controls.Add(this.lblObjectif);
             this.groupBox1.Controls.Add(this.label3);
-            this.groupBox1.Controls.Add(this.txtNbPrsn);
             this.groupBox1.Controls.Add(this.lblNbPrsn);
             this.groupBox1.Controls.Add(this.lblDateRetour);
             this.groupBox1.Controls.Add(this.dateRetour);
@@ -82,174 +107,406 @@
             this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.125F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox1.Location = new System.Drawing.Point(9, 0);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(1179, 691);
+            this.groupBox1.Size = new System.Drawing.Size(1398, 867);
             this.groupBox1.TabIndex = 39;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Nouvelle mission";
             // 
-            // lblDateDepart
+            // grpObjectif
             // 
-            this.lblDateDepart.AutoSize = true;
-            this.lblDateDepart.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDateDepart.Location = new System.Drawing.Point(160, 106);
-            this.lblDateDepart.Name = "lblDateDepart";
-            this.lblDateDepart.Size = new System.Drawing.Size(219, 42);
-            this.lblDateDepart.TabIndex = 24;
-            this.lblDateDepart.Text = "Date Départ";
+            this.grpObjectif.Controls.Add(this.lstAffectation);
+            this.grpObjectif.Controls.Add(this.btnEffacerObjectif);
+            this.grpObjectif.Controls.Add(this.btnEffacer);
+            this.grpObjectif.Controls.Add(this.button1);
+            this.grpObjectif.Controls.Add(this.btnValiderObjectif);
+            this.grpObjectif.Controls.Add(this.txtCapture);
+            this.grpObjectif.Controls.Add(this.btnAjouter2);
+            this.grpObjectif.Controls.Add(this.btnAjouter);
+            this.grpObjectif.Controls.Add(this.nudCapture);
+            this.grpObjectif.Controls.Add(this.txtAffectation);
+            this.grpObjectif.Controls.Add(this.cboCapture);
+            this.grpObjectif.Controls.Add(this.lblCapture);
+            this.grpObjectif.Controls.Add(this.cboAffectation);
+            this.grpObjectif.Controls.Add(this.lblAffectation);
+            this.grpObjectif.Controls.Add(this.label8);
+            this.grpObjectif.Controls.Add(this.label9);
+            this.grpObjectif.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.125F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grpObjectif.Location = new System.Drawing.Point(3, 0);
+            this.grpObjectif.Name = "grpObjectif";
+            this.grpObjectif.Size = new System.Drawing.Size(1398, 867);
+            this.grpObjectif.TabIndex = 54;
+            this.grpObjectif.TabStop = false;
+            this.grpObjectif.Text = "Nouvelle mission";
+            this.grpObjectif.Visible = false;
+            this.grpObjectif.Enter += new System.EventHandler(this.grpObjectif_Enter);
             // 
-            // txtFeuileRoute
+            // lstAffectation
             // 
-            this.txtFeuileRoute.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtFeuileRoute.Location = new System.Drawing.Point(167, 267);
-            this.txtFeuileRoute.Multiline = true;
-            this.txtFeuileRoute.Name = "txtFeuileRoute";
-            this.txtFeuileRoute.Size = new System.Drawing.Size(844, 157);
-            this.txtFeuileRoute.TabIndex = 27;
+            this.lstAffectation.FormattingEnabled = true;
+            this.lstAffectation.ItemHeight = 39;
+            this.lstAffectation.Location = new System.Drawing.Point(503, 157);
+            this.lstAffectation.Name = "lstAffectation";
+            this.lstAffectation.Size = new System.Drawing.Size(829, 160);
+            this.lstAffectation.TabIndex = 62;
+            this.lstAffectation.Visible = false;
+            // 
+            // btnEffacerObjectif
+            // 
+            this.btnEffacerObjectif.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnEffacerObjectif.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.btnEffacerObjectif.Location = new System.Drawing.Point(852, 761);
+            this.btnEffacerObjectif.Name = "btnEffacerObjectif";
+            this.btnEffacerObjectif.Size = new System.Drawing.Size(169, 58);
+            this.btnEffacerObjectif.TabIndex = 60;
+            this.btnEffacerObjectif.Text = "Effacer";
+            this.btnEffacerObjectif.UseVisualStyleBackColor = true;
+            this.btnEffacerObjectif.Click += new System.EventHandler(this.btnEffacerObjectif_Click);
+            // 
+            // btnEffacer
+            // 
+            this.btnEffacer.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnEffacer.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.btnEffacer.Location = new System.Drawing.Point(852, 375);
+            this.btnEffacer.Name = "btnEffacer";
+            this.btnEffacer.Size = new System.Drawing.Size(169, 52);
+            this.btnEffacer.TabIndex = 59;
+            this.btnEffacer.Text = "Effacer";
+            this.btnEffacer.UseVisualStyleBackColor = true;
+            this.btnEffacer.Click += new System.EventHandler(this.btnEffacer_Click);
+            // 
+            // button1
+            // 
+            this.button1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.button1.Location = new System.Drawing.Point(1039, 376);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(292, 51);
+            this.button1.TabIndex = 58;
+            this.button1.Text = "Valider les membres";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // btnValiderObjectif
+            // 
+            this.btnValiderObjectif.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnValiderObjectif.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.btnValiderObjectif.Location = new System.Drawing.Point(1039, 761);
+            this.btnValiderObjectif.Name = "btnValiderObjectif";
+            this.btnValiderObjectif.Size = new System.Drawing.Size(292, 58);
+            this.btnValiderObjectif.TabIndex = 57;
+            this.btnValiderObjectif.Text = "Valider les objectifs";
+            this.btnValiderObjectif.UseVisualStyleBackColor = true;
+            this.btnValiderObjectif.Click += new System.EventHandler(this.btnValiderObjectif_Click);
+            // 
+            // txtCapture
+            // 
+            this.txtCapture.Cursor = System.Windows.Forms.Cursors.Arrow;
+            this.txtCapture.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtCapture.Location = new System.Drawing.Point(510, 551);
+            this.txtCapture.Multiline = true;
+            this.txtCapture.Name = "txtCapture";
+            this.txtCapture.ReadOnly = true;
+            this.txtCapture.Size = new System.Drawing.Size(825, 170);
+            this.txtCapture.TabIndex = 56;
+            // 
+            // btnAjouter2
+            // 
+            this.btnAjouter2.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAjouter2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.btnAjouter2.Location = new System.Drawing.Point(1162, 480);
+            this.btnAjouter2.Name = "btnAjouter2";
+            this.btnAjouter2.Size = new System.Drawing.Size(169, 46);
+            this.btnAjouter2.TabIndex = 55;
+            this.btnAjouter2.Text = "Ajouter";
+            this.btnAjouter2.UseVisualStyleBackColor = true;
+            this.btnAjouter2.Click += new System.EventHandler(this.btnAjouter2_Click);
+            // 
+            // btnAjouter
+            // 
+            this.btnAjouter.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAjouter.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.btnAjouter.Location = new System.Drawing.Point(1162, 97);
+            this.btnAjouter.Name = "btnAjouter";
+            this.btnAjouter.Size = new System.Drawing.Size(169, 46);
+            this.btnAjouter.TabIndex = 54;
+            this.btnAjouter.Text = "Ajouter";
+            this.btnAjouter.UseVisualStyleBackColor = true;
+            this.btnAjouter.Click += new System.EventHandler(this.btnAjouter_Click);
+            // 
+            // nudCapture
+            // 
+            this.nudCapture.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.nudCapture.Location = new System.Drawing.Point(903, 486);
+            this.nudCapture.Name = "nudCapture";
+            this.nudCapture.Size = new System.Drawing.Size(92, 38);
+            this.nudCapture.TabIndex = 53;
+            // 
+            // txtAffectation
+            // 
+            this.txtAffectation.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtAffectation.Location = new System.Drawing.Point(507, 161);
+            this.txtAffectation.Multiline = true;
+            this.txtAffectation.Name = "txtAffectation";
+            this.txtAffectation.ReadOnly = true;
+            this.txtAffectation.Size = new System.Drawing.Size(824, 193);
+            this.txtAffectation.TabIndex = 52;
+            // 
+            // cboCapture
+            // 
+            this.cboCapture.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.cboCapture.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboCapture.FormattingEnabled = true;
+            this.cboCapture.Location = new System.Drawing.Point(510, 485);
+            this.cboCapture.Name = "cboCapture";
+            this.cboCapture.Size = new System.Drawing.Size(362, 39);
+            this.cboCapture.TabIndex = 51;
+            // 
+            // lblCapture
+            // 
+            this.lblCapture.AutoSize = true;
+            this.lblCapture.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblCapture.Location = new System.Drawing.Point(472, 431);
+            this.lblCapture.Name = "lblCapture";
+            this.lblCapture.Size = new System.Drawing.Size(347, 37);
+            this.lblCapture.TabIndex = 50;
+            this.lblCapture.Text = "5 - Objectif de captures";
+            // 
+            // cboAffectation
+            // 
+            this.cboAffectation.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.cboAffectation.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboAffectation.FormattingEnabled = true;
+            this.cboAffectation.Location = new System.Drawing.Point(506, 104);
+            this.cboAffectation.Name = "cboAffectation";
+            this.cboAffectation.Size = new System.Drawing.Size(549, 39);
+            this.cboAffectation.TabIndex = 48;
+            // 
+            // lblAffectation
+            // 
+            this.lblAffectation.AutoSize = true;
+            this.lblAffectation.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblAffectation.Location = new System.Drawing.Point(472, 43);
+            this.lblAffectation.Name = "lblAffectation";
+            this.lblAffectation.Size = new System.Drawing.Size(417, 37);
+            this.lblAffectation.TabIndex = 47;
+            this.lblAffectation.Text = "4 - Affectation des membres";
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.BackColor = System.Drawing.Color.Transparent;
+            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label8.Location = new System.Drawing.Point(33, 146);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(72, 31);
+            this.label8.TabIndex = 44;
+            this.label8.Text = "Chef";
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.BackColor = System.Drawing.Color.Transparent;
+            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.875F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label9.Location = new System.Drawing.Point(33, 74);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(152, 42);
+            this.label9.TabIndex = 43;
+            this.label9.Text = "Mission";
+            // 
+            // nbPrsn
+            // 
+            this.nbPrsn.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.nbPrsn.Location = new System.Drawing.Point(842, 582);
+            this.nbPrsn.Name = "nbPrsn";
+            this.nbPrsn.Size = new System.Drawing.Size(92, 38);
+            this.nbPrsn.TabIndex = 45;
+            // 
+            // lblChef
+            // 
+            this.lblChef.AutoSize = true;
+            this.lblChef.BackColor = System.Drawing.Color.Transparent;
+            this.lblChef.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblChef.Location = new System.Drawing.Point(33, 146);
+            this.lblChef.Name = "lblChef";
+            this.lblChef.Size = new System.Drawing.Size(84, 37);
+            this.lblChef.TabIndex = 44;
+            this.lblChef.Text = "Chef";
+            // 
+            // lblMission
+            // 
+            this.lblMission.AutoSize = true;
+            this.lblMission.BackColor = System.Drawing.Color.Transparent;
+            this.lblMission.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.875F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblMission.Location = new System.Drawing.Point(33, 74);
+            this.lblMission.Name = "lblMission";
+            this.lblMission.Size = new System.Drawing.Size(152, 42);
+            this.lblMission.TabIndex = 43;
+            this.lblMission.Text = "Mission";
+            // 
+            // btnValider
+            // 
+            this.btnValider.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnValider.Location = new System.Drawing.Point(1102, 785);
+            this.btnValider.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnValider.Name = "btnValider";
+            this.btnValider.Size = new System.Drawing.Size(257, 49);
+            this.btnValider.TabIndex = 42;
+            this.btnValider.Text = "Ajouter la mission";
+            this.btnValider.UseVisualStyleBackColor = true;
+            this.btnValider.Click += new System.EventHandler(this.btnValider_Click);
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.Location = new System.Drawing.Point(822, 722);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(35, 37);
+            this.label4.TabIndex = 40;
+            this.label4.Text = "€";
+            // 
+            // txtBudget
+            // 
+            this.txtBudget.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtBudget.Location = new System.Drawing.Point(619, 722);
+            this.txtBudget.Name = "txtBudget";
+            this.txtBudget.Size = new System.Drawing.Size(197, 44);
+            this.txtBudget.TabIndex = 40;
+            this.txtBudget.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtBudget_KeyPress);
+            // 
+            // lblBudget
+            // 
+            this.lblBudget.AutoSize = true;
+            this.lblBudget.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblBudget.Location = new System.Drawing.Point(484, 722);
+            this.lblBudget.Name = "lblBudget";
+            this.lblBudget.Size = new System.Drawing.Size(136, 37);
+            this.lblBudget.TabIndex = 40;
+            this.lblBudget.Text = "Budget :";
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.Location = new System.Drawing.Point(878, 647);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(37, 37);
+            this.label5.TabIndex = 40;
+            this.label5.Text = "T";
+            // 
+            // txtObjectif
+            // 
+            this.txtObjectif.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtObjectif.Location = new System.Drawing.Point(758, 644);
+            this.txtObjectif.Name = "txtObjectif";
+            this.txtObjectif.Size = new System.Drawing.Size(114, 44);
+            this.txtObjectif.TabIndex = 40;
+            // 
+            // lblObjectif
+            // 
+            this.lblObjectif.AutoSize = true;
+            this.lblObjectif.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblObjectif.Location = new System.Drawing.Point(484, 647);
+            this.lblObjectif.Name = "lblObjectif";
+            this.lblObjectif.Size = new System.Drawing.Size(275, 37);
+            this.lblObjectif.TabIndex = 40;
+            this.lblObjectif.Text = "Objectif DataBaz :";
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(940, 582);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(166, 37);
+            this.label3.TabIndex = 40;
+            this.label3.Text = "personnes";
+            this.label3.Click += new System.EventHandler(this.label3_Click);
+            // 
+            // lblNbPrsn
+            // 
+            this.lblNbPrsn.AutoSize = true;
+            this.lblNbPrsn.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNbPrsn.Location = new System.Drawing.Point(484, 582);
+            this.lblNbPrsn.Name = "lblNbPrsn";
+            this.lblNbPrsn.Size = new System.Drawing.Size(352, 37);
+            this.lblNbPrsn.TabIndex = 40;
+            this.lblNbPrsn.Text = "Nombres de membres :";
+            // 
+            // lblDateRetour
+            // 
+            this.lblDateRetour.AutoSize = true;
+            this.lblDateRetour.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDateRetour.Location = new System.Drawing.Point(959, 198);
+            this.lblDateRetour.Name = "lblDateRetour";
+            this.lblDateRetour.Size = new System.Drawing.Size(219, 42);
+            this.lblDateRetour.TabIndex = 40;
+            this.lblDateRetour.Text = "Date Retour";
+            // 
+            // dateRetour
+            // 
+            this.dateRetour.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dateRetour.Location = new System.Drawing.Point(966, 254);
+            this.dateRetour.Name = "dateRetour";
+            this.dateRetour.Size = new System.Drawing.Size(368, 35);
+            this.dateRetour.TabIndex = 41;
+            // 
+            // dateDepart
+            // 
+            this.dateDepart.CalendarFont = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dateDepart.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dateDepart.Location = new System.Drawing.Point(491, 254);
+            this.dateDepart.Name = "dateDepart";
+            this.dateDepart.Size = new System.Drawing.Size(368, 35);
+            this.dateDepart.TabIndex = 40;
+            this.dateDepart.ValueChanged += new System.EventHandler(this.dateDepart_ValueChanged);
             // 
             // lblFeuilleRoute
             // 
             this.lblFeuilleRoute.AutoSize = true;
             this.lblFeuilleRoute.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblFeuilleRoute.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.lblFeuilleRoute.Location = new System.Drawing.Point(160, 222);
+            this.lblFeuilleRoute.Location = new System.Drawing.Point(484, 314);
             this.lblFeuilleRoute.Name = "lblFeuilleRoute";
             this.lblFeuilleRoute.Size = new System.Drawing.Size(275, 42);
             this.lblFeuilleRoute.TabIndex = 28;
             this.lblFeuilleRoute.Text = "Feuille de route";
             // 
-            // dateDepart
+            // txtFeuileRoute
             // 
-            this.dateDepart.CalendarFont = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dateDepart.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dateDepart.Location = new System.Drawing.Point(167, 162);
-            this.dateDepart.Name = "dateDepart";
-            this.dateDepart.Size = new System.Drawing.Size(368, 35);
-            this.dateDepart.TabIndex = 40;
+            this.txtFeuileRoute.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtFeuileRoute.Location = new System.Drawing.Point(491, 359);
+            this.txtFeuileRoute.Multiline = true;
+            this.txtFeuileRoute.Name = "txtFeuileRoute";
+            this.txtFeuileRoute.Size = new System.Drawing.Size(844, 157);
+            this.txtFeuileRoute.TabIndex = 27;
             // 
-            // dateRetour
+            // lblDateDepart
             // 
-            this.dateRetour.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dateRetour.Location = new System.Drawing.Point(642, 162);
-            this.dateRetour.Name = "dateRetour";
-            this.dateRetour.Size = new System.Drawing.Size(368, 35);
-            this.dateRetour.TabIndex = 41;
-            // 
-            // lblDateRetour
-            // 
-            this.lblDateRetour.AutoSize = true;
-            this.lblDateRetour.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDateRetour.Location = new System.Drawing.Point(635, 106);
-            this.lblDateRetour.Name = "lblDateRetour";
-            this.lblDateRetour.Size = new System.Drawing.Size(219, 42);
-            this.lblDateRetour.TabIndex = 40;
-            this.lblDateRetour.Text = "Date Retour";
-            // 
-            // lblNbPrsn
-            // 
-            this.lblNbPrsn.AutoSize = true;
-            this.lblNbPrsn.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNbPrsn.Location = new System.Drawing.Point(160, 490);
-            this.lblNbPrsn.Name = "lblNbPrsn";
-            this.lblNbPrsn.Size = new System.Drawing.Size(352, 37);
-            this.lblNbPrsn.TabIndex = 40;
-            this.lblNbPrsn.Text = "Nombres de membres :";
-            // 
-            // txtNbPrsn
-            // 
-            this.txtNbPrsn.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtNbPrsn.Location = new System.Drawing.Point(505, 490);
-            this.txtNbPrsn.Name = "txtNbPrsn";
-            this.txtNbPrsn.Size = new System.Drawing.Size(58, 44);
-            this.txtNbPrsn.TabIndex = 40;
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(569, 490);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(166, 37);
-            this.label3.TabIndex = 40;
-            this.label3.Text = "personnes";
-            // 
-            // lblObjectif
-            // 
-            this.lblObjectif.AutoSize = true;
-            this.lblObjectif.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblObjectif.Location = new System.Drawing.Point(160, 555);
-            this.lblObjectif.Name = "lblObjectif";
-            this.lblObjectif.Size = new System.Drawing.Size(275, 37);
-            this.lblObjectif.TabIndex = 40;
-            this.lblObjectif.Text = "Objectif DataBaz :";
-            // 
-            // txtObjectif
-            // 
-            this.txtObjectif.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtObjectif.Location = new System.Drawing.Point(434, 552);
-            this.txtObjectif.Name = "txtObjectif";
-            this.txtObjectif.Size = new System.Drawing.Size(58, 44);
-            this.txtObjectif.TabIndex = 40;
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(498, 559);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(37, 37);
-            this.label5.TabIndex = 40;
-            this.label5.Text = "T";
-            // 
-            // lblBudget
-            // 
-            this.lblBudget.AutoSize = true;
-            this.lblBudget.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblBudget.Location = new System.Drawing.Point(160, 630);
-            this.lblBudget.Name = "lblBudget";
-            this.lblBudget.Size = new System.Drawing.Size(136, 37);
-            this.lblBudget.TabIndex = 40;
-            this.lblBudget.Text = "Budget :";
-            // 
-            // txtBudget
-            // 
-            this.txtBudget.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtBudget.Location = new System.Drawing.Point(295, 630);
-            this.txtBudget.Name = "txtBudget";
-            this.txtBudget.Size = new System.Drawing.Size(84, 44);
-            this.txtBudget.TabIndex = 40;
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(400, 633);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(35, 37);
-            this.label4.TabIndex = 40;
-            this.label4.Text = "€";
-            // 
-            // btnValider
-            // 
-            this.btnValider.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnValider.Location = new System.Drawing.Point(754, 613);
-            this.btnValider.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.btnValider.Name = "btnValider";
-            this.btnValider.Size = new System.Drawing.Size(257, 61);
-            this.btnValider.TabIndex = 42;
-            this.btnValider.Text = "Ajouter la mission";
-            this.btnValider.UseVisualStyleBackColor = true;
+            this.lblDateDepart.AutoSize = true;
+            this.lblDateDepart.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDateDepart.Location = new System.Drawing.Point(484, 198);
+            this.lblDateDepart.Name = "lblDateDepart";
+            this.lblDateDepart.Size = new System.Drawing.Size(219, 42);
+            this.lblDateDepart.TabIndex = 24;
+            this.lblDateDepart.Text = "Date Départ";
             // 
             // parametreNouvelleMission
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1200, 703);
+            this.ClientSize = new System.Drawing.Size(1431, 879);
             this.Controls.Add(this.groupBox1);
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "parametreNouvelleMission";
             this.Text = "parametreNouvelleMission";
+            this.Load += new System.EventHandler(this.parametreNouvelleMission_Load);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
+            this.grpObjectif.ResumeLayout(false);
+            this.grpObjectif.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nudCapture)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nbPrsn)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -265,7 +522,6 @@
         private System.Windows.Forms.TextBox txtObjectif;
         private System.Windows.Forms.Label lblObjectif;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.TextBox txtNbPrsn;
         private System.Windows.Forms.Label lblNbPrsn;
         private System.Windows.Forms.Label lblDateRetour;
         private System.Windows.Forms.DateTimePicker dateRetour;
@@ -273,5 +529,25 @@
         private System.Windows.Forms.Label lblFeuilleRoute;
         private System.Windows.Forms.TextBox txtFeuileRoute;
         private System.Windows.Forms.Label lblDateDepart;
+        private System.Windows.Forms.Label lblChef;
+        private System.Windows.Forms.Label lblMission;
+        private System.Windows.Forms.NumericUpDown nbPrsn;
+        private System.Windows.Forms.GroupBox grpObjectif;
+        private System.Windows.Forms.NumericUpDown nudCapture;
+        private System.Windows.Forms.TextBox txtAffectation;
+        private System.Windows.Forms.ComboBox cboCapture;
+        private System.Windows.Forms.Label lblCapture;
+        private System.Windows.Forms.ComboBox cboAffectation;
+        private System.Windows.Forms.Label lblAffectation;
+        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.Button btnAjouter2;
+        private System.Windows.Forms.Button btnAjouter;
+        private System.Windows.Forms.TextBox txtCapture;
+        private System.Windows.Forms.Button btnValiderObjectif;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btnEffacer;
+        private System.Windows.Forms.Button btnEffacerObjectif;
+        private System.Windows.Forms.ListBox lstAffectation;
     }
 }

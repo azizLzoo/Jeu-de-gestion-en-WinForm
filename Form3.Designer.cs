@@ -55,6 +55,7 @@
             // 
             // btnValider
             // 
+            this.btnValider.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnValider.Location = new System.Drawing.Point(704, 281);
             this.btnValider.Name = "btnValider";
             this.btnValider.Size = new System.Drawing.Size(194, 48);

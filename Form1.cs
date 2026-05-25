@@ -1,14 +1,15 @@
-﻿using System;
+﻿using BCrypt;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Data.SQLite;
 using System.Drawing;
 using System.Linq;
+using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using BCrypt;
 
 namespace ProjetStargate
 {
@@ -50,6 +51,15 @@ namespace ProjetStargate
             {
                 NouvelleMission mission = new NouvelleMission();
                 mission.ShowDialog();
+                if (mission.DialogResult == DialogResult.OK)
+                {
+                    parametreNouvelleMission parametre = new parametreNouvelleMission(mission.nomMission, mission.chef, mission);
+                    parametre.ShowDialog();
+                    if(parametre.DialogResult == DialogResult.OK)
+                    {
+                        //qqdd
+                    }
+                }
             }
         }
 

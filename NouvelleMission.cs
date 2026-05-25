@@ -13,10 +13,16 @@ namespace ProjetStargate
 {
     public partial class NouvelleMission : Form
     {
+        public string nomMission { get; set; }
+        public string chef { get; set; }
+        public int numero { get; set; }
+        public string matricule { get; set; }
+        public string planete { get; set; }
         public NouvelleMission()
         {
             InitializeComponent();
         }
+
 
         private void label1_Click(object sender, EventArgs e)
         {
@@ -57,13 +63,13 @@ namespace ProjetStargate
             {
                 MessageBox.Show(err.Message);
             }
+            errorProvider1.SetError(cboPlanete, "Veuillez selectionner une planète");
         }
 
         private void cboPlanete_SelectedIndexChanged(object sender, EventArgs e)
         {
             
             string sqlNomMission = $"SELECT numero from Mission WHERE nomPlanete = '{cboPlanete.Text}'";
-            int numero;
             try
             {
                 SQLiteCommand cmd = new SQLiteCommand(sqlNomMission, Connexion.Connec);
@@ -77,13 +83,18 @@ namespace ProjetStargate
                 }
                 if (cboPlanete.SelectedIndex != 0)
                 {
-                    lblNomMission.Text = $"Nom de mission:    {cboPlanete.Text} - {numero.ToString()}";
+                    label1.Text = $"{cboPlanete.Text} - {numero.ToString()}";
+                    label1.Visible = true;
                 }
 
             }
             catch (SQLiteException err)
             {
                 MessageBox.Show(err.Message);
+            }
+            if(cboPlanete.SelectedIndex != 0)
+            {
+                errorProvider1.Clear();
             }
         }
 
@@ -95,6 +106,43 @@ namespace ProjetStargate
         private void lblPlanete_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnValider_Click(object sender, EventArgs e)
+        {
+           
+            if (cboPlanete.SelectedIndex != 0)
+            {
+                cboPlanete.Enabled = false;
+                nomMission = label1.Text;
+                planete = cboPlanete.Text;
+            } else
+            {
+                errorProvider1.SetError(cboPlanete, "Veuillez selectionner une planète");
+            }
+
+            if (cboPlanete.Enabled == false && cboChefMission.Enabled == false)
+            {
+                this.DialogResult = DialogResult.OK;
+
+            }
+        }
+
+        private void btnValiderMission_Click(object sender, EventArgs e)
+        {
+            cboChefMission.Enabled = false;
+            chef = cboChefMission.Text;
+            matricule = (string)cboChefMission.SelectedValue;
+            if (cboPlanete.Enabled == false && cboChefMission.Enabled == false)
+            {
+                this.DialogResult = DialogResult.OK;
+            }
+
+        }
+
+        private void btnAnnuler_Click(object sender, EventArgs e)
+        {
+            DialogResult = DialogResult.Cancel;
         }
     }
 }
