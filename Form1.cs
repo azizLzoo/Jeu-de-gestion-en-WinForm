@@ -22,6 +22,14 @@ namespace ProjetStargate
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            btnTableau.Height = 65;
+            btnInfo.Height = 45;
+            btnRace.Height = 45;
+            btnMission.Height = 45;
+
+
+            userControl11.Visible = true;
+            pnlPlanete.Visible = false;
             string sqlNbMission = "SELECT COUNT(*) FROM Mission";
             int nbMission;
             string sql = "SELECT nomPlanete || '-' || numero AS nom, ";
@@ -57,7 +65,7 @@ namespace ProjetStargate
                     parametre.ShowDialog();
                     if(parametre.DialogResult == DialogResult.OK)
                     {
-                        //qqdd
+                        Form1_Load(sender, e);
                     }
                 }
             }

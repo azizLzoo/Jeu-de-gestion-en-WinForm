@@ -69,11 +69,11 @@ namespace ProjetStargate
         private void cboPlanete_SelectedIndexChanged(object sender, EventArgs e)
         {
             
-            string sqlNomMission = $"SELECT numero from Mission WHERE nomPlanete = '{cboPlanete.Text}'";
+            string sqlNomMission = $"SELECT MAX(numero) from Mission WHERE nomPlanete = '{cboPlanete.Text}'";
             try
             {
                 SQLiteCommand cmd = new SQLiteCommand(sqlNomMission, Connexion.Connec);
-                if(cmd.ExecuteScalar() == null)
+                if(cmd.ExecuteScalar() == null || cmd.ExecuteScalar() == DBNull.Value)
                 {
                     numero = 1;
                 }
@@ -130,13 +130,39 @@ namespace ProjetStargate
 
         private void btnValiderMission_Click(object sender, EventArgs e)
         {
-            cboChefMission.Enabled = false;
-            chef = cboChefMission.Text;
-            matricule = (string)cboChefMission.SelectedValue;
-            if (cboPlanete.Enabled == false && cboChefMission.Enabled == false)
+            string verif = @"SELECT COUNT(*) 
+                 FROM Mission 
+                 WHERE matriculeChef = @matricule
+                 AND dateRetour >= date('now')";
+            MessageBox.Show(verif);
+            int vrai = 0;
+            try
             {
-                this.DialogResult = DialogResult.OK;
+                SQLiteCommand cmd = new SQLiteCommand(verif, Connexion.Connec);
+                cmd.Parameters.AddWithValue("@matricule", cboChefMission.SelectedValue.ToString());
+                vrai = Convert.ToInt32(cmd.ExecuteScalar());
+
+                if (vrai > 0)
+                {
+                    MessageBox.Show("Ce commandant est déjà en mission !", "Erreur",
+                                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+                else
+                {
+                    cboChefMission.Enabled = false;
+                    chef = cboChefMission.Text;
+                    matricule = (string)cboChefMission.SelectedValue;
+                    if (cboPlanete.Enabled == false && cboChefMission.Enabled == false)
+                    {
+                        this.DialogResult = DialogResult.OK;
+                    }
+                }
             }
+            catch (SQLiteException ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+
 
         }
 

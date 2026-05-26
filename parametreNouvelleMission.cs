@@ -38,7 +38,7 @@ namespace ProjetStargate
 
         private void parametreNouvelleMission_Load(object sender, EventArgs e)
         {
-
+            
         }
 
         private void label3_Click(object sender, EventArgs e)
@@ -56,14 +56,31 @@ namespace ProjetStargate
                 DateTime dateRe = dateRetour.Value;
                 string dateR = dateRe.ToString("yyyy-MM-dd");
 
-                string sql = $"INSERT INTO Mission values ('{_form.planete}', {_form.numero}, {nbPrsn.Value}, '{dateD}', '{dateR}', '{_form.matricule}', '{txtFeuileRoute.Text}', {txtObjectif.Text}, {txtBudget.Text})";
                 try
                 {
+                    string sql = "INSERT INTO Mission VALUES (@planete, @numero, @nbMembre, @dateD, @dateR, @matricule, @feuille, @objectif, @budget)";
+
                     SQLiteCommand cmd = new SQLiteCommand(sql, Connexion.Connec);
+                    cmd.Parameters.AddWithValue("@planete", _form.planete);
+                    cmd.Parameters.AddWithValue("@numero", _form.numero);
+                    cmd.Parameters.AddWithValue("@nbMembre", nbPrsn.Value);
+                    cmd.Parameters.AddWithValue("@dateD", dateD);
+                    cmd.Parameters.AddWithValue("@dateR", dateR);
+                    cmd.Parameters.AddWithValue("@matricule", _form.matricule);
+                    cmd.Parameters.AddWithValue("@feuille", txtFeuileRoute.Text);
+                    cmd.Parameters.AddWithValue("@objectif", txtObjectif.Text);
+                    cmd.Parameters.AddWithValue("@budget", txtBudget.Text);
                     cmd.ExecuteNonQuery();
                     MessageBox.Show("Mission créée avec succès !");
+                    
                     grpObjectif.Focus();
                     grpObjectif.Visible = true;
+                    lblNb.Text = "/" + nbPrsn.Text;
+                    lblCompteur.Text = "0";
+                    lblDepart.Text = "Date Départ : " + dateDepart.Value.ToString("yyyy-MM-dd");
+                    lblRetour.Text = "Date Retour : " + dateRetour.Value.ToString("yyyy-MM-dd");
+                    lblDatabaz.Text = "Objectif Databaz : " + txtObjectif.Text;
+                    lblBud.Text = "Budget : " + txtBudget.Text;
 
                 }
                 catch (Exception ex)
@@ -94,6 +111,7 @@ namespace ProjetStargate
 
         private void grpObjectif_Enter(object sender, EventArgs e)
         {
+            
             string sqlMembre = "SELECT \r\n    m.matricule,\r\n    m.nom || ' ' || m.prenom || ' - Civil: ' || c.Specialite AS affichage\r\nFROM Membre m\r\nINNER JOIN Civil c ON m.matricule = c.matriculeMembre\r\n\r\nUNION ALL\r\n\r\nSELECT \r\n    m.matricule,\r\n    m.nom || ' ' || m.prenom || ' - Militaire: ' || mil.grade AS affichage\r\nFROM Membre m\r\nINNER JOIN Militaire mil ON m.matricule = mil.matriculeMembre";
             string sqlEspece = "SELECT a.id, a.nom || ' - ' || a.couleur AS affichage FROM Espece a JOIN Ennemi e ON a.id = e.idEspece";
             try
@@ -125,6 +143,7 @@ namespace ProjetStargate
             {
                 MessageBox.Show(err.Message);
             }
+            
 
         }
         private int compteur = 0;
@@ -135,7 +154,7 @@ namespace ProjetStargate
             try
             {
                 SQLiteCommand cmd = new SQLiteCommand(verif, Connexion.Connec);
-                cmd.Parameters.AddWithValue("@matricule", cboAffectation.SelectedValue.ToString()); // 
+                cmd.Parameters.AddWithValue("@matricule", cboAffectation.SelectedValue.ToString()); 
                 vrai = Convert.ToInt32(cmd.ExecuteScalar());
             }
             catch (SQLiteException err)
@@ -146,12 +165,19 @@ namespace ProjetStargate
             {
                 MessageBox.Show("La personne concerné est déjà en mission");
             }
-            else
-            {
-                txtAffectation.Text += cboAffectation.Text + "\n";
+            else if(compteur < nbPrsn.Value && cboAffectation.SelectedIndex != 0) {
+
+                if (lstAffectation.Items.Contains(cboAffectation.SelectedValue))
+                {
+                    btnEffacer_Click(sender, e);
+                    MessageBox.Show("erreur", "Vous avez déjà ajouté cette personne");
+                    return;
+                }
+                txtAffectation.Text += cboAffectation.Text + "\r\n";
                 lstAffectation.Items.Add(cboAffectation.SelectedValue);
                 cboAffectation.SelectedIndex = 0;
                 compteur += 1;
+                lblCompteur.Text = compteur.ToString();
                 
                 
             }
@@ -166,17 +192,12 @@ namespace ProjetStargate
                 if (nbCapture.ContainsKey(idEspece))
                 {
                     MessageBox.Show("Vous avez déjà ajouté cette espèce", "erreur");
-                    foreach (String key in nbCapture.Keys)
-                    {
-                        {
-                            nbCapture.Remove(key);
-                        }
-                    }
+                    nbCapture.Clear();
                     txtCapture.Text = "";
                     return;
                 }
-                txtCapture.Text+= cboCapture.Text + "--> objectif de capture: " + nudCapture.Value.ToString() +"\n";
-                nbCapture.Add(cboCapture.SelectedValue.ToString(), (int)nudCapture.Value);
+                txtCapture.Text+= cboCapture.Text + "--> objectif de capture: " + nudCapture.Value.ToString() +"\r\n";
+                nbCapture.Add(idEspece, (int)nudCapture.Value);
                 cboCapture.SelectedIndex = 0;
                 nudCapture.Value = 0;
             }
@@ -186,15 +207,70 @@ namespace ProjetStargate
         }
         private void btnValiderObjectif_Click(object sender, EventArgs e)
         {
-            if(nbCapture.Count >= 0)
+            if (nbCapture.Count >= 0)
             {
-                
+
                 txtCapture.Enabled = false;
                 cboCapture.Enabled = false;
                 btnAjouter.Enabled = false;
-                if(txtAffectation.Enabled == false && txtCapture.Enabled == false)
+                if (txtAffectation.Enabled == false && txtCapture.Enabled == false)
                 {
-                    string sql = "";
+                    foreach (string matricule in lstAffectation.Items)
+                    {
+                        string sql2 = $"INSERT INTO composer values ('{_form.planete}', {_form.numero}, '{matricule}')";
+                        try
+                        {
+                            SQLiteCommand cmd2 = new SQLiteCommand(sql2, Connexion.Connec);
+                            cmd2.ExecuteNonQuery();
+                        }
+                        catch (SQLiteException ex)
+                        {
+                            MessageBox.Show("Erreur lors de l'ajout du membre à la mission : " + ex.Message);
+                        }
+                    }
+                    MessageBox.Show("Equipe crée avec succès", "erreur");
+
+                    foreach (string id in nbCapture.Keys)
+                    {
+                        string sql = $"INSERT INTO ObjectifCapture values ('{_form.planete}', {_form.numero},{id}, {nbCapture[id]})";
+                        try
+                        {
+                            SQLiteCommand cmd = new SQLiteCommand(sql, Connexion.Connec);
+                            cmd.ExecuteNonQuery();
+                        }
+                        catch (SQLiteException ex)
+                        {
+                            MessageBox.Show("Erreur lors de l'ajout de l'objectif : " + ex.Message);
+
+                        }
+                    }
+                    MessageBox.Show("Les objectifs de capture ont bien été ajouté");
+                    this.DialogResult = DialogResult.OK;
+
+                }
+
+            }
+            else
+            {
+                txtCapture.Enabled = false;
+                cboCapture.Enabled = false;
+                btnAjouter.Enabled = false;
+                if (txtAffectation.Enabled == false && txtCapture.Enabled == false)
+                {
+                    foreach (string matricule in lstAffectation.Items)
+                    {
+                        string sql2 = $"INSERT INTO composer values ('{_form.planete}', {_form.numero}, '{matricule}')";
+                        try
+                        {
+                            SQLiteCommand cmd2 = new SQLiteCommand(sql2, Connexion.Connec);
+                            cmd2.ExecuteNonQuery();
+                        }
+                        catch (SQLiteException ex)
+                        {
+                            MessageBox.Show("Erreur lors de l'ajout du membre à la mission : " + ex.Message);
+                        }
+                    }
+                    MessageBox.Show("Equipe crée avec succès", "erreur");
                 }
             }
         }
@@ -225,6 +301,7 @@ namespace ProjetStargate
             cboAffectation.Enabled = true;
             btnAjouter.Enabled=true;
             compteur = 0;
+            lblCompteur.Text = "0";
         }
 
         private void btnEffacerObjectif_Click(object sender, EventArgs e)
@@ -233,6 +310,11 @@ namespace ProjetStargate
             cboCapture.Enabled = true;
             btnAjouter2.Enabled = true;
             txtCapture.Text = "";
+        }
+
+        private void lblCompteur_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
