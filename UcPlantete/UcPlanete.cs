@@ -40,7 +40,8 @@ namespace ProjetStargate
 
             try
             {
-                picPlanete.Image = Image.FromFile(@"images\" + nom + ".png");
+                string chemin = @"C:\Users\zakar\source\repos\Stargate\ressources\imagePlanète\" + nom + ".png";
+                picPlanete.Image = Image.FromFile(chemin);
             }
             catch { }
         }
