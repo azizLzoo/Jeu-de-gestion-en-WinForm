@@ -34,9 +34,9 @@
             this.btnRace = new System.Windows.Forms.Button();
             this.cboAllie = new System.Windows.Forms.CheckBox();
             this.cboEnnemi = new System.Windows.Forms.CheckBox();
-            this.userControl11 = new MissionTableauDeBords.UserControl1();
             this.pnlPlanete = new System.Windows.Forms.Panel();
             this.ucPlanete1 = new ProjetStargate.UcPlanete();
+            this.flowMissions = new System.Windows.Forms.FlowLayoutPanel();
             this.pnlPlanete.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -132,20 +132,11 @@
             this.cboEnnemi.Text = "Races ennemis";
             this.cboEnnemi.UseVisualStyleBackColor = false;
             // 
-            // userControl11
-            // 
-            this.userControl11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(34)))));
-            this.userControl11.Location = new System.Drawing.Point(192, 161);
-            this.userControl11.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.userControl11.Name = "userControl11";
-            this.userControl11.Size = new System.Drawing.Size(1086, 209);
-            this.userControl11.TabIndex = 6;
-            this.userControl11.Load += new System.EventHandler(this.userControl11_Load);
-            // 
             // pnlPlanete
             // 
             this.pnlPlanete.AutoScroll = true;
             this.pnlPlanete.BackColor = System.Drawing.Color.Black;
+            this.pnlPlanete.Controls.Add(this.flowMissions);
             this.pnlPlanete.Controls.Add(this.ucPlanete1);
             this.pnlPlanete.Location = new System.Drawing.Point(0, 67);
             this.pnlPlanete.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
@@ -162,12 +153,26 @@
             this.ucPlanete1.Name = "ucPlanete1";
             this.ucPlanete1.Size = new System.Drawing.Size(1388, 195);
             this.ucPlanete1.TabIndex = 0;
+            this.ucPlanete1.Load += new System.EventHandler(this.ucPlanete1_Load);
+            // 
+            // flowMissions
+            // 
+            this.flowMissions.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.flowMissions.AutoScroll = true;
+            this.flowMissions.BackColor = System.Drawing.Color.Transparent;
+            this.flowMissions.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.flowMissions.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.flowMissions.Location = new System.Drawing.Point(94, 109);
+            this.flowMissions.Name = "flowMissions";
+            this.flowMissions.Size = new System.Drawing.Size(1342, 604);
+            this.flowMissions.TabIndex = 1;
+            this.flowMissions.WrapContents = false;
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.White;
+            this.BackColor = System.Drawing.Color.Black;
             this.BackgroundImage = global::ProjetStargate.Properties.Resources.cockpit;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(1448, 825);
@@ -175,7 +180,6 @@
             this.Controls.Add(this.btnInfo);
             this.Controls.Add(this.btnTableau);
             this.Controls.Add(this.pnlPlanete);
-            this.Controls.Add(this.userControl11);
             this.Controls.Add(this.cboEnnemi);
             this.Controls.Add(this.cboAllie);
             this.Controls.Add(this.btnMission);
@@ -199,6 +203,7 @@
         private MissionTableauDeBords.UserControl1 userControl11;
         private System.Windows.Forms.Panel pnlPlanete;
         private UcPlanete ucPlanete1;
+        private System.Windows.Forms.FlowLayoutPanel flowMissions;
     }
 }
 

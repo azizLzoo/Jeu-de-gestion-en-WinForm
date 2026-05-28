@@ -1,4 +1,5 @@
 ﻿using BCrypt;
+using MissionTableauDeBords;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -19,31 +20,54 @@ namespace ProjetStargate
         {
             InitializeComponent();
         }
+        private void ChargerMissions()
+        {
+
+            flowMissions.Controls.Clear();
+            
+
+            string sql = @"SELECT m.nomPlanete, m.numero, m.dateDepart, m.dateRetour, m.matriculeChef, m.budget, 
+               mem.nom || ' ' || mem.prenom AS chef 
+               FROM Mission m
+               JOIN Membre mem ON m.matriculeChef = mem.matricule";
+            SQLiteCommand cmd = new SQLiteCommand(sql, Connexion.Connec);
+            SQLiteDataReader reader = cmd.ExecuteReader();
+            while (reader.Read())
+            {
+                UserControl1 uc = new UserControl1(
+                    "",
+                    reader["nomPlanete"].ToString() + " - Mission " + reader["numero"].ToString(),
+                    reader["dateDepart"].ToString(),
+                    reader["dateRetour"].ToString(),
+                    reader["chef"].ToString(),
+                    reader["budget"].ToString()
+                );
+                uc.Margin = new Padding(0, 15, 0, 15);
+                flowMissions.Controls.Add(uc);
+            }
+            this.Controls.Add(flowMissions);
+
+        }
+
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            
             btnTableau.Height = 65;
             btnInfo.Height = 45;
             btnRace.Height = 45;
             btnMission.Height = 45;
+            flowMissions.Padding = new Padding(10, 20, 10, 20);
+            flowMissions.BackColor = Color.FromArgb(10, 15, 24);
 
-
-            userControl11.Visible = true;
             pnlPlanete.Visible = false;
             string sqlNbMission = "SELECT COUNT(*) FROM Mission";
             int nbMission;
             string sql = "SELECT nomPlanete || '-' || numero AS nom, ";
-           /* try
-            {
-                SQLiteCommand cmdNb = new SQLiteCommand(sqlNbMission, Connexion.Connec);
-                nbMission = Convert.ToInt32(cmdNb.ExecuteScalar());
-                for(int i=0; i<nbMission; i++)
-                {
-
-                }
-
-            }*/
+            ChargerMissions();
         }
+
+        
 
         private void btnMission_Click(object sender, EventArgs e)
         {
@@ -78,7 +102,6 @@ namespace ProjetStargate
             btnRace.Height = 45;
             btnMission.Height = 45;
 
-            userControl11.Visible = false;
             pnlPlanete.Visible = true;
             pnlPlanete.Controls.Clear();
 
@@ -141,7 +164,6 @@ namespace ProjetStargate
             btnRace.Height = 65;
             btnMission.Height = 45;
 
-            userControl11.Visible = false;
             pnlPlanete.Visible = false;
         }
 
@@ -153,11 +175,20 @@ namespace ProjetStargate
             btnMission.Height = 45;
             
 
-            userControl11.Visible = true;
             pnlPlanete.Visible = false;
         }
 
         private void pictureBox1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void ucPlanete1_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void flowMissions_Paint(object sender, PaintEventArgs e)
         {
 
         }
