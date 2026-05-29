@@ -71,5 +71,8 @@
   <ItemGroup>
     <None Include="bin\Debug\loupe.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Artemis.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -1,14 +1,16 @@
-﻿using System;
+﻿using BCrypt;
+using MissionTableauDeBords;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Data.SQLite;
 using System.Drawing;
 using System.Linq;
+using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using BCrypt;
 
 namespace ProjetStargate
 {
@@ -18,38 +20,72 @@ namespace ProjetStargate
         {
             InitializeComponent();
         }
+        private void ChargerMissions()
+        {
+
+            flowMissions.Controls.Clear();
+            
+
+            string sql = @"SELECT m.nomPlanete, m.numero, m.dateDepart, m.dateRetour, m.matriculeChef, m.budget, 
+                           mem.nom || ' ' || mem.prenom AS chef,
+                           CASE WHEN m.dateRetour < date('now') THEN 'Terminée' ELSE 'En cours' END AS statut
+                        FROM Mission m
+                        JOIN Membre mem ON m.matriculeChef = mem.matricule
+                        ORDER BY 4 DESC";
+            SQLiteCommand cmd = new SQLiteCommand(sql, Connexion.Connec);
+            SQLiteDataReader reader = cmd.ExecuteReader();
+            while (reader.Read())
+            {
+                UserControl1 uc = new UserControl1(
+                    "",
+                    reader["nomPlanete"].ToString() + " - Mission " + reader["numero"].ToString(),
+                    reader["dateDepart"].ToString(),
+                    reader["dateRetour"].ToString(),
+                    reader["chef"].ToString(),
+                    reader["budget"].ToString(),
+                    reader["statut"].ToString()
+                );
+
+                if(uc.statut == "Terminée")
+                {
+                    uc.lblStatut.ForeColor = Color.FromArgb(255, 0, 0);
+                }
+                else {
+                    uc.lblStatut.ForeColor = Color.FromArgb(0, 255, 0);
+                 }
+                uc.Margin = new Padding(0, 15, 0, 15);
+                flowMissions.Controls.Add(uc);
+            }
+            this.Controls.Add(flowMissions);
+
+        }
+
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            
+            btnTableau.Height = 65;
+            btnInfo.Height = 45;
+            btnRace.Height = 45;
+            btnMission.Height = 45;
+            flowMissions.Padding = new Padding(10, 20, 10, 20);
+            flowMissions.BackColor = Color.FromArgb(10, 15, 24);
+
+            pnlPlanete.Visible = false;
             string sqlNbMission = "SELECT COUNT(*) FROM Mission";
             int nbMission;
             string sql = "SELECT nomPlanete || '-' || numero AS nom, ";
-           /* try
-            {
-                SQLiteCommand cmdNb = new SQLiteCommand(sqlNbMission, Connexion.Connec);
-                nbMission = Convert.ToInt32(cmdNb.ExecuteScalar());
-                for(int i=0; i<nbMission; i++)
-                {
-
-                }
-
-            }*/
+            ChargerMissions();
         }
+
+        
 
         private void btnMission_Click(object sender, EventArgs e)
         {
-            cboAllie.Visible = false;
-            cboEnnemi.Visible = false;
-
             btnTableau.Height = 45;
             btnInfo.Height = 45;
             btnRace.Height = 45;
             btnMission.Height = 65;
-
-            btnInfo.Font = new Font(btnInfo.Font, FontStyle.Regular);
-            btnTableau.Font = new Font(btnTableau.Font, FontStyle.Regular);
-            btnMission.Font = new Font(btnMission.Font, FontStyle.Bold);
-            btnRace.Font = new Font(btnRace.Font, FontStyle.Regular);
 
 
             Form3 authentification = new Form3();
@@ -58,25 +94,25 @@ namespace ProjetStargate
             {
                 NouvelleMission mission = new NouvelleMission();
                 mission.ShowDialog();
+                if (mission.DialogResult == DialogResult.OK)
+                {
+                    parametreNouvelleMission parametre = new parametreNouvelleMission(mission.nomMission, mission.chef, mission);
+                    parametre.ShowDialog();
+                    if(parametre.DialogResult == DialogResult.OK)
+                    {
+                        Form1_Load(sender, e);
+                    }
+                }
             }
         }
 
         private void btnInfo_Click(object sender, EventArgs e)
         {
-            cboAllie.Visible = false;
-            cboEnnemi.Visible = false;
-
             btnTableau.Height = 45;
             btnInfo.Height = 65;
             btnRace.Height = 45;
             btnMission.Height = 45;
 
-            btnInfo.Font = new Font(btnInfo.Font, FontStyle.Bold);
-            btnTableau.Font = new Font(btnTableau.Font, FontStyle.Regular);
-            btnMission.Font = new Font(btnMission.Font, FontStyle.Regular);
-            btnRace.Font = new Font(btnRace.Font, FontStyle.Regular);
-
-            userControl11.Visible = false;
             pnlPlanete.Visible = true;
             pnlPlanete.Controls.Clear();
 
@@ -92,7 +128,7 @@ namespace ProjetStargate
 
             // Créer un UC par planète et l'ajouter dans le groupbox
             int x = 10;
-            int y = 50;
+            int y = 20;
             foreach (DataRow row in MesDatas.DsGlobal.Tables["Planete"].Rows)
             {
                 string nom = row["nom"].ToString();
@@ -134,44 +170,36 @@ namespace ProjetStargate
 
         private void btnRace_Click(object sender, EventArgs e)
         {
-            cboAllie.Visible = true;
-            cboEnnemi.Visible = true;
-
             btnTableau.Height = 45;
             btnInfo.Height = 45;
             btnRace.Height = 65;
             btnMission.Height = 45;
 
-            btnInfo.Font = new Font(btnInfo.Font, FontStyle.Regular);
-            btnTableau.Font = new Font(btnTableau.Font, FontStyle.Regular);
-            btnMission.Font = new Font(btnMission.Font, FontStyle.Regular);
-            btnRace.Font = new Font(btnRace.Font, FontStyle.Bold);
-
-            userControl11.Visible = false;
             pnlPlanete.Visible = false;
         }
 
         private void btnTableau_Click(object sender, EventArgs e)
         {
-            cboAllie.Visible = false;
-            cboEnnemi.Visible = false;
-
             btnTableau.Height = 65;
             btnInfo.Height = 45;
             btnRace.Height = 45;
             btnMission.Height = 45;
+            
 
-            btnInfo.Font = new Font(btnInfo.Font, FontStyle.Regular);
-            btnTableau.Font = new Font(btnTableau.Font, FontStyle.Bold);
-            btnMission.Font = new Font(btnMission.Font, FontStyle.Regular);
-            btnRace.Font = new Font(btnRace.Font, FontStyle.Regular);
-
-
-            userControl11.Visible = true;
             pnlPlanete.Visible = false;
         }
 
         private void pictureBox1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void ucPlanete1_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void flowMissions_Paint(object sender, PaintEventArgs e)
         {
 
         }
