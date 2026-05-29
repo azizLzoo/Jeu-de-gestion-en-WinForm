@@ -1,5 +1,8 @@
 <Solution>
   <Project Path="MissionTableauDeBords/MissionTableauDeBords.csproj" Id="a94a01bf-bf49-4ba9-9e09-d2f30588c828" />
   <Project Path="ProjetStargate.csproj" Id="368d2bf0-51f9-46cc-8d07-1ac0e4d5fe72" />
+  <Project Path="ProjetStargateCore/ProjetStargateCore.csproj" Id="0e744244-2fd0-4f74-8a6d-6a122974582e" />
   <Project Path="UcPlantete/UcPlantete.csproj" Id="f5568445-c8b9-4b53-a0cc-a40c65017233" />
+  <Project Path="visionMission/membreEquipe/membreEquipe.csproj" Id="bb0ab629-7a27-4d5d-9ae9-4f4624353393" />
+  <Project Path="visionMission/visionMission.csproj" Id="474f5338-e7b4-474a-9cab-1395afe7a0b1" />
 </Solution>

@@ -54,7 +54,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Connexion.cs" />
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -67,7 +66,6 @@
     <Compile Include="Form3.Designer.cs">
       <DependentUpon>Form3.cs</DependentUpon>
     </Compile>
-    <Compile Include="mesDatas.cs" />
     <Compile Include="NouvelleMission.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -119,16 +117,6 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="MissionTableauDeBords\MissionTableauDeBords.csproj">
-      <Project>{A94A01BF-BF49-4BA9-9E09-D2F30588C828}</Project>
-      <Name>MissionTableauDeBords</Name>
-    </ProjectReference>
-    <ProjectReference Include="UcPlantete\UcPlantete.csproj">
-      <Project>{F5568445-C8B9-4B53-A0CC-A40C65017233}</Project>
-      <Name>UcPlantete</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="bin\Debug\cockpit.jpg" />
   </ItemGroup>
   <ItemGroup>
@@ -143,7 +131,24 @@
   <ItemGroup>
     <None Include="ressources\cockpit.jpg" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="MissionTableauDeBords\MissionTableauDeBords.csproj">
+      <Project>{a94a01bf-bf49-4ba9-9e09-d2f30588c828}</Project>
+      <Name>MissionTableauDeBords</Name>
+    </ProjectReference>
+    <ProjectReference Include="ProjetStargateCore\ProjetStargateCore.csproj">
+      <Project>{0e744244-2fd0-4f74-8a6d-6a122974582e}</Project>
+      <Name>ProjetStargateCore</Name>
+    </ProjectReference>
+    <ProjectReference Include="UcPlantete\UcPlantete.csproj">
+      <Project>{f5568445-c8b9-4b53-a0cc-a40c65017233}</Project>
+      <Name>UcPlantete</Name>
+    </ProjectReference>
+    <ProjectReference Include="visionMission\visionMission.csproj">
+      <Project>{474f5338-e7b4-474a-9cab-1395afe7a0b1}</Project>
+      <Name>visionMission</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.119.0\build\net46\Stub.System.Data.SQLite.Core.NetFramework.targets" Condition="Exists('packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.119.0\build\net46\Stub.System.Data.SQLite.Core.NetFramework.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

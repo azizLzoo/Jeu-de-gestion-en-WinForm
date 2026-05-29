@@ -28,7 +28,10 @@ namespace ProjetStargate
 
             string sql = @"SELECT m.nomPlanete, m.numero, m.dateDepart, m.dateRetour, m.matriculeChef, m.budget, 
                            mem.nom || ' ' || mem.prenom AS chef,
-                           CASE WHEN m.dateRetour < date('now') THEN 'Terminée' ELSE 'En cours' END AS statut
+                           CASE 
+                            WHEN m.dateDepart > date('now') THEN 'À venir'
+                            WHEN m.dateRetour < date('now') THEN 'Terminée' 
+                            ELSE 'En cours' END AS statut
                         FROM Mission m
                         JOIN Membre mem ON m.matriculeChef = mem.matricule
                         ORDER BY 4 DESC";
@@ -45,14 +48,20 @@ namespace ProjetStargate
                     reader["budget"].ToString(),
                     reader["statut"].ToString()
                 );
-
+                uc.planete = reader["nomPlanete"].ToString();
+                uc.numero = reader["numero"].ToString();
                 if(uc.statut == "Terminée")
                 {
                     uc.lblStatut.ForeColor = Color.FromArgb(255, 0, 0);
                 }
-                else {
+                else if(uc.statut == "En cours") {
                     uc.lblStatut.ForeColor = Color.FromArgb(0, 255, 0);
                  }
+                else
+                {
+                    uc.lblStatut.ForeColor = Color.FromArgb(255, 255, 0);
+                }
+
                 uc.Margin = new Padding(0, 15, 0, 15);
                 flowMissions.Controls.Add(uc);
             }
@@ -60,7 +69,53 @@ namespace ProjetStargate
 
         }
 
+        private void ChargerDonneesDeconnectees()
+        {
+            ProjetStargate.MesDatas.DsGlobal.Clear();
 
+            string sqlMission = "SELECT * FROM Mission";
+            string sqlComposer = "SELECT * FROM composer";
+            string sqlMembre = "SELECT * FROM membre";
+            string sqlMilitaire = "SELECT * FROM Militaire";
+            string sqlCivil = "SELECT * FROM Civil";
+            string sqlObjectif = "SELECT * FROM ObjectifCapture";
+
+            try
+            {
+                SQLiteDataAdapter daMission = new SQLiteDataAdapter(sqlMission, Connexion.Connec);
+                daMission.Fill(ProjetStargate.MesDatas.DsGlobal, "Mission");
+
+                SQLiteDataAdapter daComposer = new SQLiteDataAdapter(sqlComposer, Connexion.Connec);
+                daComposer.Fill(ProjetStargate.MesDatas.DsGlobal, "Composer");
+
+                SQLiteDataAdapter daMembre = new SQLiteDataAdapter(sqlMembre, Connexion.Connec);
+                daMembre.Fill(ProjetStargate.MesDatas.DsGlobal, "Membre");
+
+                SQLiteDataAdapter daMilitaire = new SQLiteDataAdapter(sqlMilitaire, Connexion.Connec);
+                daMilitaire.Fill(ProjetStargate.MesDatas.DsGlobal, "Militaire");
+
+                SQLiteDataAdapter daCivil = new SQLiteDataAdapter(sqlCivil, Connexion.Connec);
+                daCivil.Fill(ProjetStargate.MesDatas.DsGlobal, "Civil");
+
+                SQLiteDataAdapter daObjectif = new SQLiteDataAdapter(sqlObjectif, Connexion.Connec);
+                daObjectif.Fill(ProjetStargate.MesDatas.DsGlobal, "ObjectifCapture");
+            }
+            catch (SQLiteException ex)
+            {
+                MessageBox.Show("Erreur lors du chargement des données en mode déconnecté : " + ex.Message);
+            }
+        }
+
+        public void OuvrirVisionMission(string cheminImage, string nom, string budget, string dateDebut, string dateFin, string chef, string planete, string numero)
+        {
+           
+
+            // 2. On instancie la fenêtre de détails en lui fournissant ses données textuelles
+            visionMission fenetre = new visionMission(cheminImage, nom, budget, dateDebut, dateFin, chef, planete, numero);
+
+            // 3. On l'affiche fièrement à l'écran !
+            fenetre.Show();
+        }
         private void Form1_Load(object sender, EventArgs e)
         {
             
@@ -70,6 +125,7 @@ namespace ProjetStargate
             btnMission.Height = 45;
             flowMissions.Padding = new Padding(10, 20, 10, 20);
             flowMissions.BackColor = Color.FromArgb(10, 15, 24);
+            ChargerDonneesDeconnectees();
 
             pnlPlanete.Visible = false;
             string sqlNbMission = "SELECT COUNT(*) FROM Mission";
@@ -108,6 +164,7 @@ namespace ProjetStargate
 
         private void btnInfo_Click(object sender, EventArgs e)
         {
+            
             btnTableau.Height = 45;
             btnInfo.Height = 65;
             btnRace.Height = 45;

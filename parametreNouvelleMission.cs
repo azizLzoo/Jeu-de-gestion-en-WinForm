@@ -111,7 +111,7 @@ namespace ProjetStargate
 
         private void grpObjectif_Enter(object sender, EventArgs e)
         {
-            
+            lblChef2.Text = lblChef.Text;
             string sqlMembre = "SELECT \r\n    m.matricule,\r\n    m.nom || ' ' || m.prenom || ' - Civil: ' || c.Specialite AS affichage\r\nFROM Membre m\r\nINNER JOIN Civil c ON m.matricule = c.matriculeMembre\r\n\r\nUNION ALL\r\n\r\nSELECT \r\n    m.matricule,\r\n    m.nom || ' ' || m.prenom || ' - Militaire: ' || mil.grade AS affichage\r\nFROM Membre m\r\nINNER JOIN Militaire mil ON m.matricule = mil.matriculeMembre";
             string sqlEspece = "SELECT a.id, a.nom || ' - ' || a.couleur AS affichage FROM Espece a JOIN Ennemi e ON a.id = e.idEspece";
             try
@@ -207,72 +207,62 @@ namespace ProjetStargate
         }
         private void btnValiderObjectif_Click(object sender, EventArgs e)
         {
-            if (nbCapture.Count >= 0)
+            if (Connexion.Connec.State != System.Data.ConnectionState.Open)
             {
-
-                txtCapture.Enabled = false;
-                cboCapture.Enabled = false;
-                btnAjouter.Enabled = false;
-                if (txtAffectation.Enabled == false && txtCapture.Enabled == false)
-                {
-                    foreach (string matricule in lstAffectation.Items)
-                    {
-                        string sql2 = $"INSERT INTO composer values ('{_form.planete}', {_form.numero}, '{matricule}')";
-                        try
-                        {
-                            SQLiteCommand cmd2 = new SQLiteCommand(sql2, Connexion.Connec);
-                            cmd2.ExecuteNonQuery();
-                        }
-                        catch (SQLiteException ex)
-                        {
-                            MessageBox.Show("Erreur lors de l'ajout du membre à la mission : " + ex.Message);
-                        }
-                    }
-                    MessageBox.Show("Equipe crée avec succès", "erreur");
-
-                    foreach (string id in nbCapture.Keys)
-                    {
-                        string sql = $"INSERT INTO ObjectifCapture values ('{_form.planete}', {_form.numero},{id}, {nbCapture[id]})";
-                        try
-                        {
-                            SQLiteCommand cmd = new SQLiteCommand(sql, Connexion.Connec);
-                            cmd.ExecuteNonQuery();
-                        }
-                        catch (SQLiteException ex)
-                        {
-                            MessageBox.Show("Erreur lors de l'ajout de l'objectif : " + ex.Message);
-
-                        }
-                    }
-                    MessageBox.Show("Les objectifs de capture ont bien été ajouté");
-                    this.DialogResult = DialogResult.OK;
-
-                }
-
+                MessageBox.Show("La base de données n'est pas disponible !", "Erreur",
+                                MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
-            else
+            txtCapture.Enabled = false;
+            cboCapture.Enabled = false;
+            btnAjouter.Enabled = false;
+
+            if (txtAffectation.Enabled || txtCapture.Enabled)
             {
-                txtCapture.Enabled = false;
-                cboCapture.Enabled = false;
-                btnAjouter.Enabled = false;
-                if (txtAffectation.Enabled == false && txtCapture.Enabled == false)
+                return;
+            }
+
+            foreach (string matricule in lstAffectation.Items)
+            {
+                string sql2 = "INSERT INTO composer VALUES (@planete, @numero, @matricule)";
+                try
                 {
-                    foreach (string matricule in lstAffectation.Items)
-                    {
-                        string sql2 = $"INSERT INTO composer values ('{_form.planete}', {_form.numero}, '{matricule}')";
-                        try
-                        {
-                            SQLiteCommand cmd2 = new SQLiteCommand(sql2, Connexion.Connec);
-                            cmd2.ExecuteNonQuery();
-                        }
-                        catch (SQLiteException ex)
-                        {
-                            MessageBox.Show("Erreur lors de l'ajout du membre à la mission : " + ex.Message);
-                        }
-                    }
-                    MessageBox.Show("Equipe crée avec succès", "erreur");
+                    SQLiteCommand cmd2 = new SQLiteCommand(sql2, Connexion.Connec);
+                    cmd2.Parameters.AddWithValue("@planete", _form.planete);
+                    cmd2.Parameters.AddWithValue("@numero", _form.numero);
+                    cmd2.Parameters.AddWithValue("@matricule", matricule);
+                    cmd2.ExecuteNonQuery();
+                }
+                catch (SQLiteException ex)
+                {
+                    MessageBox.Show("Erreur lors de l'ajout du membre à la mission : " + ex.Message);
                 }
             }
+            MessageBox.Show("Équipe créée avec succès", "Succès", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            if (nbCapture != null && nbCapture.Count > 0)
+            {
+                foreach (string id in nbCapture.Keys)
+                {
+                    string sql = "INSERT INTO ObjectifCapture VALUES (@planete, @numero, @id, @quantite)";
+                    try
+                    {
+                        SQLiteCommand cmd = new SQLiteCommand(sql, Connexion.Connec);
+                        cmd.Parameters.AddWithValue("@planete", _form.planete);
+                        cmd.Parameters.AddWithValue("@numero", _form.numero);
+                        cmd.Parameters.AddWithValue("@id", id);
+                        cmd.Parameters.AddWithValue("@quantite", nbCapture[id]);
+                        cmd.ExecuteNonQuery();
+                    }
+                    catch (SQLiteException ex)
+                    {
+                        MessageBox.Show("Erreur lors de l'ajout de l'objectif : " + ex.Message);
+                    }
+                }
+                MessageBox.Show("Les objectifs de capture ont bien été ajoutés", "Succès", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+
+            this.DialogResult = DialogResult.OK;
         }
 
         private void button1_Click(object sender, EventArgs e)

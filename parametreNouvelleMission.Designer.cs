@@ -31,6 +31,12 @@
             this.lblParametreMission = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.grpObjectif = new System.Windows.Forms.GroupBox();
+            this.lblRetour = new System.Windows.Forms.Label();
+            this.lblDepart = new System.Windows.Forms.Label();
+            this.lblBud = new System.Windows.Forms.Label();
+            this.lblDatabaz = new System.Windows.Forms.Label();
+            this.lblNb = new System.Windows.Forms.Label();
+            this.lblCompteur = new System.Windows.Forms.Label();
             this.lstAffectation = new System.Windows.Forms.ListBox();
             this.btnEffacerObjectif = new System.Windows.Forms.Button();
             this.btnEffacer = new System.Windows.Forms.Button();
@@ -45,7 +51,7 @@
             this.lblCapture = new System.Windows.Forms.Label();
             this.cboAffectation = new System.Windows.Forms.ComboBox();
             this.lblAffectation = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
+            this.lblChef2 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.nbPrsn = new System.Windows.Forms.NumericUpDown();
             this.lblChef = new System.Windows.Forms.Label();
@@ -65,12 +71,6 @@
             this.lblFeuilleRoute = new System.Windows.Forms.Label();
             this.txtFeuileRoute = new System.Windows.Forms.TextBox();
             this.lblDateDepart = new System.Windows.Forms.Label();
-            this.lblCompteur = new System.Windows.Forms.Label();
-            this.lblNb = new System.Windows.Forms.Label();
-            this.lblDatabaz = new System.Windows.Forms.Label();
-            this.lblBud = new System.Windows.Forms.Label();
-            this.lblRetour = new System.Windows.Forms.Label();
-            this.lblDepart = new System.Windows.Forms.Label();
             this.groupBox1.SuspendLayout();
             this.grpObjectif.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudCapture)).BeginInit();
@@ -140,7 +140,7 @@
             this.grpObjectif.Controls.Add(this.lblCapture);
             this.grpObjectif.Controls.Add(this.cboAffectation);
             this.grpObjectif.Controls.Add(this.lblAffectation);
-            this.grpObjectif.Controls.Add(this.label8);
+            this.grpObjectif.Controls.Add(this.lblChef2);
             this.grpObjectif.Controls.Add(this.label9);
             this.grpObjectif.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.125F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grpObjectif.Location = new System.Drawing.Point(0, 0);
@@ -151,6 +151,73 @@
             this.grpObjectif.Text = "Nouvelle mission";
             this.grpObjectif.Visible = false;
             this.grpObjectif.Enter += new System.EventHandler(this.grpObjectif_Enter);
+            // 
+            // lblRetour
+            // 
+            this.lblRetour.AutoSize = true;
+            this.lblRetour.BackColor = System.Drawing.Color.Transparent;
+            this.lblRetour.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblRetour.Location = new System.Drawing.Point(34, 246);
+            this.lblRetour.Name = "lblRetour";
+            this.lblRetour.Size = new System.Drawing.Size(153, 29);
+            this.lblRetour.TabIndex = 68;
+            this.lblRetour.Text = "Date Retour :";
+            // 
+            // lblDepart
+            // 
+            this.lblDepart.AutoSize = true;
+            this.lblDepart.BackColor = System.Drawing.Color.Transparent;
+            this.lblDepart.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDepart.Location = new System.Drawing.Point(34, 198);
+            this.lblDepart.Name = "lblDepart";
+            this.lblDepart.Size = new System.Drawing.Size(153, 29);
+            this.lblDepart.TabIndex = 67;
+            this.lblDepart.Text = "Date Départ :";
+            // 
+            // lblBud
+            // 
+            this.lblBud.AutoSize = true;
+            this.lblBud.BackColor = System.Drawing.Color.Transparent;
+            this.lblBud.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblBud.Location = new System.Drawing.Point(31, 334);
+            this.lblBud.Name = "lblBud";
+            this.lblBud.Size = new System.Drawing.Size(102, 29);
+            this.lblBud.TabIndex = 66;
+            this.lblBud.Text = "Budget :";
+            // 
+            // lblDatabaz
+            // 
+            this.lblDatabaz.AutoSize = true;
+            this.lblDatabaz.BackColor = System.Drawing.Color.Transparent;
+            this.lblDatabaz.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDatabaz.Location = new System.Drawing.Point(31, 286);
+            this.lblDatabaz.Name = "lblDatabaz";
+            this.lblDatabaz.Size = new System.Drawing.Size(201, 29);
+            this.lblDatabaz.TabIndex = 65;
+            this.lblDatabaz.Text = "Objectif Databaz :";
+            // 
+            // lblNb
+            // 
+            this.lblNb.AutoSize = true;
+            this.lblNb.BackColor = System.Drawing.Color.Transparent;
+            this.lblNb.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNb.Location = new System.Drawing.Point(567, 362);
+            this.lblNb.Name = "lblNb";
+            this.lblNb.Size = new System.Drawing.Size(22, 31);
+            this.lblNb.TabIndex = 64;
+            this.lblNb.Text = "/";
+            // 
+            // lblCompteur
+            // 
+            this.lblCompteur.AutoSize = true;
+            this.lblCompteur.BackColor = System.Drawing.Color.Transparent;
+            this.lblCompteur.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblCompteur.Location = new System.Drawing.Point(539, 362);
+            this.lblCompteur.Name = "lblCompteur";
+            this.lblCompteur.Size = new System.Drawing.Size(22, 31);
+            this.lblCompteur.TabIndex = 63;
+            this.lblCompteur.Text = "/";
+            this.lblCompteur.Click += new System.EventHandler(this.lblCompteur_Click);
             // 
             // lstAffectation
             // 
@@ -305,16 +372,16 @@
             this.lblAffectation.TabIndex = 47;
             this.lblAffectation.Text = "4 - Affectation des membres";
             // 
-            // label8
+            // lblChef2
             // 
-            this.label8.AutoSize = true;
-            this.label8.BackColor = System.Drawing.Color.Transparent;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(33, 146);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(63, 29);
-            this.label8.TabIndex = 44;
-            this.label8.Text = "Chef";
+            this.lblChef2.AutoSize = true;
+            this.lblChef2.BackColor = System.Drawing.Color.Transparent;
+            this.lblChef2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblChef2.Location = new System.Drawing.Point(33, 146);
+            this.lblChef2.Name = "lblChef2";
+            this.lblChef2.Size = new System.Drawing.Size(63, 29);
+            this.lblChef2.TabIndex = 44;
+            this.lblChef2.Text = "Chef";
             // 
             // label9
             // 
@@ -505,73 +572,6 @@
             this.lblDateDepart.TabIndex = 24;
             this.lblDateDepart.Text = "Date Départ";
             // 
-            // lblCompteur
-            // 
-            this.lblCompteur.AutoSize = true;
-            this.lblCompteur.BackColor = System.Drawing.Color.Transparent;
-            this.lblCompteur.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCompteur.Location = new System.Drawing.Point(539, 362);
-            this.lblCompteur.Name = "lblCompteur";
-            this.lblCompteur.Size = new System.Drawing.Size(22, 31);
-            this.lblCompteur.TabIndex = 63;
-            this.lblCompteur.Text = "/";
-            this.lblCompteur.Click += new System.EventHandler(this.lblCompteur_Click);
-            // 
-            // lblNb
-            // 
-            this.lblNb.AutoSize = true;
-            this.lblNb.BackColor = System.Drawing.Color.Transparent;
-            this.lblNb.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNb.Location = new System.Drawing.Point(567, 362);
-            this.lblNb.Name = "lblNb";
-            this.lblNb.Size = new System.Drawing.Size(22, 31);
-            this.lblNb.TabIndex = 64;
-            this.lblNb.Text = "/";
-            // 
-            // lblDatabaz
-            // 
-            this.lblDatabaz.AutoSize = true;
-            this.lblDatabaz.BackColor = System.Drawing.Color.Transparent;
-            this.lblDatabaz.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDatabaz.Location = new System.Drawing.Point(31, 286);
-            this.lblDatabaz.Name = "lblDatabaz";
-            this.lblDatabaz.Size = new System.Drawing.Size(201, 29);
-            this.lblDatabaz.TabIndex = 65;
-            this.lblDatabaz.Text = "Objectif Databaz :";
-            // 
-            // lblBud
-            // 
-            this.lblBud.AutoSize = true;
-            this.lblBud.BackColor = System.Drawing.Color.Transparent;
-            this.lblBud.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblBud.Location = new System.Drawing.Point(31, 334);
-            this.lblBud.Name = "lblBud";
-            this.lblBud.Size = new System.Drawing.Size(102, 29);
-            this.lblBud.TabIndex = 66;
-            this.lblBud.Text = "Budget :";
-            // 
-            // lblRetour
-            // 
-            this.lblRetour.AutoSize = true;
-            this.lblRetour.BackColor = System.Drawing.Color.Transparent;
-            this.lblRetour.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblRetour.Location = new System.Drawing.Point(34, 246);
-            this.lblRetour.Name = "lblRetour";
-            this.lblRetour.Size = new System.Drawing.Size(153, 29);
-            this.lblRetour.TabIndex = 68;
-            this.lblRetour.Text = "Date Retour :";
-            // 
-            // lblDepart
-            // 
-            this.lblDepart.AutoSize = true;
-            this.lblDepart.BackColor = System.Drawing.Color.Transparent;
-            this.lblDepart.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDepart.Location = new System.Drawing.Point(34, 198);
-            this.lblDepart.Name = "lblDepart";
-            this.lblDepart.Size = new System.Drawing.Size(153, 29);
-            this.lblDepart.TabIndex = 67;
-            this.lblDepart.Text = "Date Départ :";
-            // 
             // parametreNouvelleMission
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
@@ -620,7 +620,7 @@
         private System.Windows.Forms.Label lblCapture;
         private System.Windows.Forms.ComboBox cboAffectation;
         private System.Windows.Forms.Label lblAffectation;
-        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.Label lblChef2;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Button btnAjouter2;
         private System.Windows.Forms.Button btnAjouter;
