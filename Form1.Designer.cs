@@ -175,7 +175,7 @@
             this.BackColor = System.Drawing.Color.Black;
             this.BackgroundImage = global::ProjetStargate.Properties.Resources.cockpit;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(1640, 982);
+            this.ClientSize = new System.Drawing.Size(1449, 949);
             this.Controls.Add(this.btnRace);
             this.Controls.Add(this.btnInfo);
             this.Controls.Add(this.btnTableau);
