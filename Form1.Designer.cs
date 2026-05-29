@@ -35,8 +35,8 @@
             this.cboAllie = new System.Windows.Forms.CheckBox();
             this.cboEnnemi = new System.Windows.Forms.CheckBox();
             this.pnlPlanete = new System.Windows.Forms.Panel();
-            this.ucPlanete1 = new ProjetStargate.UcPlanete();
             this.flowMissions = new System.Windows.Forms.FlowLayoutPanel();
+            this.ucPlanete1 = new ProjetStargate.UcPlanete();
             this.pnlPlanete.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -145,16 +145,6 @@
             this.pnlPlanete.TabIndex = 7;
             this.pnlPlanete.Visible = false;
             // 
-            // ucPlanete1
-            // 
-            this.ucPlanete1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(34)))));
-            this.ucPlanete1.Location = new System.Drawing.Point(30, 84);
-            this.ucPlanete1.Margin = new System.Windows.Forms.Padding(6, 8, 6, 8);
-            this.ucPlanete1.Name = "ucPlanete1";
-            this.ucPlanete1.Size = new System.Drawing.Size(1388, 195);
-            this.ucPlanete1.TabIndex = 0;
-            this.ucPlanete1.Load += new System.EventHandler(this.ucPlanete1_Load);
-            // 
             // flowMissions
             // 
             this.flowMissions.Anchor = System.Windows.Forms.AnchorStyles.None;
@@ -168,6 +158,16 @@
             this.flowMissions.TabIndex = 1;
             this.flowMissions.WrapContents = false;
             // 
+            // ucPlanete1
+            // 
+            this.ucPlanete1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(34)))));
+            this.ucPlanete1.Location = new System.Drawing.Point(30, 84);
+            this.ucPlanete1.Margin = new System.Windows.Forms.Padding(6, 8, 6, 8);
+            this.ucPlanete1.Name = "ucPlanete1";
+            this.ucPlanete1.Size = new System.Drawing.Size(1388, 195);
+            this.ucPlanete1.TabIndex = 0;
+            this.ucPlanete1.Load += new System.EventHandler(this.ucPlanete1_Load);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
@@ -175,7 +175,7 @@
             this.BackColor = System.Drawing.Color.Black;
             this.BackgroundImage = global::ProjetStargate.Properties.Resources.cockpit;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(1448, 825);
+            this.ClientSize = new System.Drawing.Size(1640, 982);
             this.Controls.Add(this.btnRace);
             this.Controls.Add(this.btnInfo);
             this.Controls.Add(this.btnTableau);

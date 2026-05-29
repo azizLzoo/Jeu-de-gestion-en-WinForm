@@ -23,12 +23,13 @@ namespace MissionTableauDeBords
         public string dateFin { get { return _dateFin; } set { _dateFin = value; if (lblDateFin != null) lblDateFin.Text = value; } }
         public string chef { get { return _chef; } set { _chef = value; if (lblChef != null) lblChef.Text = value; } }
         public string budget { get { return _budget; } set { _budget = value; if (lblBudget != null) lblBudget.Text = value; } }
+        public string statut { get { return lblStatut.Text; } set { lblStatut.Text = value; } }
         public UserControl1() 
         {
             InitializeComponent();
 
         }
-        public UserControl1(string logo, string titre, string debut, string fin, string chef, string budget)
+        public UserControl1(string logo, string titre, string debut, string fin, string chef, string budget, string statut)
         {
             InitializeComponent();
             lblNom.Text = titre;
@@ -36,6 +37,7 @@ namespace MissionTableauDeBords
             lblDateFin.Text = "Fin : " + fin;
             lblChef.Text = "Commandant : " + chef;
             lblBudget.Text ="Budget : " + budget + "€";
+            lblStatut.Text = statut;
             this.SetStyle(ControlStyles.SupportsTransparentBackColor, true);
             this.SetStyle(ControlStyles.Opaque, false);
         }

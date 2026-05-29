@@ -36,6 +36,7 @@
             this.picLoupe = new System.Windows.Forms.PictureBox();
             this.pictureBox4 = new System.Windows.Forms.PictureBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.lblStatut = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.picLoupe)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -68,7 +69,7 @@
             this.lblDateFin.AutoSize = true;
             this.lblDateFin.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDateFin.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(184)))), ((int)(((byte)(212)))), ((int)(((byte)(227)))));
-            this.lblDateFin.Location = new System.Drawing.Point(749, 84);
+            this.lblDateFin.Location = new System.Drawing.Point(788, 84);
             this.lblDateFin.Name = "lblDateFin";
             this.lblDateFin.Size = new System.Drawing.Size(120, 39);
             this.lblDateFin.TabIndex = 3;
@@ -79,7 +80,7 @@
             this.lblBudget.AutoSize = true;
             this.lblBudget.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblBudget.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(184)))), ((int)(((byte)(212)))), ((int)(((byte)(227)))));
-            this.lblBudget.Location = new System.Drawing.Point(749, 141);
+            this.lblBudget.Location = new System.Drawing.Point(788, 141);
             this.lblBudget.Name = "lblBudget";
             this.lblBudget.Size = new System.Drawing.Size(147, 39);
             this.lblBudget.TabIndex = 4;
@@ -101,6 +102,7 @@
             this.picLoupe.BackColor = System.Drawing.Color.Transparent;
             this.picLoupe.BackgroundImage = global::MissionTableauDeBords.Properties.Resources.loupe;
             this.picLoupe.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.picLoupe.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.picLoupe.Cursor = System.Windows.Forms.Cursors.Hand;
             this.picLoupe.Location = new System.Drawing.Point(1103, 70);
             this.picLoupe.Name = "picLoupe";
@@ -127,11 +129,23 @@
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
             // 
+            // lblStatut
+            // 
+            this.lblStatut.AutoSize = true;
+            this.lblStatut.Font = new System.Drawing.Font("Calibri", 16.125F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblStatut.ForeColor = System.Drawing.Color.Cyan;
+            this.lblStatut.Location = new System.Drawing.Point(786, 18);
+            this.lblStatut.Name = "lblStatut";
+            this.lblStatut.Size = new System.Drawing.Size(129, 53);
+            this.lblStatut.TabIndex = 9;
+            this.lblStatut.Text = "statut";
+            // 
             // UserControl1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(34)))));
+            this.Controls.Add(this.lblStatut);
             this.Controls.Add(this.picLoupe);
             this.Controls.Add(this.pictureBox4);
             this.Controls.Add(this.lblChef);
@@ -161,5 +175,6 @@
         private System.Windows.Forms.Label lblChef;
         private System.Windows.Forms.PictureBox picLoupe;
         private System.Windows.Forms.PictureBox pictureBox4;
+        public System.Windows.Forms.Label lblStatut;
     }
 }

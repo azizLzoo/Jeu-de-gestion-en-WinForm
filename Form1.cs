@@ -27,9 +27,11 @@ namespace ProjetStargate
             
 
             string sql = @"SELECT m.nomPlanete, m.numero, m.dateDepart, m.dateRetour, m.matriculeChef, m.budget, 
-               mem.nom || ' ' || mem.prenom AS chef 
-               FROM Mission m
-               JOIN Membre mem ON m.matriculeChef = mem.matricule";
+                           mem.nom || ' ' || mem.prenom AS chef,
+                           CASE WHEN m.dateRetour < date('now') THEN 'Terminée' ELSE 'En cours' END AS statut
+                        FROM Mission m
+                        JOIN Membre mem ON m.matriculeChef = mem.matricule
+                        ORDER BY 4 DESC";
             SQLiteCommand cmd = new SQLiteCommand(sql, Connexion.Connec);
             SQLiteDataReader reader = cmd.ExecuteReader();
             while (reader.Read())
@@ -40,8 +42,17 @@ namespace ProjetStargate
                     reader["dateDepart"].ToString(),
                     reader["dateRetour"].ToString(),
                     reader["chef"].ToString(),
-                    reader["budget"].ToString()
+                    reader["budget"].ToString(),
+                    reader["statut"].ToString()
                 );
+
+                if(uc.statut == "Terminée")
+                {
+                    uc.lblStatut.ForeColor = Color.FromArgb(255, 0, 0);
+                }
+                else {
+                    uc.lblStatut.ForeColor = Color.FromArgb(0, 255, 0);
+                 }
                 uc.Margin = new Padding(0, 15, 0, 15);
                 flowMissions.Controls.Add(uc);
             }
