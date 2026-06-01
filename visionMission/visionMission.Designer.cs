@@ -37,6 +37,7 @@
             this.txtFeuilleRoute = new System.Windows.Forms.TextBox();
             this.lblSolde = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.flowMembre = new System.Windows.Forms.FlowLayoutPanel();
             this.grpObjectif = new System.Windows.Forms.GroupBox();
             this.txtObjectif = new System.Windows.Forms.TextBox();
             this.picJournal = new System.Windows.Forms.PictureBox();
@@ -44,7 +45,6 @@
             this.lblChef = new System.Windows.Forms.Label();
             this.button1 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
-            this.flowMembre = new System.Windows.Forms.FlowLayoutPanel();
             ((System.ComponentModel.ISupportInitialize)(this.picMission)).BeginInit();
             this.grpFeuilleRoute.SuspendLayout();
             this.groupBox1.SuspendLayout();
@@ -143,6 +143,15 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Membre de l\'équipage";
             // 
+            // flowMembre
+            // 
+            this.flowMembre.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)));
+            this.flowMembre.AutoScroll = true;
+            this.flowMembre.Location = new System.Drawing.Point(3, 36);
+            this.flowMembre.Name = "flowMembre";
+            this.flowMembre.Size = new System.Drawing.Size(1611, 286);
+            this.flowMembre.TabIndex = 0;
+            // 
             // grpObjectif
             // 
             this.grpObjectif.Controls.Add(this.txtObjectif);
@@ -209,13 +218,6 @@
             this.button2.TabIndex = 13;
             this.button2.Text = "PDF";
             this.button2.UseVisualStyleBackColor = true;
-            // 
-            // flowMembre
-            // 
-            this.flowMembre.Location = new System.Drawing.Point(3, 36);
-            this.flowMembre.Name = "flowMembre";
-            this.flowMembre.Size = new System.Drawing.Size(1630, 286);
-            this.flowMembre.TabIndex = 0;
             // 
             // visionMission
             // 

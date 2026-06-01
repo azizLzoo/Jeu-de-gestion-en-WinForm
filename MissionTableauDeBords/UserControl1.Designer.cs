@@ -1,4 +1,4 @@
-﻿namespace MissionTableauDeBords
+﻿namespace ProjetStargate
 {
     partial class UserControl1
     {

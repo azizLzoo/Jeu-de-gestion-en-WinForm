@@ -35,9 +35,11 @@
             // 
             // pic
             // 
+            this.pic.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.pic.Location = new System.Drawing.Point(25, 15);
             this.pic.Name = "pic";
             this.pic.Size = new System.Drawing.Size(212, 190);
+            this.pic.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pic.TabIndex = 0;
             this.pic.TabStop = false;
             // 

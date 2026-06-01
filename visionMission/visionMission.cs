@@ -2,12 +2,13 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SQLite;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Data.SQLite;
 
 namespace ProjetStargate
 {
@@ -26,7 +27,7 @@ namespace ProjetStargate
         public visionMission(string image, string nom, string budget, string dateDebut, string dateFin, string chef, string numero, string planete)
         {
             InitializeComponent();
-            picMission.Image = Image.FromFile(image);
+            //picMission.Image = Image.FromFile(image);
             lblNomMission.Text = nom;
             lblBudget.Text += budget;
             lblDateDepart.Text += dateDebut;
@@ -41,12 +42,12 @@ namespace ProjetStargate
             MesDatas.DsGlobal.Clear();
 
             string sqlMission = "SELECT * FROM Mission WHERE nomPlanete = @planete AND numero = @numero";
-            string sqlComposer = "SELECT * FROM composer WHERE nomPlanete = @planete AND numero = @numero";
+            string sqlComposer = "SELECT * FROM composer WHERE nomPlanete = @planete AND numeroMission = @numero";
             string sqlMembre = "SELECT * FROM membre";
             string sqlMilitaire = "SELECT * FROM Militaire";
             string sqlCivil = "SELECT * FROM Civil";
-            string sqlObjectif = "SELECT * FROM ObjectifCapture WHERE nomPlanete = @planete AND numero = @numero";
-            string sqlSomme = $"SELECT SUM(montant) FROM Depense WHERE nomPlanete = '{planeteMission}' AND numero = {numeroMission}";
+            string sqlObjectif = "SELECT * FROM ObjectifCapture WHERE nomPlanete = @planete AND numeroMission = @numero";
+            string sqlSomme = $"SELECT SUM(montant) FROM Depense WHERE nomPlanete = '{planeteMission}' AND numeroMission = {numeroMission}";
 
 
             // On déclare les adaptateurs en haut pour pouvoir les nettoyer proprement
@@ -102,13 +103,12 @@ namespace ProjetStargate
         private string ChercherImage(string matriculeDuMembre)
         {
             // 1. On cherche d'abord dans la table Militaire du DataSet
-            // On utilise .Select() pour filtrer sur la colonne 'matriculeMembre' (voir ton schéma)
             DataRow[] lignesMilitaires = MesDatas.DsGlobal.Tables["Militaire"].Select("matriculeMembre = '" + matriculeDuMembre + "'");
 
             if (lignesMilitaires.Length > 0)
             {
                 //icone militaire
-                return @"..\..\..\ressources\iconeMembre\militaire.png";
+                return Path.Combine(Application.StartupPath, @"..\..\visionMission\iconeMembre\militaire.png");
             }
 
             // 2. Si on n'a rien trouvé, on cherche dans la table Civil du DataSet
@@ -117,7 +117,7 @@ namespace ProjetStargate
             if (lignesCiviles.Length > 0)
             {
                 //icone civil
-                return @"..\..\..\ressources\iconeMembre\civil.png";
+                return Path.Combine(Application.StartupPath, @"..\..\visionMission\iconeMembre\civil.png");
             }
 
             // 3. Si le matricule n'est dans aucune des deux sous-tables
@@ -136,15 +136,22 @@ namespace ProjetStargate
             {
                 string matricule = ligne["matriculeMembre"].ToString();
                 string nom = "";
+                string prenom = "";
 
                 DataRow[] lignesTrouvees = MesDatas.DsGlobal.Tables["Membre"].Select("matricule = '" + matricule + "'");
                 if (lignesTrouvees.Length > 0)
                 {
                     nom = lignesTrouvees[0]["nom"].ToString();
+                    prenom = lignesTrouvees[0]["prenom"].ToString();
+                    
                 }
-
+                nom += " " + prenom;
                 membreEquipe membre = new membreEquipe(ChercherImage(matricule), nom);
-
+                string matriculeChef = MesDatas.DsGlobal.Tables["Mission"].Rows[0]["matriculeChef"].ToString();
+                if (matricule == matriculeChef)
+                {
+                    membre.BackColor = Color.Green;
+                }
                 membre.Margin = new System.Windows.Forms.Padding(5, 10, 5, 10);
 
                 flowMembre.Controls.Add(membre);

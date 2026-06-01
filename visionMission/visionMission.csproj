@@ -90,10 +90,6 @@
     <None Include="Resources\cockpit.jpg" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\MissionTableauDeBords\MissionTableauDeBords.csproj">
-      <Project>{a94a01bf-bf49-4ba9-9e09-d2f30588c828}</Project>
-      <Name>MissionTableauDeBords</Name>
-    </ProjectReference>
     <ProjectReference Include="..\ProjetStargateCore\ProjetStargateCore.csproj">
       <Project>{0e744244-2fd0-4f74-8a6d-6a122974582e}</Project>
       <Name>ProjetStargateCore</Name>

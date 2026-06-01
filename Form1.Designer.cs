@@ -200,7 +200,7 @@
         private System.Windows.Forms.Button btnRace;
         private System.Windows.Forms.CheckBox cboAllie;
         private System.Windows.Forms.CheckBox cboEnnemi;
-        private MissionTableauDeBords.UserControl1 userControl11;
+        private ProjetStargate.UserControl1 userControl11;
         private System.Windows.Forms.Panel pnlPlanete;
         private UcPlanete ucPlanete1;
         private System.Windows.Forms.FlowLayoutPanel flowMissions;

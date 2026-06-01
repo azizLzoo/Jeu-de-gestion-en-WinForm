@@ -114,7 +114,7 @@ namespace ProjetStargate
             visionMission fenetre = new visionMission(cheminImage, nom, budget, dateDebut, dateFin, chef, planete, numero);
 
             // 3. On l'affiche fièrement à l'écran !
-            fenetre.Show();
+            fenetre.ShowDialog();
         }
         private void Form1_Load(object sender, EventArgs e)
         {

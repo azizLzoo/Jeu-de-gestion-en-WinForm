@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 
 
-namespace MissionTableauDeBords
+namespace ProjetStargate
 {
     public partial class UserControl1: UserControl
     {
@@ -56,6 +56,9 @@ namespace MissionTableauDeBords
 
         private void pictureBox2_Click(object sender, EventArgs e)
         {
+            visionMission mission = new visionMission("", _nom, _budget, _dateDebut, _dateFin, _chef, _numero, _planete);
+            mission.Size = new System.Drawing.Size(1712, 1252);
+            mission.ShowDialog();
         }
 
         private void pictureBox3_Click(object sender, EventArgs e)

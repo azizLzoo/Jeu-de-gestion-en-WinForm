@@ -85,6 +85,10 @@
       <Project>{0e744244-2fd0-4f74-8a6d-6a122974582e}</Project>
       <Name>ProjetStargateCore</Name>
     </ProjectReference>
+    <ProjectReference Include="..\visionMission\visionMission.csproj">
+      <Project>{474f5338-e7b4-474a-9cab-1395afe7a0b1}</Project>
+      <Name>visionMission</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.119.0\build\net46\Stub.System.Data.SQLite.Core.NetFramework.targets" Condition="Exists('..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.119.0\build\net46\Stub.System.Data.SQLite.Core.NetFramework.targets')" />
