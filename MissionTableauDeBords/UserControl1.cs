@@ -56,8 +56,7 @@ namespace ProjetStargate
 
         private void pictureBox2_Click(object sender, EventArgs e)
         {
-            visionMission mission = new visionMission("", _nom, _budget, _dateDebut, _dateFin, _chef, _numero, _planete);
-            mission.Size = new System.Drawing.Size(1712, 1252);
+            visionMission mission = new visionMission("", _nom, _budget, _dateDebut, _dateFin, _chef, _planete, _numero);
             mission.ShowDialog();
         }
 
@@ -73,6 +72,23 @@ namespace ProjetStargate
 
         private void pictureBox4_Click(object sender, EventArgs e)
         {
+
+        }
+
+        private void picLoupe_MouseHover(object sender, EventArgs e)
+        {
+        }
+
+
+        private void picLoupe_MouseEnter(object sender, EventArgs e)
+        {
+            picLoupe.BackColor = Color.FromArgb(51, 153, 255);
+
+        }
+
+        private void picLoupe_MouseLeave_1(object sender, EventArgs e)
+        {
+            picLoupe.BackColor = Color.Transparent;
 
         }
     }

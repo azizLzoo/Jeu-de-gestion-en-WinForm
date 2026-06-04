@@ -15,13 +15,14 @@ namespace ProjetStargate
     public partial class parametreNouvelleMission : Form
     {
         private NouvelleMission _form;
+        public string _matriculeChef;
        
         public parametreNouvelleMission()
         {
             InitializeComponent();
         }
 
-        public parametreNouvelleMission(string nomMission, string chef, NouvelleMission form)
+        public parametreNouvelleMission(string nomMission, string chef, NouvelleMission form, string matriculeChef)
         {
             InitializeComponent();
             dateDepart.MinDate = DateTime.Now;
@@ -29,6 +30,7 @@ namespace ProjetStargate
             lblMission.Text = nomMission;
             lblChef.Text = chef;
             _form = form;
+            _matriculeChef = matriculeChef;
         }
 
         private void label2_Click(object sender, EventArgs e)
@@ -48,11 +50,10 @@ namespace ProjetStargate
 
         private void btnValider_Click(object sender, EventArgs e)
         {
-            if (nbPrsn.Value > 0 && txtFeuileRoute.Text != "" && txtBudget.Text != "")
+            if (nbPrsn.Value > 0 && txtFeuileRoute.Text != "" && nudBudget.Value>0)
             {
                 DateTime dateDe = dateDepart.Value;
                 string dateD = dateDe.ToString("yyyy-MM-dd");
-
                 DateTime dateRe = dateRetour.Value;
                 string dateR = dateRe.ToString("yyyy-MM-dd");
 
@@ -68,19 +69,21 @@ namespace ProjetStargate
                     cmd.Parameters.AddWithValue("@dateR", dateR);
                     cmd.Parameters.AddWithValue("@matricule", _form.matricule);
                     cmd.Parameters.AddWithValue("@feuille", txtFeuileRoute.Text);
-                    cmd.Parameters.AddWithValue("@objectif", txtObjectif.Text);
-                    cmd.Parameters.AddWithValue("@budget", txtBudget.Text);
+                    cmd.Parameters.AddWithValue("@objectif", nudObjectif.Value.ToString());
+                    cmd.Parameters.AddWithValue("@budget", nudBudget.Value.ToString());
                     cmd.ExecuteNonQuery();
                     MessageBox.Show("Mission créée avec succès !");
-                    
+                    //ouverture 2eme grpBoc
                     grpObjectif.Focus();
                     grpObjectif.Visible = true;
+                    nudObjectif.Visible = false;
                     lblNb.Text = "/" + nbPrsn.Text;
+                    lblChef2.Text = lblChef.Text;
                     lblCompteur.Text = "0";
                     lblDepart.Text = "Date Départ : " + dateDepart.Value.ToString("yyyy-MM-dd");
                     lblRetour.Text = "Date Retour : " + dateRetour.Value.ToString("yyyy-MM-dd");
-                    lblDatabaz.Text = "Objectif Databaz : " + txtObjectif.Text;
-                    lblBud.Text = "Budget : " + txtBudget.Text;
+                    lblDatabaz.Text = "Objectif Databaz : " + nudObjectif.Value.ToString();
+                    lblBud.Text = "Budget : " + nudBudget.Value.ToString();
 
                 }
                 catch (Exception ex)
@@ -89,9 +92,9 @@ namespace ProjetStargate
                 }
 
             }
-            else if(txtBudget.Text =="")
+            else 
             {
-                MessageBox.Show("errur", "veuillez mettre un budget");
+                MessageBox.Show("veuillez mettre un budget valide, une feuille de route ou des personnes", "erreur");
             }
         }
 
@@ -100,18 +103,10 @@ namespace ProjetStargate
             dateRetour.MinDate= dateDepart.Value;
         }
 
-        private void txtBudget_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            e.Handled = true;
-            if (char.IsDigit(e.KeyChar) || char.IsControl(e.KeyChar))
-            {
-                e.Handled = false;
-            }
-        }
+        
 
         private void grpObjectif_Enter(object sender, EventArgs e)
         {
-            lblChef2.Text = lblChef.Text;
             string sqlMembre = "SELECT \r\n    m.matricule,\r\n    m.nom || ' ' || m.prenom || ' - Civil: ' || c.Specialite AS affichage\r\nFROM Membre m\r\nINNER JOIN Civil c ON m.matricule = c.matriculeMembre\r\n\r\nUNION ALL\r\n\r\nSELECT \r\n    m.matricule,\r\n    m.nom || ' ' || m.prenom || ' - Militaire: ' || mil.grade AS affichage\r\nFROM Membre m\r\nINNER JOIN Militaire mil ON m.matricule = mil.matriculeMembre";
             string sqlEspece = "SELECT a.id, a.nom || ' - ' || a.couleur AS affichage FROM Espece a JOIN Ennemi e ON a.id = e.idEspece";
             try
@@ -221,6 +216,12 @@ namespace ProjetStargate
             {
                 return;
             }
+            string sqlChef = "INSERT INTO composer VALUES (@planete, @numero, @matriculeChef)";
+            SQLiteCommand cmdChef = new SQLiteCommand(sqlChef, Connexion.Connec);
+            cmdChef.Parameters.AddWithValue("@planete", _form.planete);
+            cmdChef.Parameters.AddWithValue("@numero", _form.numero);
+            cmdChef.Parameters.AddWithValue("@matriculeChef", _matriculeChef); 
+            cmdChef.ExecuteNonQuery();
 
             foreach (string matricule in lstAffectation.Items)
             {

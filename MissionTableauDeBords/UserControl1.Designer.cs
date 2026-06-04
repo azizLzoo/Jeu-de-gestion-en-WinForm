@@ -69,7 +69,7 @@
             this.lblDateFin.AutoSize = true;
             this.lblDateFin.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDateFin.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(184)))), ((int)(((byte)(212)))), ((int)(((byte)(227)))));
-            this.lblDateFin.Location = new System.Drawing.Point(788, 84);
+            this.lblDateFin.Location = new System.Drawing.Point(864, 84);
             this.lblDateFin.Name = "lblDateFin";
             this.lblDateFin.Size = new System.Drawing.Size(120, 39);
             this.lblDateFin.TabIndex = 3;
@@ -80,7 +80,7 @@
             this.lblBudget.AutoSize = true;
             this.lblBudget.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblBudget.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(184)))), ((int)(((byte)(212)))), ((int)(((byte)(227)))));
-            this.lblBudget.Location = new System.Drawing.Point(788, 141);
+            this.lblBudget.Location = new System.Drawing.Point(864, 141);
             this.lblBudget.Name = "lblBudget";
             this.lblBudget.Size = new System.Drawing.Size(147, 39);
             this.lblBudget.TabIndex = 4;
@@ -104,19 +104,22 @@
             this.picLoupe.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.picLoupe.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.picLoupe.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.picLoupe.Location = new System.Drawing.Point(1103, 70);
+            this.picLoupe.Location = new System.Drawing.Point(1173, 70);
             this.picLoupe.Name = "picLoupe";
             this.picLoupe.Size = new System.Drawing.Size(128, 110);
             this.picLoupe.TabIndex = 6;
             this.picLoupe.TabStop = false;
             this.picLoupe.Click += new System.EventHandler(this.pictureBox2_Click);
+            this.picLoupe.MouseEnter += new System.EventHandler(this.picLoupe_MouseEnter);
+            this.picLoupe.MouseLeave += new System.EventHandler(this.picLoupe_MouseLeave_1);
+            this.picLoupe.MouseHover += new System.EventHandler(this.picLoupe_MouseHover);
             // 
             // pictureBox4
             // 
             this.pictureBox4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(183)))), ((int)(((byte)(255)))));
             this.pictureBox4.Location = new System.Drawing.Point(0, 0);
             this.pictureBox4.Name = "pictureBox4";
-            this.pictureBox4.Size = new System.Drawing.Size(1252, 15);
+            this.pictureBox4.Size = new System.Drawing.Size(1350, 15);
             this.pictureBox4.TabIndex = 8;
             this.pictureBox4.TabStop = false;
             this.pictureBox4.Click += new System.EventHandler(this.pictureBox4_Click);
@@ -135,7 +138,7 @@
             this.lblStatut.AutoSize = true;
             this.lblStatut.Font = new System.Drawing.Font("Calibri", 16.125F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblStatut.ForeColor = System.Drawing.Color.Cyan;
-            this.lblStatut.Location = new System.Drawing.Point(786, 18);
+            this.lblStatut.Location = new System.Drawing.Point(862, 18);
             this.lblStatut.Name = "lblStatut";
             this.lblStatut.Size = new System.Drawing.Size(129, 53);
             this.lblStatut.TabIndex = 9;
@@ -156,7 +159,7 @@
             this.Controls.Add(this.lblNom);
             this.Controls.Add(this.pictureBox1);
             this.Name = "UserControl1";
-            this.Size = new System.Drawing.Size(1252, 209);
+            this.Size = new System.Drawing.Size(1338, 209);
             this.Load += new System.EventHandler(this.UserControl1_Load);
             ((System.ComponentModel.ISupportInitialize)(this.picLoupe)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();

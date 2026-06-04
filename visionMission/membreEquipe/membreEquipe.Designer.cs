@@ -38,7 +38,7 @@
             this.pic.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.pic.Location = new System.Drawing.Point(25, 15);
             this.pic.Name = "pic";
-            this.pic.Size = new System.Drawing.Size(212, 190);
+            this.pic.Size = new System.Drawing.Size(197, 167);
             this.pic.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pic.TabIndex = 0;
             this.pic.TabStop = false;
@@ -47,7 +47,7 @@
             // 
             this.lblNom.AutoSize = true;
             this.lblNom.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNom.Location = new System.Drawing.Point(20, 221);
+            this.lblNom.Location = new System.Drawing.Point(20, 201);
             this.lblNom.Name = "lblNom";
             this.lblNom.Size = new System.Drawing.Size(79, 29);
             this.lblNom.TabIndex = 1;
@@ -60,7 +60,7 @@
             this.Controls.Add(this.lblNom);
             this.Controls.Add(this.pic);
             this.Name = "membreEquipe";
-            this.Size = new System.Drawing.Size(259, 277);
+            this.Size = new System.Drawing.Size(253, 247);
             this.Load += new System.EventHandler(this.UserControl1_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pic)).EndInit();
             this.ResumeLayout(false);

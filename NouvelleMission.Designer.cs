@@ -60,7 +60,7 @@
             this.grpMission.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grpMission.Location = new System.Drawing.Point(12, 12);
             this.grpMission.Name = "grpMission";
-            this.grpMission.Size = new System.Drawing.Size(1082, 573);
+            this.grpMission.Size = new System.Drawing.Size(1376, 677);
             this.grpMission.TabIndex = 0;
             this.grpMission.TabStop = false;
             this.grpMission.Text = "Nouvelle mission";
@@ -70,7 +70,7 @@
             // 
             this.btnEtape.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnEtape.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.btnEtape.Location = new System.Drawing.Point(794, 512);
+            this.btnEtape.Location = new System.Drawing.Point(1072, 593);
             this.btnEtape.Name = "btnEtape";
             this.btnEtape.Size = new System.Drawing.Size(279, 55);
             this.btnEtape.TabIndex = 11;
@@ -81,11 +81,11 @@
             // lblNomChef
             // 
             this.lblNomChef.AutoSize = true;
-            this.lblNomChef.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNomChef.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.125F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNomChef.ForeColor = System.Drawing.Color.MidnightBlue;
             this.lblNomChef.Location = new System.Drawing.Point(421, 427);
             this.lblNomChef.Name = "lblNomChef";
-            this.lblNomChef.Size = new System.Drawing.Size(101, 46);
+            this.lblNomChef.Size = new System.Drawing.Size(109, 51);
             this.lblNomChef.TabIndex = 10;
             this.lblNomChef.Text = "nom";
             this.lblNomChef.Visible = false;
@@ -93,11 +93,11 @@
             // lblChef
             // 
             this.lblChef.AutoSize = true;
-            this.lblChef.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblChef.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.125F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblChef.ForeColor = System.Drawing.Color.MidnightBlue;
             this.lblChef.Location = new System.Drawing.Point(58, 427);
             this.lblChef.Name = "lblChef";
-            this.lblChef.Size = new System.Drawing.Size(357, 46);
+            this.lblChef.Size = new System.Drawing.Size(383, 51);
             this.lblChef.TabIndex = 9;
             this.lblChef.Text = "Chef de mission : ";
             // 
@@ -105,7 +105,7 @@
             // 
             this.btnAnnuler.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnAnnuler.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.btnAnnuler.Location = new System.Drawing.Point(509, 512);
+            this.btnAnnuler.Location = new System.Drawing.Point(787, 593);
             this.btnAnnuler.Name = "btnAnnuler";
             this.btnAnnuler.Size = new System.Drawing.Size(279, 55);
             this.btnAnnuler.TabIndex = 8;
@@ -116,11 +116,11 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.125F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.MidnightBlue;
             this.label1.Location = new System.Drawing.Point(421, 160);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(101, 46);
+            this.label1.Size = new System.Drawing.Size(109, 51);
             this.label1.TabIndex = 7;
             this.label1.Text = "nom";
             this.label1.Visible = false;
@@ -139,10 +139,10 @@
             // lblChefMission
             // 
             this.lblChefMission.AutoSize = true;
-            this.lblChefMission.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblChefMission.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblChefMission.Location = new System.Drawing.Point(60, 302);
             this.lblChefMission.Name = "lblChefMission";
-            this.lblChefMission.Size = new System.Drawing.Size(420, 37);
+            this.lblChefMission.Size = new System.Drawing.Size(488, 42);
             this.lblChefMission.TabIndex = 5;
             this.lblChefMission.Text = "2 - Choix du chef de mission";
             this.lblChefMission.Click += new System.EventHandler(this.label1_Click);
@@ -150,11 +150,11 @@
             // lblNomMission
             // 
             this.lblNomMission.AutoSize = true;
-            this.lblNomMission.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNomMission.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.125F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNomMission.ForeColor = System.Drawing.Color.MidnightBlue;
             this.lblNomMission.Location = new System.Drawing.Point(58, 160);
             this.lblNomMission.Name = "lblNomMission";
-            this.lblNomMission.Size = new System.Drawing.Size(357, 46);
+            this.lblNomMission.Size = new System.Drawing.Size(382, 51);
             this.lblNomMission.TabIndex = 4;
             this.lblNomMission.Text = "Nom de mission : ";
             this.lblNomMission.Click += new System.EventHandler(this.lblNomMission_Click);
@@ -172,10 +172,10 @@
             // lblPlanete
             // 
             this.lblPlanete.AutoSize = true;
-            this.lblPlanete.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPlanete.Location = new System.Drawing.Point(60, 52);
+            this.lblPlanete.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPlanete.Location = new System.Drawing.Point(59, 40);
             this.lblPlanete.Name = "lblPlanete";
-            this.lblPlanete.Size = new System.Drawing.Size(299, 37);
+            this.lblPlanete.Size = new System.Drawing.Size(352, 42);
             this.lblPlanete.TabIndex = 0;
             this.lblPlanete.Text = "1 - Choix de planète";
             this.lblPlanete.Click += new System.EventHandler(this.lblPlanete_Click);
@@ -188,9 +188,11 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1116, 597);
+            this.AutoSize = true;
+            this.ClientSize = new System.Drawing.Size(1400, 701);
             this.Controls.Add(this.grpMission);
             this.Name = "NouvelleMission";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Création d\'une nouvelle mission";
             this.Load += new System.EventHandler(this.NouvelleMission_Load);
             this.grpMission.ResumeLayout(false);

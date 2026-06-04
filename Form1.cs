@@ -20,11 +20,29 @@ namespace ProjetStargate
         {
             InitializeComponent();
         }
-        private void ChargerMissions()
-        {
 
+        private void MettreEnSurbrillanceBoutonFiltre(Button boutonActif)
+        {
+            List<Button> boutonsFiltre = new List<Button> { btnEnCours, btnTerminee, btnAVenir, btnTout };
+
+            foreach (Button btn in boutonsFiltre)
+            {
+                if (btn == boutonActif)
+                {
+                    btn.BackColor = Color.FromArgb(0, 122, 204);
+                    btn.ForeColor = Color.White;
+                }
+                else
+                {
+                    btn.BackColor = Color.FromArgb(10, 15, 24);
+                    btn.ForeColor = Color.White;
+                }
+            }
+        }
+
+        private void ChargerMissions(string statutFiltre = "Tous")
+        {
             flowMissions.Controls.Clear();
-            
 
             string sql = @"SELECT m.nomPlanete, m.numero, m.dateDepart, m.dateRetour, m.matriculeChef, m.budget, 
                            mem.nom || ' ' || mem.prenom AS chef,
@@ -35,10 +53,19 @@ namespace ProjetStargate
                         FROM Mission m
                         JOIN Membre mem ON m.matriculeChef = mem.matricule
                         ORDER BY 4 DESC";
+
             SQLiteCommand cmd = new SQLiteCommand(sql, Connexion.Connec);
             SQLiteDataReader reader = cmd.ExecuteReader();
+
             while (reader.Read())
             {
+                string statutMission = reader["statut"].ToString();
+
+                if (statutFiltre != "Tous" && statutMission != statutFiltre)
+                {
+                    continue;
+                }
+
                 UserControl1 uc = new UserControl1(
                     "",
                     reader["nomPlanete"].ToString() + " - Mission " + reader["numero"].ToString(),
@@ -46,17 +73,20 @@ namespace ProjetStargate
                     reader["dateRetour"].ToString(),
                     reader["chef"].ToString(),
                     reader["budget"].ToString(),
-                    reader["statut"].ToString()
+                    statutMission
                 );
+
                 uc.planete = reader["nomPlanete"].ToString();
                 uc.numero = reader["numero"].ToString();
-                if(uc.statut == "Terminée")
+
+                if (uc.statut == "Terminée")
                 {
                     uc.lblStatut.ForeColor = Color.FromArgb(255, 0, 0);
                 }
-                else if(uc.statut == "En cours") {
+                else if (uc.statut == "En cours")
+                {
                     uc.lblStatut.ForeColor = Color.FromArgb(0, 255, 0);
-                 }
+                }
                 else
                 {
                     uc.lblStatut.ForeColor = Color.FromArgb(255, 255, 0);
@@ -65,8 +95,11 @@ namespace ProjetStargate
                 uc.Margin = new Padding(0, 15, 0, 15);
                 flowMissions.Controls.Add(uc);
             }
-            this.Controls.Add(flowMissions);
 
+            if (!this.Controls.Contains(flowMissions))
+            {
+                this.Controls.Add(flowMissions);
+            }
         }
 
         private void ChargerDonneesDeconnectees()
@@ -108,21 +141,13 @@ namespace ProjetStargate
 
         public void OuvrirVisionMission(string cheminImage, string nom, string budget, string dateDebut, string dateFin, string chef, string planete, string numero)
         {
-           
-
-            // 2. On instancie la fenêtre de détails en lui fournissant ses données textuelles
             visionMission fenetre = new visionMission(cheminImage, nom, budget, dateDebut, dateFin, chef, planete, numero);
-
-            // 3. On l'affiche fièrement à l'écran !
             fenetre.ShowDialog();
         }
+
         private void Form1_Load(object sender, EventArgs e)
         {
-            
-            btnTableau.Height = 65;
-            btnInfo.Height = 45;
-            btnRace.Height = 45;
-            btnMission.Height = 45;
+            btnTableau_Click(sender, e);
             flowMissions.Padding = new Padding(10, 20, 10, 20);
             flowMissions.BackColor = Color.FromArgb(10, 15, 24);
             ChargerDonneesDeconnectees();
@@ -131,10 +156,8 @@ namespace ProjetStargate
             string sqlNbMission = "SELECT COUNT(*) FROM Mission";
             int nbMission;
             string sql = "SELECT nomPlanete || '-' || numero AS nom, ";
-            ChargerMissions();
+            btnTout_Click(sender, e);
         }
-
-        
 
         private void btnMission_Click(object sender, EventArgs e)
         {
@@ -142,7 +165,6 @@ namespace ProjetStargate
             btnInfo.Height = 45;
             btnRace.Height = 45;
             btnMission.Height = 65;
-
 
             Form3 authentification = new Form3();
             authentification.ShowDialog();
@@ -152,9 +174,9 @@ namespace ProjetStargate
                 mission.ShowDialog();
                 if (mission.DialogResult == DialogResult.OK)
                 {
-                    parametreNouvelleMission parametre = new parametreNouvelleMission(mission.nomMission, mission.chef, mission);
+                    parametreNouvelleMission parametre = new parametreNouvelleMission(mission.nomMission, mission.chef, mission, mission.matricule);
                     parametre.ShowDialog();
-                    if(parametre.DialogResult == DialogResult.OK)
+                    if (parametre.DialogResult == DialogResult.OK)
                     {
                         Form1_Load(sender, e);
                     }
@@ -164,16 +186,20 @@ namespace ProjetStargate
 
         private void btnInfo_Click(object sender, EventArgs e)
         {
-            
             btnTableau.Height = 45;
             btnInfo.Height = 65;
             btnRace.Height = 45;
             btnMission.Height = 45;
 
+            btnAVenir.Visible = false;
+            btnEnCours.Visible = false;
+            btnTerminee.Visible = false;
+            btnTout.Visible = false;
+            lblFiltre.Visible = false;
+
             pnlPlanete.Visible = true;
             pnlPlanete.Controls.Clear();
 
-            // Charger les planètes depuis la base de données
             string sql = "SELECT nom, temperature, gravite, databazON FROM Planete";
             SQLiteDataAdapter da = new SQLiteDataAdapter(sql, Connexion.Connec);
 
@@ -183,21 +209,15 @@ namespace ProjetStargate
             da.Fill(MesDatas.DsGlobal, "Planete");
             Connexion.FermerConnexion();
 
-            // Créer un UC par planète et l'ajouter dans le groupbox
             int x = 10;
             int y = 20;
             foreach (DataRow row in MesDatas.DsGlobal.Tables["Planete"].Rows)
             {
                 string nom = row["nom"].ToString();
 
-                double temperature = row["temperature"] != DBNull.Value ?
-                    Convert.ToDouble(row["temperature"]) : 0;
-
-                double gravite = row["gravite"] != DBNull.Value ?
-                    Convert.ToDouble(row["gravite"]) : 0;
-
-                int databaz = row["databazON"] != DBNull.Value ?
-                    Convert.ToInt32(row["databazON"]) : 0;
+                double temperature = row["temperature"] != DBNull.Value ? Convert.ToDouble(row["temperature"]) : 0;
+                double gravite = row["gravite"] != DBNull.Value ? Convert.ToDouble(row["gravite"]) : 0;
+                int databaz = row["databazON"] != DBNull.Value ? Convert.ToInt32(row["databazON"]) : 0;
 
                 UcPlanete uc = new UcPlanete(nom, temperature, gravite, databaz);
                 uc.Location = new System.Drawing.Point(x, y);
@@ -212,17 +232,12 @@ namespace ProjetStargate
             }
         }
 
-
-            
-
         private void userControl11_Load(object sender, EventArgs e)
         {
-
         }
 
         private void grpBox67_Enter(object sender, EventArgs e)
         {
-
         }
 
         private void btnRace_Click(object sender, EventArgs e)
@@ -233,6 +248,11 @@ namespace ProjetStargate
             btnMission.Height = 45;
 
             pnlPlanete.Visible = false;
+            btnAVenir.Visible = false;
+            btnEnCours.Visible = false;
+            btnTerminee.Visible = false;
+            btnTout.Visible = false;
+            lblFiltre.Visible = false;
         }
 
         private void btnTableau_Click(object sender, EventArgs e)
@@ -241,24 +261,71 @@ namespace ProjetStargate
             btnInfo.Height = 45;
             btnRace.Height = 45;
             btnMission.Height = 45;
-            
+
+            btnAVenir.Visible = true;
+            btnEnCours.Visible = true;
+            btnTerminee.Visible = true;
+            btnTout.Visible = true;
+            lblFiltre.Visible = true;
 
             pnlPlanete.Visible = false;
+            btnTout_Click(sender, e);
         }
 
         private void pictureBox1_Click(object sender, EventArgs e)
         {
-
         }
 
         private void ucPlanete1_Load(object sender, EventArgs e)
         {
-
         }
 
         private void flowMissions_Paint(object sender, PaintEventArgs e)
         {
+        }
 
+        private void btnTout_Click(object sender, EventArgs e)
+        {
+            pnlPlanete.Visible = false;
+            lblFiltre.Visible = true;
+            btnEnCours.Visible = true;
+            btnTerminee.Visible = true;
+            btnAVenir.Visible = true;
+            btnTout.Visible = true;
+
+            ChargerMissions("Tous");
+            MettreEnSurbrillanceBoutonFiltre(btnTout);
+        }
+
+        private void btnTerminee_Click(object sender, EventArgs e)
+        {
+            ChargerMissions("Terminée");
+            MettreEnSurbrillanceBoutonFiltre(btnTerminee);
+        }
+
+        private void btnEnCours_Click(object sender, EventArgs e)
+        {
+            ChargerMissions("En cours");
+            MettreEnSurbrillanceBoutonFiltre(btnEnCours);
+        }
+
+        private void btnAVenir_Click(object sender, EventArgs e)
+        {
+            ChargerMissions("À venir");
+            MettreEnSurbrillanceBoutonFiltre(btnAVenir);
+        }
+
+        private void btnTout_Click_1(object sender, EventArgs e)
+        {
+            pnlPlanete.Visible = false;
+            lblFiltre.Visible = true;
+            btnEnCours.Visible = true;
+            btnTerminee.Visible = true;
+            btnAVenir.Visible = true;
+            btnTout.Visible = true;
+
+            ChargerMissions("Tous");
+            MettreEnSurbrillanceBoutonFiltre(btnTout);
         }
     }
 }
