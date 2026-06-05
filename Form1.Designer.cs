@@ -32,11 +32,14 @@
             this.btnInfo = new System.Windows.Forms.Button();
             this.btnTableau = new System.Windows.Forms.Button();
             this.btnRace = new System.Windows.Forms.Button();
-            this.cboAllie = new System.Windows.Forms.CheckBox();
-            this.cboEnnemi = new System.Windows.Forms.CheckBox();
             this.pnlPlanete = new System.Windows.Forms.Panel();
             this.flowMissions = new System.Windows.Forms.FlowLayoutPanel();
             this.ucPlanete1 = new ProjetStargate.UcPlanete();
+            this.btnEnCours = new System.Windows.Forms.Button();
+            this.btnTerminee = new System.Windows.Forms.Button();
+            this.btnAVenir = new System.Windows.Forms.Button();
+            this.lblFiltre = new System.Windows.Forms.Label();
+            this.btnTout = new System.Windows.Forms.Button();
             this.pnlPlanete.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -104,34 +107,6 @@
             this.btnRace.UseVisualStyleBackColor = false;
             this.btnRace.Click += new System.EventHandler(this.btnRace_Click);
             // 
-            // cboAllie
-            // 
-            this.cboAllie.AutoSize = true;
-            this.cboAllie.BackColor = System.Drawing.Color.Transparent;
-            this.cboAllie.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.cboAllie.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.075F);
-            this.cboAllie.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(246)))), ((int)(((byte)(255)))));
-            this.cboAllie.Location = new System.Drawing.Point(988, 83);
-            this.cboAllie.Name = "cboAllie";
-            this.cboAllie.Size = new System.Drawing.Size(193, 35);
-            this.cboAllie.TabIndex = 4;
-            this.cboAllie.Text = "Races alliés";
-            this.cboAllie.UseVisualStyleBackColor = false;
-            // 
-            // cboEnnemi
-            // 
-            this.cboEnnemi.AutoSize = true;
-            this.cboEnnemi.BackColor = System.Drawing.Color.Transparent;
-            this.cboEnnemi.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.cboEnnemi.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.075F);
-            this.cboEnnemi.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(246)))), ((int)(((byte)(255)))));
-            this.cboEnnemi.Location = new System.Drawing.Point(1214, 83);
-            this.cboEnnemi.Name = "cboEnnemi";
-            this.cboEnnemi.Size = new System.Drawing.Size(233, 35);
-            this.cboEnnemi.TabIndex = 5;
-            this.cboEnnemi.Text = "Races ennemis";
-            this.cboEnnemi.UseVisualStyleBackColor = false;
-            // 
             // pnlPlanete
             // 
             this.pnlPlanete.AutoScroll = true;
@@ -152,9 +127,9 @@
             this.flowMissions.BackColor = System.Drawing.Color.Transparent;
             this.flowMissions.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.flowMissions.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this.flowMissions.Location = new System.Drawing.Point(94, 109);
+            this.flowMissions.Location = new System.Drawing.Point(30, 105);
             this.flowMissions.Name = "flowMissions";
-            this.flowMissions.Size = new System.Drawing.Size(1342, 604);
+            this.flowMissions.Size = new System.Drawing.Size(1380, 604);
             this.flowMissions.TabIndex = 1;
             this.flowMissions.WrapContents = false;
             // 
@@ -168,22 +143,108 @@
             this.ucPlanete1.TabIndex = 0;
             this.ucPlanete1.Load += new System.EventHandler(this.ucPlanete1_Load);
             // 
+            // btnEnCours
+            // 
+            this.btnEnCours.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(16)))), ((int)(((byte)(24)))), ((int)(((byte)(38)))));
+            this.btnEnCours.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnEnCours.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(200)))), ((int)(((byte)(255)))));
+            this.btnEnCours.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnEnCours.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnEnCours.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(246)))), ((int)(((byte)(255)))));
+            this.btnEnCours.Location = new System.Drawing.Point(471, 854);
+            this.btnEnCours.Name = "btnEnCours";
+            this.btnEnCours.Size = new System.Drawing.Size(194, 55);
+            this.btnEnCours.TabIndex = 8;
+            this.btnEnCours.Text = "En cours";
+            this.btnEnCours.UseVisualStyleBackColor = false;
+            this.btnEnCours.Visible = false;
+            this.btnEnCours.Click += new System.EventHandler(this.btnEnCours_Click);
+            // 
+            // btnTerminee
+            // 
+            this.btnTerminee.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(16)))), ((int)(((byte)(24)))), ((int)(((byte)(38)))));
+            this.btnTerminee.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnTerminee.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(200)))), ((int)(((byte)(255)))));
+            this.btnTerminee.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnTerminee.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnTerminee.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(246)))), ((int)(((byte)(255)))));
+            this.btnTerminee.Location = new System.Drawing.Point(706, 854);
+            this.btnTerminee.Name = "btnTerminee";
+            this.btnTerminee.Size = new System.Drawing.Size(194, 55);
+            this.btnTerminee.TabIndex = 9;
+            this.btnTerminee.Text = "Terminées";
+            this.btnTerminee.UseVisualStyleBackColor = false;
+            this.btnTerminee.Visible = false;
+            this.btnTerminee.Click += new System.EventHandler(this.btnTerminee_Click);
+            // 
+            // btnAVenir
+            // 
+            this.btnAVenir.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(16)))), ((int)(((byte)(24)))), ((int)(((byte)(38)))));
+            this.btnAVenir.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAVenir.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(200)))), ((int)(((byte)(255)))));
+            this.btnAVenir.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAVenir.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAVenir.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(246)))), ((int)(((byte)(255)))));
+            this.btnAVenir.Location = new System.Drawing.Point(942, 854);
+            this.btnAVenir.Name = "btnAVenir";
+            this.btnAVenir.Size = new System.Drawing.Size(194, 55);
+            this.btnAVenir.TabIndex = 10;
+            this.btnAVenir.Text = "A venir";
+            this.btnAVenir.UseVisualStyleBackColor = false;
+            this.btnAVenir.Visible = false;
+            this.btnAVenir.Click += new System.EventHandler(this.btnAVenir_Click);
+            // 
+            // lblFiltre
+            // 
+            this.lblFiltre.AutoSize = true;
+            this.lblFiltre.BackColor = System.Drawing.Color.Transparent;
+            this.lblFiltre.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblFiltre.ForeColor = System.Drawing.SystemColors.ButtonFace;
+            this.lblFiltre.Location = new System.Drawing.Point(36, 854);
+            this.lblFiltre.Name = "lblFiltre";
+            this.lblFiltre.Size = new System.Drawing.Size(359, 51);
+            this.lblFiltre.TabIndex = 11;
+            this.lblFiltre.Text = "Filtre de mission :";
+            this.lblFiltre.Visible = false;
+            // 
+            // btnTout
+            // 
+            this.btnTout.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(16)))), ((int)(((byte)(24)))), ((int)(((byte)(38)))));
+            this.btnTout.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnTout.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(200)))), ((int)(((byte)(255)))));
+            this.btnTout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnTout.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnTout.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(246)))), ((int)(((byte)(255)))));
+            this.btnTout.Location = new System.Drawing.Point(1163, 854);
+            this.btnTout.Name = "btnTout";
+            this.btnTout.Size = new System.Drawing.Size(194, 55);
+            this.btnTout.TabIndex = 12;
+            this.btnTout.Text = "Tout";
+            this.btnTout.UseVisualStyleBackColor = false;
+            this.btnTout.Visible = false;
+            this.btnTout.Click += new System.EventHandler(this.btnTout_Click_1);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoSize = true;
             this.BackColor = System.Drawing.Color.Black;
             this.BackgroundImage = global::ProjetStargate.Properties.Resources.cockpit;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(1449, 949);
+            this.Controls.Add(this.btnTout);
+            this.Controls.Add(this.lblFiltre);
+            this.Controls.Add(this.btnAVenir);
+            this.Controls.Add(this.btnTerminee);
+            this.Controls.Add(this.btnEnCours);
             this.Controls.Add(this.btnRace);
             this.Controls.Add(this.btnInfo);
             this.Controls.Add(this.btnTableau);
             this.Controls.Add(this.pnlPlanete);
-            this.Controls.Add(this.cboEnnemi);
-            this.Controls.Add(this.cboAllie);
             this.Controls.Add(this.btnMission);
             this.Name = "Form1";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Form1";
             this.Load += new System.EventHandler(this.Form1_Load);
             this.pnlPlanete.ResumeLayout(false);
@@ -198,12 +259,15 @@
         private System.Windows.Forms.Button btnInfo;
         private System.Windows.Forms.Button btnTableau;
         private System.Windows.Forms.Button btnRace;
-        private System.Windows.Forms.CheckBox cboAllie;
-        private System.Windows.Forms.CheckBox cboEnnemi;
-        private MissionTableauDeBords.UserControl1 userControl11;
+        private ProjetStargate.UserControl1 userControl11;
         private System.Windows.Forms.Panel pnlPlanete;
         private UcPlanete ucPlanete1;
         private System.Windows.Forms.FlowLayoutPanel flowMissions;
+        private System.Windows.Forms.Button btnEnCours;
+        private System.Windows.Forms.Button btnTerminee;
+        private System.Windows.Forms.Button btnAVenir;
+        private System.Windows.Forms.Label lblFiltre;
+        private System.Windows.Forms.Button btnTout;
     }
 }
 
