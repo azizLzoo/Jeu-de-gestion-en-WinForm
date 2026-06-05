@@ -67,7 +67,7 @@ namespace ProjetStargate
                 }
 
                 UserControl1 uc = new UserControl1(
-                    "",
+                    
                     reader["nomPlanete"].ToString() + " - Mission " + reader["numero"].ToString(),
                     reader["dateDepart"].ToString(),
                     reader["dateRetour"].ToString(),
@@ -139,11 +139,7 @@ namespace ProjetStargate
             }
         }
 
-        public void OuvrirVisionMission(string cheminImage, string nom, string budget, string dateDebut, string dateFin, string chef, string planete, string numero)
-        {
-            visionMission fenetre = new visionMission(cheminImage, nom, budget, dateDebut, dateFin, chef, planete, numero);
-            fenetre.ShowDialog();
-        }
+        
 
         private void Form1_Load(object sender, EventArgs e)
         {

@@ -35,11 +35,11 @@
             this.lblChef = new System.Windows.Forms.Label();
             this.picLoupe = new System.Windows.Forms.PictureBox();
             this.pictureBox4 = new System.Windows.Forms.PictureBox();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.pic = new System.Windows.Forms.PictureBox();
             this.lblStatut = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.picLoupe)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pic)).BeginInit();
             this.SuspendLayout();
             // 
             // lblNom
@@ -124,14 +124,17 @@
             this.pictureBox4.TabStop = false;
             this.pictureBox4.Click += new System.EventHandler(this.pictureBox4_Click);
             // 
-            // pictureBox1
+            // pic
             // 
-            this.pictureBox1.ImageLocation = "";
-            this.pictureBox1.Location = new System.Drawing.Point(23, 21);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(195, 178);
-            this.pictureBox1.TabIndex = 0;
-            this.pictureBox1.TabStop = false;
+            this.pic.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.pic.Image = global::MissionTableauDeBords.Properties.Resources.Artemis;
+            this.pic.ImageLocation = "";
+            this.pic.Location = new System.Drawing.Point(23, 21);
+            this.pic.Name = "pic";
+            this.pic.Size = new System.Drawing.Size(195, 178);
+            this.pic.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pic.TabIndex = 0;
+            this.pic.TabStop = false;
             // 
             // lblStatut
             // 
@@ -157,13 +160,13 @@
             this.Controls.Add(this.lblDateFin);
             this.Controls.Add(this.lblDateDebut);
             this.Controls.Add(this.lblNom);
-            this.Controls.Add(this.pictureBox1);
+            this.Controls.Add(this.pic);
             this.Name = "UserControl1";
             this.Size = new System.Drawing.Size(1338, 209);
             this.Load += new System.EventHandler(this.UserControl1_Load);
             ((System.ComponentModel.ISupportInitialize)(this.picLoupe)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pic)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -171,7 +174,7 @@
 
         #endregion
 
-        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.PictureBox pic;
         private System.Windows.Forms.Label lblNom;
         private System.Windows.Forms.Label lblDateDebut;
         private System.Windows.Forms.Label lblDateFin;

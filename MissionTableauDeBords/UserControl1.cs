@@ -13,6 +13,7 @@ namespace ProjetStargate
 {
     public partial class UserControl1: UserControl
     {
+       
         private string _planete;
         private string _numero;
         private string _nom;
@@ -21,6 +22,7 @@ namespace ProjetStargate
         private string _chef;
         private string _budget;
 
+        public Image image { get { return pic.Image; } } 
         public string planete { get { return _planete; } set { _planete = value; } }
         public string numero { get { return _numero; } set { _numero = value; } }
 
@@ -35,7 +37,7 @@ namespace ProjetStargate
             InitializeComponent();
 
         }
-        public UserControl1(string logo, string titre, string debut, string fin, string chef, string budget, string statut)
+        public UserControl1(string titre, string debut, string fin, string chef, string budget, string statut)
         {
             InitializeComponent();
             _nom = titre;
@@ -56,7 +58,7 @@ namespace ProjetStargate
 
         private void pictureBox2_Click(object sender, EventArgs e)
         {
-            visionMission mission = new visionMission("", _nom, _budget, _dateDebut, _dateFin, _chef, _planete, _numero);
+            visionMission mission = new visionMission(pic.Image, _nom, _budget, _dateDebut, _dateFin, _chef, _planete, _numero);
             mission.ShowDialog();
         }
 

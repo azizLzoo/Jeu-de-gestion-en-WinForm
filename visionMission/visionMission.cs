@@ -22,9 +22,10 @@ namespace ProjetStargate
         private string numeroMission;
         private string planeteMission;
 
-        public visionMission(string image, string nom, string budget, string dateDebut, string dateFin, string chef, string planete, string numero)
+        public visionMission(Image image, string nom, string budget, string dateDebut, string dateFin, string chef, string planete, string numero)
         {
             InitializeComponent();
+            picMission.Image = image;
             lblNomMission.Text = nom;
             lblBudget.Text += budget;
             lblDateDepart.Text += dateDebut;
@@ -121,6 +122,8 @@ namespace ProjetStargate
 
         }
 
+       
+
         private string ChercherImage(string matriculeDuMembre)
         {
             DataRow[] lignesMilitaires = MesDatas.DsGlobal.Tables["Militaire"].Select("matriculeMembre = '" + matriculeDuMembre + "'");
@@ -144,6 +147,9 @@ namespace ProjetStargate
         }
         private void visionMission_Load(object sender, EventArgs e)
         {
+            Decorer();
+            this.Select();
+            txtObjectif.Text = "";
             ChargerDonneesDeconnectees(planeteMission, int.Parse(numeroMission));
           //  lblSolde.Text += MesDatas.DsGlobal.Tables["Depense"].Rows[0][0].ToString() + " €";
             txtFeuilleRoute.Text = MesDatas.DsGlobal.Tables["Mission"].Rows[0]["feuilleDeRoute"].ToString();
@@ -197,7 +203,6 @@ namespace ProjetStargate
             int budget = Convert.ToInt32(MesDatas.DsGlobal.Tables["Mission"].Rows[0]["budget"]);
             int depenses = 0;
 
-            // On demande à C# de faire la somme automatique de la colonne "Montant"
             object totalObtenu = MesDatas.DsGlobal.Tables["Depense"].Compute("SUM(Montant)", "");
 
             if (totalObtenu != DBNull.Value)
@@ -208,29 +213,76 @@ namespace ProjetStargate
             int solde = budget - depenses;
             lblSolde.Text = "Solde restant : " + solde + " €";
             if (solde < 0) lblSolde.ForeColor = Color.Red;
+
+            //Chargement bingingSource
+            ChargerJournal();
+
+            // Contacts
+            dgvContacts.DataSource = MesDatas.DsGlobal.Tables["Contact"];
+
+            // Dépenses
+            dgvDepenses.DataSource = MesDatas.DsGlobal.Tables["Depense"];
+
+
+            dgvContacts.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+
+            dgvContacts.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+
+            dgvContacts.Columns["dateC"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dgvContacts.Columns["sommeVersee"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dgvContacts.Columns["nomCode"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+
+            dgvContacts.Columns["appreciation"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+
+
+            // Totaux
+            int totalSommes = 0;
+            foreach (DataRow row in MesDatas.DsGlobal.Tables["Contact"].Rows)
+                totalSommes += Convert.ToInt32(row["sommeVersee"]);
+            lblSomme.Text = "Total des sommes versées : " + totalSommes + "€";
+
+            int totalDepenses = 0;
+            foreach (DataRow row in MesDatas.DsGlobal.Tables["Depense"].Rows)
+                totalDepenses += Convert.ToInt32(row["montant"]);
+            lblDepense.Text = "Total des dépenses : " + totalDepenses + "€";
         }
 
         private BindingSource bsJournal = new BindingSource();
 
         private void ChargerJournal()
         {
-            // Lier le BindingSource à la table JournalDeBord
             bsJournal.DataSource = MesDatas.DsGlobal.Tables["JournalDeBord"];
 
-            // Afficher le premier événement
             AfficherEvenement();
         }
 
         private void AfficherEvenement()
         {
-            if (bsJournal.Count == 0) return;
+            if (bsJournal.Count == 0)
+            {
+                lblCompteur.Text = "0 / 0";
+                lblDate.Text = "-";
+                lblCommentaire.Text = "Aucun événement enregistré.";
+                return;
+            }
+
             DataRowView row = (DataRowView)bsJournal.Current;
             lblDate.Text = row["dateJ"].ToString();
             lblCommentaire.Text = row["commentaires"].ToString();
+
+            lblCompteur.Text = (bsJournal.Position + 1) + " / " + bsJournal.Count;
+        }
+
+        //design 
+        private void Decorer()
+        {
+            grpFeuilleRoute.BackColor = Color.FromArgb(180, 10, 18, 30);
+            grpMembre.BackColor = Color.FromArgb(180, 10, 18, 30);
+            grpObjectif.BackColor = Color.FromArgb(180, 10, 18, 30);
         }
 
         // Boutons navigation
-       
+
 
         private void btnAccueil_Click(object sender, EventArgs e)
         {
@@ -269,6 +321,242 @@ namespace ProjetStargate
         private void button7_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            grpJournal.Visible = false;
+        }
+
+        private void btnEvent_Click(object sender, EventArgs e)
+        {
+            grpNouvelleDepense.Visible = false;
+            grpNouveauContact.Visible = false;
+            grpEvenement.Visible = true;
+            grpEvenement.BringToFront();
+            grpEvenement.Focus();
+
+        }
+        public void RemplirCboInformateurs(ComboBox cbo)
+        {
+            string sql = "SELECT nomCode, nom FROM Informateur";
+            DataTable dt = new DataTable();
+
+            SQLiteConnection conn = new SQLiteConnection(Connexion.Connec);
+            try
+            {
+                SQLiteDataAdapter da = new SQLiteDataAdapter(sql, conn);
+
+                da.Fill(dt);
+            }
+            catch( SQLiteException err)
+            {
+                MessageBox.Show(err.Message);
+            }
+
+            cbo.DataSource = dt;
+            cbo.DisplayMember = "nomCode";  
+            cbo.ValueMember = "nomCode";    
+        }
+        private void btnContact_Click(object sender, EventArgs e)
+        {
+            RemplirCboInformateurs(cboInformateur);
+            grpNouvelleDepense.Visible = false;
+            grpEvenement.Visible= false;
+            grpNouveauContact.Visible = true;
+            grpNouveauContact.BringToFront();
+            grpNouveauContact.Focus();
+        }
+
+        private void btnValiderDepense_Click(object sender, EventArgs e)
+        {
+            string dateSelectionnee = dtpContact.Value.ToString("yyyy-MM-dd");
+
+            string Verifier = @"SELECT COUNT(*) 
+                             FROM Contact 
+                             WHERE nomPlanete = @nomPlanete 
+                               AND numeroMission = @numeroMission 
+                               AND dateC = @dateC;";
+
+            try
+            {
+                SQLiteCommand cmdVerif = new SQLiteCommand(Verifier, Connexion.Connec);
+                cmdVerif.Parameters.AddWithValue("@nomPlanete", planeteMission);
+                cmdVerif.Parameters.AddWithValue("@numeroMission", numeroMission);
+                cmdVerif.Parameters.AddWithValue("@dateC", dateSelectionnee);
+
+                int nombreDeContacts = Convert.ToInt32(cmdVerif.ExecuteScalar());
+
+                if (nombreDeContacts > 0)
+                {
+                    MessageBox.Show("Un contact a déjà été enregistré à cette date pour cette mission.\n" +
+                                    "Veuillez choisir une autre date.",
+                                    "Date déjà prise",
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Warning);
+                    return;
+                }
+
+                string InsererContact = @"INSERT INTO Contact (nomPlanete, numeroMission, dateC, sommeVersee, appreciation, nomCodeInformateur) 
+                              VALUES (@nomPlanete, @numeroMission, @dateC, @sommeVersee, @appreciation, @nomCodeInformateur);";
+                if (nudContact.Value > 0 && txtContact.Text != "")
+                {
+                    try
+                    {
+                        SQLiteCommand cmd = new SQLiteCommand(InsererContact, Connexion.Connec);
+
+
+                        cmd.Parameters.AddWithValue("@nomPlanete", planeteMission);
+                        cmd.Parameters.AddWithValue("@numeroMission", numeroMission);
+                        cmd.Parameters.AddWithValue("@dateC", dtpContact.Value.ToString("yyyy-MM-dd"));
+                        cmd.Parameters.AddWithValue("@sommeVersee", nudContact.Value);
+                        cmd.Parameters.AddWithValue("@appreciation", txtContact.Text);
+                        cmd.Parameters.AddWithValue("@nomCodeInformateur", cboInformateur.SelectedValue.ToString());
+
+                        cmd.ExecuteNonQuery();
+                    }
+                    catch (SQLiteException err)
+                    {
+                        MessageBox.Show("Erreur lors de l'ajout du contact : " + err.Message);
+                    }
+                    grpNouveauContact.Visible = false;
+                    grpJournal.Focus();
+                    // Rafraîchir les données
+                    visionMission_Load(sender, e);
+                }
+                else
+                {
+                    MessageBox.Show("Veuillez mettre un montant ou une appréciation");
+                }
+
+            }
+            catch(SQLiteException err) 
+            {
+                MessageBox.Show("erreur", err.Message);
+            }
+
+        }
+
+        private void btnAnnulerDepense_Click(object sender, EventArgs e)
+        {
+            txtContact.Text = "";
+            nudContact.Value = 0;
+            dtpContact.Value = DateTime.Now;
+            grpNouveauContact.Visible = false;
+            grpJournal.Focus();
+        }
+
+        private void btnAnnulerDepense_Click_1(object sender, EventArgs e)
+        {
+            txtDepense.Text = "";
+            numDepense.Value = 0;
+            dtpDepense.Value = DateTime.Now;
+            grpNouvelleDepense.Visible = false;
+            grpJournal.Focus();
+        }
+
+        public void RemplirCboTypeDepense(ComboBox cbo)
+        {
+            string sql = "SELECT id, libelle FROM TypeDepense";
+            DataTable dt = new DataTable();
+
+            try
+            {
+                SQLiteDataAdapter da = new SQLiteDataAdapter(sql, Connexion.Connec);
+                da.Fill(dt);
+
+                cbo.DataSource = dt;
+                cbo.DisplayMember = "libelle";
+                cbo.ValueMember = "id";       
+            }
+            catch (SQLiteException err)
+            {
+                MessageBox.Show("Erreur lors du chargement des types de dépenses : " + err.Message);
+            }
+        }
+        private void btnDepense_Click(object sender, EventArgs e)
+        {
+            RemplirCboTypeDepense(cboTypeDepense);
+            grpEvenement.Visible = false;
+            grpContact.Visible = false;
+            grpNouvelleDepense.Visible = true;
+            grpNouvelleDepense.BringToFront();
+            grpNouvelleDepense.Focus();
+        }
+
+        private void btnValiderDepense_Click_1(object sender, EventArgs e)
+        {
+            string queryInsererDepense = @"INSERT INTO Depense (nomPlanete, numeroMission, dateD, montant, motif, idTypeDepense) 
+                                   VALUES (@nomPlanete, @numeroMission, @dateD, @montant, @motif, @idTypeDepense);";
+            if (numDepense.Value > 0 && txtDepense.Text != "")
+            {
+                try
+                {
+                    SQLiteCommand cmd = new SQLiteCommand(queryInsererDepense, Connexion.Connec);
+
+                    cmd.Parameters.AddWithValue("@nomPlanete", planeteMission);
+                    cmd.Parameters.AddWithValue("@numeroMission", numeroMission);
+                    cmd.Parameters.AddWithValue("@dateD", dtpDepense.Value.ToString("yyyy-MM-dd"));
+                    cmd.Parameters.AddWithValue("@montant", numDepense.Value);
+                    cmd.Parameters.AddWithValue("@motif", txtDepense.Text);
+                    cmd.Parameters.AddWithValue("@idTypeDepense", cboTypeDepense.SelectedValue);
+
+                    cmd.ExecuteNonQuery();
+
+                    MessageBox.Show("Dépense enregistrée avec succès !");
+
+                    grpNouvelleDepense.Visible = false;
+
+                    visionMission_Load(sender, e);
+                }
+                catch (SQLiteException err)
+                {
+                    MessageBox.Show("Erreur lors de l'ajout de la dépense : " + err.Message);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Veuillez mettre une somme ou un motif");
+            }
+        }
+
+        private void btnValiderEvenement_Click(object sender, EventArgs e)
+        {
+            string queryInsererEvenement = @"INSERT INTO JournalDeBord (nomPlanete, numero, dateJ, commentaires) 
+                                     VALUES (@nomPlanete, @numero, @dateJ, @commentaires);";
+            if (txtCommentaire.Text != "")
+            {
+                try
+                {
+                    SQLiteCommand cmd = new SQLiteCommand(queryInsererEvenement, Connexion.Connec);
+
+                    cmd.Parameters.AddWithValue("@nomPlanete", planeteMission);
+                    cmd.Parameters.AddWithValue("@numero", numeroMission);
+                    cmd.Parameters.AddWithValue("@dateJ", dtpEvenement.Value.ToString("yyyy-MM-dd"));
+                    cmd.Parameters.AddWithValue("@commentaires", txtCommentaire.Text);
+
+                    cmd.ExecuteNonQuery();
+
+                    MessageBox.Show("Événement enregistré avec succès dans le journal de bord !");
+
+                    grpEvenement.Visible = false;
+
+                    visionMission_Load(sender, e);
+                }
+                catch (SQLiteException err)
+                {
+                    MessageBox.Show("Erreur lors de l'ajout de l'événement : " + err.Message);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Veuillez mettre un commentaire");
+            }
+        }
+
+        private void btnAnnulerEvenement_Click(object sender, EventArgs e)
+        {
+            grpEvenement.Visible = false;
         }
     }
 }

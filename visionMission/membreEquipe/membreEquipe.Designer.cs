@@ -46,10 +46,11 @@
             // lblNom
             // 
             this.lblNom.AutoSize = true;
-            this.lblNom.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNom.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNom.ForeColor = System.Drawing.Color.White;
             this.lblNom.Location = new System.Drawing.Point(20, 201);
             this.lblNom.Name = "lblNom";
-            this.lblNom.Size = new System.Drawing.Size(79, 29);
+            this.lblNom.Size = new System.Drawing.Size(100, 37);
             this.lblNom.TabIndex = 1;
             this.lblNom.Text = "label1";
             // 
@@ -57,6 +58,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.Transparent;
             this.Controls.Add(this.lblNom);
             this.Controls.Add(this.pic);
             this.Name = "membreEquipe";
