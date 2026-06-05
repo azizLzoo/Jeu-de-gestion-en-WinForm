@@ -30,6 +30,7 @@
         {
             this.lblParametreMission = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.nudObjectif = new System.Windows.Forms.NumericUpDown();
             this.grpObjectif = new System.Windows.Forms.GroupBox();
             this.lblRetour = new System.Windows.Forms.Label();
             this.lblDepart = new System.Windows.Forms.Label();
@@ -53,6 +54,8 @@
             this.lblAffectation = new System.Windows.Forms.Label();
             this.lblChef2 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
+            this.nudBudget = new System.Windows.Forms.NumericUpDown();
+            this.nbPrsn = new System.Windows.Forms.NumericUpDown();
             this.lblChef = new System.Windows.Forms.Label();
             this.lblMission = new System.Windows.Forms.Label();
             this.btnValider = new System.Windows.Forms.Button();
@@ -68,15 +71,12 @@
             this.lblFeuilleRoute = new System.Windows.Forms.Label();
             this.txtFeuileRoute = new System.Windows.Forms.TextBox();
             this.lblDateDepart = new System.Windows.Forms.Label();
-            this.nudBudget = new System.Windows.Forms.NumericUpDown();
-            this.nbPrsn = new System.Windows.Forms.NumericUpDown();
-            this.nudObjectif = new System.Windows.Forms.NumericUpDown();
             this.groupBox1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nudObjectif)).BeginInit();
             this.grpObjectif.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudCapture)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudBudget)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nbPrsn)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudObjectif)).BeginInit();
             this.SuspendLayout();
             // 
             // lblParametreMission
@@ -113,12 +113,21 @@
             this.groupBox1.Controls.Add(this.lblDateDepart);
             this.groupBox1.Controls.Add(this.lblParametreMission);
             this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.125F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.groupBox1.ForeColor = System.Drawing.Color.White;
             this.groupBox1.Location = new System.Drawing.Point(9, 0);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(1653, 1152);
             this.groupBox1.TabIndex = 39;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Nouvelle mission";
+            // 
+            // nudObjectif
+            // 
+            this.nudObjectif.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.nudObjectif.Location = new System.Drawing.Point(837, 733);
+            this.nudObjectif.Name = "nudObjectif";
+            this.nudObjectif.Size = new System.Drawing.Size(120, 44);
+            this.nudObjectif.TabIndex = 58;
             // 
             // grpObjectif
             // 
@@ -145,7 +154,8 @@
             this.grpObjectif.Controls.Add(this.lblChef2);
             this.grpObjectif.Controls.Add(this.label9);
             this.grpObjectif.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.125F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpObjectif.Location = new System.Drawing.Point(3, 0);
+            this.grpObjectif.ForeColor = System.Drawing.Color.White;
+            this.grpObjectif.Location = new System.Drawing.Point(0, 0);
             this.grpObjectif.Name = "grpObjectif";
             this.grpObjectif.Size = new System.Drawing.Size(1653, 1152);
             this.grpObjectif.TabIndex = 54;
@@ -233,6 +243,7 @@
             // 
             // btnEffacerObjectif
             // 
+            this.btnEffacerObjectif.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(15)))), ((int)(((byte)(25)))));
             this.btnEffacerObjectif.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnEffacerObjectif.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnEffacerObjectif.Location = new System.Drawing.Point(1283, 925);
@@ -240,11 +251,12 @@
             this.btnEffacerObjectif.Size = new System.Drawing.Size(169, 58);
             this.btnEffacerObjectif.TabIndex = 60;
             this.btnEffacerObjectif.Text = "Effacer";
-            this.btnEffacerObjectif.UseVisualStyleBackColor = true;
+            this.btnEffacerObjectif.UseVisualStyleBackColor = false;
             this.btnEffacerObjectif.Click += new System.EventHandler(this.btnEffacerObjectif_Click);
             // 
             // btnEffacer
             // 
+            this.btnEffacer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(15)))), ((int)(((byte)(25)))));
             this.btnEffacer.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnEffacer.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.btnEffacer.Location = new System.Drawing.Point(973, 397);
@@ -252,11 +264,12 @@
             this.btnEffacer.Size = new System.Drawing.Size(169, 52);
             this.btnEffacer.TabIndex = 59;
             this.btnEffacer.Text = "Effacer";
-            this.btnEffacer.UseVisualStyleBackColor = true;
+            this.btnEffacer.UseVisualStyleBackColor = false;
             this.btnEffacer.Click += new System.EventHandler(this.btnEffacer_Click);
             // 
             // button1
             // 
+            this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(15)))), ((int)(((byte)(25)))));
             this.button1.Cursor = System.Windows.Forms.Cursors.Hand;
             this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.button1.Location = new System.Drawing.Point(1160, 398);
@@ -264,11 +277,12 @@
             this.button1.Size = new System.Drawing.Size(292, 51);
             this.button1.TabIndex = 58;
             this.button1.Text = "Valider les membres";
-            this.button1.UseVisualStyleBackColor = true;
+            this.button1.UseVisualStyleBackColor = false;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // btnValiderObjectif
             // 
+            this.btnValiderObjectif.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(15)))), ((int)(((byte)(25)))));
             this.btnValiderObjectif.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnValiderObjectif.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnValiderObjectif.Location = new System.Drawing.Point(1331, 1058);
@@ -276,7 +290,7 @@
             this.btnValiderObjectif.Size = new System.Drawing.Size(313, 58);
             this.btnValiderObjectif.TabIndex = 57;
             this.btnValiderObjectif.Text = "Valider la mission";
-            this.btnValiderObjectif.UseVisualStyleBackColor = true;
+            this.btnValiderObjectif.UseVisualStyleBackColor = false;
             this.btnValiderObjectif.Click += new System.EventHandler(this.btnValiderObjectif_Click);
             // 
             // txtCapture
@@ -293,6 +307,7 @@
             // 
             // btnAjouter2
             // 
+            this.btnAjouter2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(15)))), ((int)(((byte)(25)))));
             this.btnAjouter2.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnAjouter2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.btnAjouter2.Location = new System.Drawing.Point(1283, 548);
@@ -300,11 +315,12 @@
             this.btnAjouter2.Size = new System.Drawing.Size(169, 46);
             this.btnAjouter2.TabIndex = 55;
             this.btnAjouter2.Text = "Ajouter";
-            this.btnAjouter2.UseVisualStyleBackColor = true;
+            this.btnAjouter2.UseVisualStyleBackColor = false;
             this.btnAjouter2.Click += new System.EventHandler(this.btnAjouter2_Click);
             // 
             // btnAjouter
             // 
+            this.btnAjouter.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(15)))), ((int)(((byte)(25)))));
             this.btnAjouter.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnAjouter.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.btnAjouter.Location = new System.Drawing.Point(1283, 119);
@@ -312,7 +328,7 @@
             this.btnAjouter.Size = new System.Drawing.Size(169, 46);
             this.btnAjouter.TabIndex = 54;
             this.btnAjouter.Text = "Ajouter";
-            this.btnAjouter.UseVisualStyleBackColor = true;
+            this.btnAjouter.UseVisualStyleBackColor = false;
             this.btnAjouter.Click += new System.EventHandler(this.btnAjouter_Click);
             // 
             // nudCapture
@@ -396,6 +412,22 @@
             this.label9.TabIndex = 43;
             this.label9.Text = "Mission";
             // 
+            // nudBudget
+            // 
+            this.nudBudget.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.nudBudget.Location = new System.Drawing.Point(691, 814);
+            this.nudBudget.Name = "nudBudget";
+            this.nudBudget.Size = new System.Drawing.Size(264, 44);
+            this.nudBudget.TabIndex = 57;
+            // 
+            // nbPrsn
+            // 
+            this.nbPrsn.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.nbPrsn.Location = new System.Drawing.Point(930, 649);
+            this.nbPrsn.Name = "nbPrsn";
+            this.nbPrsn.Size = new System.Drawing.Size(92, 44);
+            this.nbPrsn.TabIndex = 45;
+            // 
             // lblChef
             // 
             this.lblChef.AutoSize = true;
@@ -420,6 +452,7 @@
             // 
             // btnValider
             // 
+            this.btnValider.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(15)))), ((int)(((byte)(25)))));
             this.btnValider.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnValider.Location = new System.Drawing.Point(1346, 1041);
             this.btnValider.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
@@ -427,7 +460,7 @@
             this.btnValider.Size = new System.Drawing.Size(288, 75);
             this.btnValider.TabIndex = 42;
             this.btnValider.Text = "Ajouter la mission";
-            this.btnValider.UseVisualStyleBackColor = true;
+            this.btnValider.UseVisualStyleBackColor = false;
             this.btnValider.Click += new System.EventHandler(this.btnValider_Click);
             // 
             // label4
@@ -523,7 +556,7 @@
             // 
             this.lblFeuilleRoute.AutoSize = true;
             this.lblFeuilleRoute.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblFeuilleRoute.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.lblFeuilleRoute.ForeColor = System.Drawing.Color.White;
             this.lblFeuilleRoute.Location = new System.Drawing.Point(528, 347);
             this.lblFeuilleRoute.Name = "lblFeuilleRoute";
             this.lblFeuilleRoute.Size = new System.Drawing.Size(275, 42);
@@ -549,49 +582,27 @@
             this.lblDateDepart.TabIndex = 24;
             this.lblDateDepart.Text = "Date Départ";
             // 
-            // nudBudget
-            // 
-            this.nudBudget.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.nudBudget.Location = new System.Drawing.Point(691, 814);
-            this.nudBudget.Name = "nudBudget";
-            this.nudBudget.Size = new System.Drawing.Size(264, 44);
-            this.nudBudget.TabIndex = 57;
-            // 
-            // nbPrsn
-            // 
-            this.nbPrsn.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.nbPrsn.Location = new System.Drawing.Point(930, 649);
-            this.nbPrsn.Name = "nbPrsn";
-            this.nbPrsn.Size = new System.Drawing.Size(92, 44);
-            this.nbPrsn.TabIndex = 45;
-            // 
-            // nudObjectif
-            // 
-            this.nudObjectif.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.nudObjectif.Location = new System.Drawing.Point(837, 733);
-            this.nudObjectif.Name = "nudObjectif";
-            this.nudObjectif.Size = new System.Drawing.Size(120, 44);
-            this.nudObjectif.TabIndex = 58;
-            // 
             // parametreNouvelleMission
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(15)))), ((int)(((byte)(25)))));
             this.ClientSize = new System.Drawing.Size(1692, 1181);
             this.Controls.Add(this.groupBox1);
+            this.ForeColor = System.Drawing.Color.White;
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "parametreNouvelleMission";
             this.Text = "parametreNouvelleMission";
             this.Load += new System.EventHandler(this.parametreNouvelleMission_Load);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nudObjectif)).EndInit();
             this.grpObjectif.ResumeLayout(false);
             this.grpObjectif.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudCapture)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudBudget)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nbPrsn)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudObjectif)).EndInit();
             this.ResumeLayout(false);
 
         }

@@ -47,6 +47,7 @@
             // 
             // grpMission
             // 
+            this.grpMission.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(15)))), ((int)(((byte)(25)))));
             this.grpMission.Controls.Add(this.btnEtape);
             this.grpMission.Controls.Add(this.lblNomChef);
             this.grpMission.Controls.Add(this.lblChef);
@@ -58,6 +59,7 @@
             this.grpMission.Controls.Add(this.cboPlanete);
             this.grpMission.Controls.Add(this.lblPlanete);
             this.grpMission.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grpMission.ForeColor = System.Drawing.Color.White;
             this.grpMission.Location = new System.Drawing.Point(12, 12);
             this.grpMission.Name = "grpMission";
             this.grpMission.Size = new System.Drawing.Size(1376, 677);
@@ -68,6 +70,7 @@
             // 
             // btnEtape
             // 
+            this.btnEtape.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(15)))), ((int)(((byte)(25)))));
             this.btnEtape.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnEtape.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.btnEtape.Location = new System.Drawing.Point(1072, 593);
@@ -75,14 +78,14 @@
             this.btnEtape.Size = new System.Drawing.Size(279, 55);
             this.btnEtape.TabIndex = 11;
             this.btnEtape.Text = "Prochaine étape";
-            this.btnEtape.UseVisualStyleBackColor = true;
+            this.btnEtape.UseVisualStyleBackColor = false;
             this.btnEtape.Click += new System.EventHandler(this.btnEtape_Click);
             // 
             // lblNomChef
             // 
             this.lblNomChef.AutoSize = true;
             this.lblNomChef.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.125F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNomChef.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.lblNomChef.ForeColor = System.Drawing.Color.DeepSkyBlue;
             this.lblNomChef.Location = new System.Drawing.Point(421, 427);
             this.lblNomChef.Name = "lblNomChef";
             this.lblNomChef.Size = new System.Drawing.Size(109, 51);
@@ -94,7 +97,7 @@
             // 
             this.lblChef.AutoSize = true;
             this.lblChef.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.125F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblChef.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.lblChef.ForeColor = System.Drawing.Color.DeepSkyBlue;
             this.lblChef.Location = new System.Drawing.Point(58, 427);
             this.lblChef.Name = "lblChef";
             this.lblChef.Size = new System.Drawing.Size(383, 51);
@@ -103,6 +106,7 @@
             // 
             // btnAnnuler
             // 
+            this.btnAnnuler.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(15)))), ((int)(((byte)(25)))));
             this.btnAnnuler.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnAnnuler.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.btnAnnuler.Location = new System.Drawing.Point(787, 593);
@@ -110,14 +114,14 @@
             this.btnAnnuler.Size = new System.Drawing.Size(279, 55);
             this.btnAnnuler.TabIndex = 8;
             this.btnAnnuler.Text = "Retour à l\'accueil";
-            this.btnAnnuler.UseVisualStyleBackColor = true;
+            this.btnAnnuler.UseVisualStyleBackColor = false;
             this.btnAnnuler.Click += new System.EventHandler(this.btnAnnuler_Click);
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.125F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.label1.ForeColor = System.Drawing.Color.DeepSkyBlue;
             this.label1.Location = new System.Drawing.Point(421, 160);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(109, 51);
@@ -140,6 +144,7 @@
             // 
             this.lblChefMission.AutoSize = true;
             this.lblChefMission.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblChefMission.ForeColor = System.Drawing.Color.White;
             this.lblChefMission.Location = new System.Drawing.Point(60, 302);
             this.lblChefMission.Name = "lblChefMission";
             this.lblChefMission.Size = new System.Drawing.Size(488, 42);
@@ -151,7 +156,7 @@
             // 
             this.lblNomMission.AutoSize = true;
             this.lblNomMission.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.125F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNomMission.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.lblNomMission.ForeColor = System.Drawing.Color.DeepSkyBlue;
             this.lblNomMission.Location = new System.Drawing.Point(58, 160);
             this.lblNomMission.Name = "lblNomMission";
             this.lblNomMission.Size = new System.Drawing.Size(382, 51);
@@ -172,7 +177,9 @@
             // lblPlanete
             // 
             this.lblPlanete.AutoSize = true;
+            this.lblPlanete.BackColor = System.Drawing.Color.Transparent;
             this.lblPlanete.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPlanete.ForeColor = System.Drawing.Color.White;
             this.lblPlanete.Location = new System.Drawing.Point(59, 40);
             this.lblPlanete.Name = "lblPlanete";
             this.lblPlanete.Size = new System.Drawing.Size(352, 42);
@@ -189,6 +196,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(15)))), ((int)(((byte)(25)))));
             this.ClientSize = new System.Drawing.Size(1400, 701);
             this.Controls.Add(this.grpMission);
             this.Name = "NouvelleMission";
