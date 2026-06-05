@@ -1,8 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Drawing;
 using System.Data;
+using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -17,7 +18,28 @@ namespace ProjetStargate
         {
             InitializeComponent();
         }
+        private string ObtenirCheminDossierImages()
+        {
+            // 1. On récupère le dossier où l'application s'exécute (ex: UcPlantete/bin/Debug)
+            string dossierExecution = AppDomain.CurrentDomain.BaseDirectory;
 
+            // 2. On remonte les dossiers parents jusqu'à trouver la racine de ton projet "sae-stargate"
+            DirectoryInfo dossierParent = Directory.GetParent(dossierExecution);
+
+            while (dossierParent != null && dossierParent.Name != "sae-stargate")
+            {
+                dossierParent = dossierParent.Parent;
+            }
+
+            // 3. Si on a trouvé le dossier racine, on combine avec le chemin des images
+            if (dossierParent != null)
+            {
+                return Path.Combine(dossierParent.FullName, "ressources", "imagePlanète");
+            }
+
+            // Sécurité au cas où : retourne le dossier d'exécution par défaut
+            return dossierExecution;
+        }
         // Constructeur avec paramètres
         public UcPlanete(string nom, double temperature, double gravite, int databaz)
         {
@@ -26,6 +48,8 @@ namespace ProjetStargate
             lblNom.Text = nom;
             lblTemp.Text = "🌡️ " + temperature + "°";
             lblGravite.Text = "Gravité : " + gravite;
+            string dossierImages = ObtenirCheminDossierImages();
+            string cheminCompletImage = Path.Combine(dossierImages, nom + ".png");
 
             if (databaz == 1)
             {
@@ -40,8 +64,7 @@ namespace ProjetStargate
 
             try
             {
-                string chemin = @"C:\Users\zakar\source\repos\Stargate\ressources\imagePlanète\" + nom + ".png";
-                picPlanete.Image = Image.FromFile(chemin);
+                picPlanete.Image = Image.FromFile(cheminCompletImage);
             }
             catch { }
         }
