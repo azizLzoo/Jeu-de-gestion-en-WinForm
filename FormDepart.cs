@@ -14,9 +14,9 @@ using System.Windows.Forms;
 
 namespace ProjetStargate
 {
-    public partial class Form1 : Form
+    public partial class FormDepart : Form
     {
-        public Form1()
+        public FormDepart()
         {
             InitializeComponent();
         }

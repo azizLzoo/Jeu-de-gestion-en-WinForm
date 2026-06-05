@@ -1,6 +1,6 @@
 ﻿namespace ProjetStargate
 {
-    partial class Form1
+    partial class FormDepart
     {
         /// <summary>
         /// Variable nécessaire au concepteur.

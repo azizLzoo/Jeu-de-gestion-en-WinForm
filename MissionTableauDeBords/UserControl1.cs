@@ -69,7 +69,7 @@ namespace ProjetStargate
 
         private void UserControl1_Load(object sender, EventArgs e)
         {
-            this.BackColor = Color.FromArgb(15, 23, 34);
+                this.BackColor = Color.FromArgb(15, 23, 34);
         }
 
         private void pictureBox4_Click(object sender, EventArgs e)
