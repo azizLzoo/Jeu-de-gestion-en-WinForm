@@ -29,12 +29,12 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(visionMission));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle43 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle44 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle45 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle46 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle47 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle48 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             this.lblNomMission = new System.Windows.Forms.Label();
             this.lblDateDepart = new System.Windows.Forms.Label();
             this.lblDateRetour = new System.Windows.Forms.Label();
@@ -54,17 +54,6 @@
             this.label1 = new System.Windows.Forms.Label();
             this.button1 = new System.Windows.Forms.Button();
             this.grpJournal = new System.Windows.Forms.GroupBox();
-            this.grpNouveauContact = new System.Windows.Forms.GroupBox();
-            this.btnAnnulerContact = new System.Windows.Forms.Button();
-            this.btnValiderContact = new System.Windows.Forms.Button();
-            this.dtpContact = new System.Windows.Forms.DateTimePicker();
-            this.cboInformateur = new System.Windows.Forms.ComboBox();
-            this.label10 = new System.Windows.Forms.Label();
-            this.txtContact = new System.Windows.Forms.TextBox();
-            this.label9 = new System.Windows.Forms.Label();
-            this.nudContact = new System.Windows.Forms.NumericUpDown();
-            this.label8 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
             this.grpEdition = new System.Windows.Forms.GroupBox();
             this.label6 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
@@ -90,6 +79,24 @@
             this.btnSuivant = new System.Windows.Forms.Button();
             this.btnPrecedent = new System.Windows.Forms.Button();
             this.btnPremier = new System.Windows.Forms.Button();
+            this.grpNouveauContact = new System.Windows.Forms.GroupBox();
+            this.btnAnnulerContact = new System.Windows.Forms.Button();
+            this.btnValiderContact = new System.Windows.Forms.Button();
+            this.dtpContact = new System.Windows.Forms.DateTimePicker();
+            this.cboInformateur = new System.Windows.Forms.ComboBox();
+            this.label10 = new System.Windows.Forms.Label();
+            this.txtContact = new System.Windows.Forms.TextBox();
+            this.label9 = new System.Windows.Forms.Label();
+            this.nudContact = new System.Windows.Forms.NumericUpDown();
+            this.label8 = new System.Windows.Forms.Label();
+            this.label7 = new System.Windows.Forms.Label();
+            this.grpEvenement = new System.Windows.Forms.GroupBox();
+            this.btnAnnulerEvenement = new System.Windows.Forms.Button();
+            this.btnValiderEvenement = new System.Windows.Forms.Button();
+            this.dtpEvenement = new System.Windows.Forms.DateTimePicker();
+            this.txtCommentaire = new System.Windows.Forms.TextBox();
+            this.label16 = new System.Windows.Forms.Label();
+            this.label18 = new System.Windows.Forms.Label();
             this.grpNouvelleDepense = new System.Windows.Forms.GroupBox();
             this.btnAnnulerDepense = new System.Windows.Forms.Button();
             this.btnValiderDepense = new System.Windows.Forms.Button();
@@ -101,29 +108,22 @@
             this.numDepense = new System.Windows.Forms.NumericUpDown();
             this.label13 = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
-            this.grpEvenement = new System.Windows.Forms.GroupBox();
-            this.btnAnnulerEvenement = new System.Windows.Forms.Button();
-            this.btnValiderEvenement = new System.Windows.Forms.Button();
-            this.dtpEvenement = new System.Windows.Forms.DateTimePicker();
-            this.txtCommentaire = new System.Windows.Forms.TextBox();
-            this.label16 = new System.Windows.Forms.Label();
-            this.label18 = new System.Windows.Forms.Label();
             this.grpFeuilleRoute.SuspendLayout();
             this.grpMembre.SuspendLayout();
             this.grpObjectif.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picMission)).BeginInit();
             this.grpJournal.SuspendLayout();
-            this.grpNouveauContact.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.nudContact)).BeginInit();
             this.grpEdition.SuspendLayout();
             this.grpDepense.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDepenses)).BeginInit();
             this.grpContact.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvContacts)).BeginInit();
             this.groupBox2.SuspendLayout();
+            this.grpNouveauContact.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nudContact)).BeginInit();
+            this.grpEvenement.SuspendLayout();
             this.grpNouvelleDepense.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numDepense)).BeginInit();
-            this.grpEvenement.SuspendLayout();
             this.SuspendLayout();
             // 
             // lblNomMission
@@ -379,139 +379,6 @@
             this.grpJournal.Text = "Journal de bord";
             this.grpJournal.Visible = false;
             // 
-            // grpNouveauContact
-            // 
-            this.grpNouveauContact.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(15)))), ((int)(((byte)(25)))));
-            this.grpNouveauContact.Controls.Add(this.btnAnnulerContact);
-            this.grpNouveauContact.Controls.Add(this.btnValiderContact);
-            this.grpNouveauContact.Controls.Add(this.dtpContact);
-            this.grpNouveauContact.Controls.Add(this.cboInformateur);
-            this.grpNouveauContact.Controls.Add(this.label10);
-            this.grpNouveauContact.Controls.Add(this.txtContact);
-            this.grpNouveauContact.Controls.Add(this.label9);
-            this.grpNouveauContact.Controls.Add(this.nudContact);
-            this.grpNouveauContact.Controls.Add(this.label8);
-            this.grpNouveauContact.Controls.Add(this.label7);
-            this.grpNouveauContact.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpNouveauContact.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(240)))));
-            this.grpNouveauContact.Location = new System.Drawing.Point(0, 0);
-            this.grpNouveauContact.Name = "grpNouveauContact";
-            this.grpNouveauContact.Size = new System.Drawing.Size(1274, 1179);
-            this.grpNouveauContact.TabIndex = 20;
-            this.grpNouveauContact.TabStop = false;
-            this.grpNouveauContact.Text = "Nouveau contact";
-            this.grpNouveauContact.Visible = false;
-            // 
-            // btnAnnulerContact
-            // 
-            this.btnAnnulerContact.BackColor = System.Drawing.Color.DarkOrange;
-            this.btnAnnulerContact.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnAnnulerContact.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnAnnulerContact.ForeColor = System.Drawing.Color.Black;
-            this.btnAnnulerContact.Location = new System.Drawing.Point(749, 1020);
-            this.btnAnnulerContact.Name = "btnAnnulerContact";
-            this.btnAnnulerContact.Size = new System.Drawing.Size(220, 60);
-            this.btnAnnulerContact.TabIndex = 6;
-            this.btnAnnulerContact.Text = "Annuler";
-            this.btnAnnulerContact.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.btnAnnulerContact.UseVisualStyleBackColor = false;
-            this.btnAnnulerContact.Click += new System.EventHandler(this.btnAnnulerDepense_Click);
-            // 
-            // btnValiderContact
-            // 
-            this.btnValiderContact.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(180)))), ((int)(((byte)(255)))));
-            this.btnValiderContact.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnValiderContact.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnValiderContact.ForeColor = System.Drawing.Color.Black;
-            this.btnValiderContact.Location = new System.Drawing.Point(1006, 1020);
-            this.btnValiderContact.Name = "btnValiderContact";
-            this.btnValiderContact.Size = new System.Drawing.Size(220, 60);
-            this.btnValiderContact.TabIndex = 5;
-            this.btnValiderContact.Text = "Valider";
-            this.btnValiderContact.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.btnValiderContact.UseVisualStyleBackColor = false;
-            this.btnValiderContact.Click += new System.EventHandler(this.btnValiderDepense_Click);
-            // 
-            // dtpContact
-            // 
-            this.dtpContact.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.dtpContact.Location = new System.Drawing.Point(349, 113);
-            this.dtpContact.Name = "dtpContact";
-            this.dtpContact.Size = new System.Drawing.Size(587, 53);
-            this.dtpContact.TabIndex = 1;
-            // 
-            // cboInformateur
-            // 
-            this.cboInformateur.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
-            this.cboInformateur.ForeColor = System.Drawing.Color.White;
-            this.cboInformateur.FormattingEnabled = true;
-            this.cboInformateur.Location = new System.Drawing.Point(349, 790);
-            this.cboInformateur.Name = "cboInformateur";
-            this.cboInformateur.Size = new System.Drawing.Size(587, 54);
-            this.cboInformateur.TabIndex = 4;
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(44, 793);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(222, 46);
-            this.label10.TabIndex = 6;
-            this.label10.Text = "Informateur";
-            // 
-            // txtContact
-            // 
-            this.txtContact.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
-            this.txtContact.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtContact.ForeColor = System.Drawing.Color.White;
-            this.txtContact.Location = new System.Drawing.Point(349, 367);
-            this.txtContact.Multiline = true;
-            this.txtContact.Name = "txtContact";
-            this.txtContact.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.txtContact.Size = new System.Drawing.Size(727, 353);
-            this.txtContact.TabIndex = 3;
-            // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(44, 367);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(243, 46);
-            this.label9.TabIndex = 4;
-            this.label9.Text = "Appreciation";
-            // 
-            // nudContact
-            // 
-            this.nudContact.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
-            this.nudContact.ForeColor = System.Drawing.Color.White;
-            this.nudContact.Location = new System.Drawing.Point(349, 229);
-            this.nudContact.Maximum = new decimal(new int[] {
-            1410065407,
-            2,
-            0,
-            0});
-            this.nudContact.Name = "nudContact";
-            this.nudContact.Size = new System.Drawing.Size(407, 53);
-            this.nudContact.TabIndex = 2;
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(44, 236);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(158, 46);
-            this.label8.TabIndex = 2;
-            this.label8.Text = "Somme";
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(44, 120);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(104, 46);
-            this.label7.TabIndex = 0;
-            this.label7.Text = "Date";
-            // 
             // grpEdition
             // 
             this.grpEdition.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(25)))), ((int)(((byte)(40)))));
@@ -692,34 +559,34 @@
             // dgvDepenses
             // 
             this.dgvDepenses.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
-            dataGridViewCellStyle43.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle43.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
-            dataGridViewCellStyle43.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle43.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle43.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle43.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle43.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvDepenses.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle43;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvDepenses.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvDepenses.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle44.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle44.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
-            dataGridViewCellStyle44.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle44.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle44.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle44.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle44.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvDepenses.DefaultCellStyle = dataGridViewCellStyle44;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvDepenses.DefaultCellStyle = dataGridViewCellStyle2;
             this.dgvDepenses.GridColor = System.Drawing.Color.White;
             this.dgvDepenses.Location = new System.Drawing.Point(3, 40);
             this.dgvDepenses.Name = "dgvDepenses";
-            dataGridViewCellStyle45.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle45.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
-            dataGridViewCellStyle45.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle45.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle45.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle45.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle45.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvDepenses.RowHeadersDefaultCellStyle = dataGridViewCellStyle45;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvDepenses.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
             this.dgvDepenses.RowHeadersWidth = 82;
             this.dgvDepenses.RowTemplate.Height = 33;
             this.dgvDepenses.Size = new System.Drawing.Size(1213, 270);
@@ -741,33 +608,33 @@
             // dgvContacts
             // 
             this.dgvContacts.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
-            dataGridViewCellStyle46.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle46.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
-            dataGridViewCellStyle46.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle46.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle46.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle46.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle46.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvContacts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle46;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvContacts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
             this.dgvContacts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle47.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle47.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
-            dataGridViewCellStyle47.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle47.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle47.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(215)))));
-            dataGridViewCellStyle47.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle47.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvContacts.DefaultCellStyle = dataGridViewCellStyle47;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(215)))));
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvContacts.DefaultCellStyle = dataGridViewCellStyle5;
             this.dgvContacts.Location = new System.Drawing.Point(17, 67);
             this.dgvContacts.Name = "dgvContacts";
-            dataGridViewCellStyle48.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle48.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
-            dataGridViewCellStyle48.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle48.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle48.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle48.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle48.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvContacts.RowHeadersDefaultCellStyle = dataGridViewCellStyle48;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle6.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvContacts.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
             this.dgvContacts.RowHeadersWidth = 82;
             this.dgvContacts.RowTemplate.Height = 33;
             this.dgvContacts.Size = new System.Drawing.Size(1199, 245);
@@ -831,7 +698,7 @@
             this.btnDernier.Name = "btnDernier";
             this.btnDernier.Size = new System.Drawing.Size(101, 58);
             this.btnDernier.TabIndex = 3;
-            this.btnDernier.Text = ">";
+            this.btnDernier.Text = ">>";
             this.btnDernier.UseVisualStyleBackColor = false;
             this.btnDernier.Click += new System.EventHandler(this.btnDernier_Click);
             // 
@@ -873,6 +740,226 @@
             this.btnPremier.Text = "<<";
             this.btnPremier.UseVisualStyleBackColor = false;
             this.btnPremier.Click += new System.EventHandler(this.btnPremier_Click);
+            // 
+            // grpNouveauContact
+            // 
+            this.grpNouveauContact.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(15)))), ((int)(((byte)(25)))));
+            this.grpNouveauContact.Controls.Add(this.btnAnnulerContact);
+            this.grpNouveauContact.Controls.Add(this.btnValiderContact);
+            this.grpNouveauContact.Controls.Add(this.dtpContact);
+            this.grpNouveauContact.Controls.Add(this.cboInformateur);
+            this.grpNouveauContact.Controls.Add(this.label10);
+            this.grpNouveauContact.Controls.Add(this.txtContact);
+            this.grpNouveauContact.Controls.Add(this.label9);
+            this.grpNouveauContact.Controls.Add(this.nudContact);
+            this.grpNouveauContact.Controls.Add(this.label8);
+            this.grpNouveauContact.Controls.Add(this.label7);
+            this.grpNouveauContact.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grpNouveauContact.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(240)))));
+            this.grpNouveauContact.Location = new System.Drawing.Point(0, 0);
+            this.grpNouveauContact.Name = "grpNouveauContact";
+            this.grpNouveauContact.Size = new System.Drawing.Size(1274, 1179);
+            this.grpNouveauContact.TabIndex = 20;
+            this.grpNouveauContact.TabStop = false;
+            this.grpNouveauContact.Text = "Nouveau contact";
+            this.grpNouveauContact.Visible = false;
+            // 
+            // btnAnnulerContact
+            // 
+            this.btnAnnulerContact.BackColor = System.Drawing.Color.DarkOrange;
+            this.btnAnnulerContact.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnAnnulerContact.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAnnulerContact.ForeColor = System.Drawing.Color.Black;
+            this.btnAnnulerContact.Location = new System.Drawing.Point(749, 1020);
+            this.btnAnnulerContact.Name = "btnAnnulerContact";
+            this.btnAnnulerContact.Size = new System.Drawing.Size(220, 60);
+            this.btnAnnulerContact.TabIndex = 6;
+            this.btnAnnulerContact.Text = "Annuler";
+            this.btnAnnulerContact.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.btnAnnulerContact.UseVisualStyleBackColor = false;
+            this.btnAnnulerContact.Click += new System.EventHandler(this.btnAnnulerDepense_Click);
+            // 
+            // btnValiderContact
+            // 
+            this.btnValiderContact.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(180)))), ((int)(((byte)(255)))));
+            this.btnValiderContact.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnValiderContact.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnValiderContact.ForeColor = System.Drawing.Color.Black;
+            this.btnValiderContact.Location = new System.Drawing.Point(1006, 1020);
+            this.btnValiderContact.Name = "btnValiderContact";
+            this.btnValiderContact.Size = new System.Drawing.Size(220, 60);
+            this.btnValiderContact.TabIndex = 5;
+            this.btnValiderContact.Text = "Valider";
+            this.btnValiderContact.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.btnValiderContact.UseVisualStyleBackColor = false;
+            this.btnValiderContact.Click += new System.EventHandler(this.btnValiderDepense_Click);
+            // 
+            // dtpContact
+            // 
+            this.dtpContact.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.dtpContact.Location = new System.Drawing.Point(349, 113);
+            this.dtpContact.Name = "dtpContact";
+            this.dtpContact.Size = new System.Drawing.Size(587, 53);
+            this.dtpContact.TabIndex = 1;
+            // 
+            // cboInformateur
+            // 
+            this.cboInformateur.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
+            this.cboInformateur.ForeColor = System.Drawing.Color.White;
+            this.cboInformateur.FormattingEnabled = true;
+            this.cboInformateur.Location = new System.Drawing.Point(349, 790);
+            this.cboInformateur.Name = "cboInformateur";
+            this.cboInformateur.Size = new System.Drawing.Size(587, 54);
+            this.cboInformateur.TabIndex = 4;
+            // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.Location = new System.Drawing.Point(44, 793);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(222, 46);
+            this.label10.TabIndex = 6;
+            this.label10.Text = "Informateur";
+            // 
+            // txtContact
+            // 
+            this.txtContact.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
+            this.txtContact.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtContact.ForeColor = System.Drawing.Color.White;
+            this.txtContact.Location = new System.Drawing.Point(349, 367);
+            this.txtContact.Multiline = true;
+            this.txtContact.Name = "txtContact";
+            this.txtContact.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtContact.Size = new System.Drawing.Size(727, 353);
+            this.txtContact.TabIndex = 3;
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.Location = new System.Drawing.Point(44, 367);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(243, 46);
+            this.label9.TabIndex = 4;
+            this.label9.Text = "Appreciation";
+            // 
+            // nudContact
+            // 
+            this.nudContact.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
+            this.nudContact.ForeColor = System.Drawing.Color.White;
+            this.nudContact.Location = new System.Drawing.Point(349, 229);
+            this.nudContact.Maximum = new decimal(new int[] {
+            1410065407,
+            2,
+            0,
+            0});
+            this.nudContact.Name = "nudContact";
+            this.nudContact.Size = new System.Drawing.Size(407, 53);
+            this.nudContact.TabIndex = 2;
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Location = new System.Drawing.Point(44, 236);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(158, 46);
+            this.label8.TabIndex = 2;
+            this.label8.Text = "Somme";
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(44, 120);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(104, 46);
+            this.label7.TabIndex = 0;
+            this.label7.Text = "Date";
+            // 
+            // grpEvenement
+            // 
+            this.grpEvenement.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(15)))), ((int)(((byte)(25)))));
+            this.grpEvenement.Controls.Add(this.btnAnnulerEvenement);
+            this.grpEvenement.Controls.Add(this.btnValiderEvenement);
+            this.grpEvenement.Controls.Add(this.dtpEvenement);
+            this.grpEvenement.Controls.Add(this.txtCommentaire);
+            this.grpEvenement.Controls.Add(this.label16);
+            this.grpEvenement.Controls.Add(this.label18);
+            this.grpEvenement.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grpEvenement.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(240)))));
+            this.grpEvenement.Location = new System.Drawing.Point(0, 0);
+            this.grpEvenement.Name = "grpEvenement";
+            this.grpEvenement.Size = new System.Drawing.Size(1274, 1179);
+            this.grpEvenement.TabIndex = 22;
+            this.grpEvenement.TabStop = false;
+            this.grpEvenement.Text = "Nouvel évènement";
+            this.grpEvenement.Visible = false;
+            // 
+            // btnAnnulerEvenement
+            // 
+            this.btnAnnulerEvenement.BackColor = System.Drawing.Color.DarkOrange;
+            this.btnAnnulerEvenement.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnAnnulerEvenement.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAnnulerEvenement.ForeColor = System.Drawing.Color.Black;
+            this.btnAnnulerEvenement.Location = new System.Drawing.Point(749, 1020);
+            this.btnAnnulerEvenement.Name = "btnAnnulerEvenement";
+            this.btnAnnulerEvenement.Size = new System.Drawing.Size(220, 60);
+            this.btnAnnulerEvenement.TabIndex = 6;
+            this.btnAnnulerEvenement.Text = "Annuler";
+            this.btnAnnulerEvenement.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.btnAnnulerEvenement.UseVisualStyleBackColor = false;
+            this.btnAnnulerEvenement.Click += new System.EventHandler(this.btnAnnulerEvenement_Click);
+            // 
+            // btnValiderEvenement
+            // 
+            this.btnValiderEvenement.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(180)))), ((int)(((byte)(255)))));
+            this.btnValiderEvenement.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnValiderEvenement.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnValiderEvenement.ForeColor = System.Drawing.Color.Black;
+            this.btnValiderEvenement.Location = new System.Drawing.Point(1006, 1020);
+            this.btnValiderEvenement.Name = "btnValiderEvenement";
+            this.btnValiderEvenement.Size = new System.Drawing.Size(220, 60);
+            this.btnValiderEvenement.TabIndex = 5;
+            this.btnValiderEvenement.Text = "Valider";
+            this.btnValiderEvenement.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.btnValiderEvenement.UseVisualStyleBackColor = false;
+            this.btnValiderEvenement.Click += new System.EventHandler(this.btnValiderEvenement_Click);
+            // 
+            // dtpEvenement
+            // 
+            this.dtpEvenement.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.dtpEvenement.Location = new System.Drawing.Point(349, 113);
+            this.dtpEvenement.Name = "dtpEvenement";
+            this.dtpEvenement.Size = new System.Drawing.Size(587, 53);
+            this.dtpEvenement.TabIndex = 1;
+            // 
+            // txtCommentaire
+            // 
+            this.txtCommentaire.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
+            this.txtCommentaire.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtCommentaire.ForeColor = System.Drawing.Color.White;
+            this.txtCommentaire.Location = new System.Drawing.Point(349, 265);
+            this.txtCommentaire.Multiline = true;
+            this.txtCommentaire.Name = "txtCommentaire";
+            this.txtCommentaire.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtCommentaire.Size = new System.Drawing.Size(877, 683);
+            this.txtCommentaire.TabIndex = 3;
+            // 
+            // label16
+            // 
+            this.label16.AutoSize = true;
+            this.label16.Location = new System.Drawing.Point(44, 265);
+            this.label16.Name = "label16";
+            this.label16.Size = new System.Drawing.Size(281, 46);
+            this.label16.TabIndex = 4;
+            this.label16.Text = "Commentaire :";
+            // 
+            // label18
+            // 
+            this.label18.AutoSize = true;
+            this.label18.Location = new System.Drawing.Point(44, 120);
+            this.label18.Name = "label18";
+            this.label18.Size = new System.Drawing.Size(104, 46);
+            this.label18.TabIndex = 0;
+            this.label18.Text = "Date";
             // 
             // grpNouvelleDepense
             // 
@@ -1007,93 +1094,6 @@
             this.label14.TabIndex = 0;
             this.label14.Text = "Date";
             // 
-            // grpEvenement
-            // 
-            this.grpEvenement.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(15)))), ((int)(((byte)(25)))));
-            this.grpEvenement.Controls.Add(this.btnAnnulerEvenement);
-            this.grpEvenement.Controls.Add(this.btnValiderEvenement);
-            this.grpEvenement.Controls.Add(this.dtpEvenement);
-            this.grpEvenement.Controls.Add(this.txtCommentaire);
-            this.grpEvenement.Controls.Add(this.label16);
-            this.grpEvenement.Controls.Add(this.label18);
-            this.grpEvenement.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpEvenement.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(240)))));
-            this.grpEvenement.Location = new System.Drawing.Point(0, 0);
-            this.grpEvenement.Name = "grpEvenement";
-            this.grpEvenement.Size = new System.Drawing.Size(1274, 1179);
-            this.grpEvenement.TabIndex = 22;
-            this.grpEvenement.TabStop = false;
-            this.grpEvenement.Text = "Nouvel évènement";
-            this.grpEvenement.Visible = false;
-            // 
-            // btnAnnulerEvenement
-            // 
-            this.btnAnnulerEvenement.BackColor = System.Drawing.Color.DarkOrange;
-            this.btnAnnulerEvenement.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnAnnulerEvenement.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnAnnulerEvenement.ForeColor = System.Drawing.Color.Black;
-            this.btnAnnulerEvenement.Location = new System.Drawing.Point(749, 1020);
-            this.btnAnnulerEvenement.Name = "btnAnnulerEvenement";
-            this.btnAnnulerEvenement.Size = new System.Drawing.Size(220, 60);
-            this.btnAnnulerEvenement.TabIndex = 6;
-            this.btnAnnulerEvenement.Text = "Annuler";
-            this.btnAnnulerEvenement.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.btnAnnulerEvenement.UseVisualStyleBackColor = false;
-            this.btnAnnulerEvenement.Click += new System.EventHandler(this.btnAnnulerEvenement_Click);
-            // 
-            // btnValiderEvenement
-            // 
-            this.btnValiderEvenement.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(180)))), ((int)(((byte)(255)))));
-            this.btnValiderEvenement.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnValiderEvenement.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnValiderEvenement.ForeColor = System.Drawing.Color.Black;
-            this.btnValiderEvenement.Location = new System.Drawing.Point(1006, 1020);
-            this.btnValiderEvenement.Name = "btnValiderEvenement";
-            this.btnValiderEvenement.Size = new System.Drawing.Size(220, 60);
-            this.btnValiderEvenement.TabIndex = 5;
-            this.btnValiderEvenement.Text = "Valider";
-            this.btnValiderEvenement.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.btnValiderEvenement.UseVisualStyleBackColor = false;
-            this.btnValiderEvenement.Click += new System.EventHandler(this.btnValiderEvenement_Click);
-            // 
-            // dtpEvenement
-            // 
-            this.dtpEvenement.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.dtpEvenement.Location = new System.Drawing.Point(349, 113);
-            this.dtpEvenement.Name = "dtpEvenement";
-            this.dtpEvenement.Size = new System.Drawing.Size(587, 53);
-            this.dtpEvenement.TabIndex = 1;
-            // 
-            // txtCommentaire
-            // 
-            this.txtCommentaire.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(30)))), ((int)(((byte)(45)))));
-            this.txtCommentaire.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtCommentaire.ForeColor = System.Drawing.Color.White;
-            this.txtCommentaire.Location = new System.Drawing.Point(349, 265);
-            this.txtCommentaire.Multiline = true;
-            this.txtCommentaire.Name = "txtCommentaire";
-            this.txtCommentaire.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.txtCommentaire.Size = new System.Drawing.Size(877, 683);
-            this.txtCommentaire.TabIndex = 3;
-            // 
-            // label16
-            // 
-            this.label16.AutoSize = true;
-            this.label16.Location = new System.Drawing.Point(44, 265);
-            this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(281, 46);
-            this.label16.TabIndex = 4;
-            this.label16.Text = "Commentaire :";
-            // 
-            // label18
-            // 
-            this.label18.AutoSize = true;
-            this.label18.Location = new System.Drawing.Point(44, 120);
-            this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(104, 46);
-            this.label18.TabIndex = 0;
-            this.label18.Text = "Date";
-            // 
             // visionMission
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
@@ -1131,9 +1131,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.picMission)).EndInit();
             this.grpJournal.ResumeLayout(false);
             this.grpJournal.PerformLayout();
-            this.grpNouveauContact.ResumeLayout(false);
-            this.grpNouveauContact.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.nudContact)).EndInit();
             this.grpEdition.ResumeLayout(false);
             this.grpEdition.PerformLayout();
             this.grpDepense.ResumeLayout(false);
@@ -1142,11 +1139,14 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvContacts)).EndInit();
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
+            this.grpNouveauContact.ResumeLayout(false);
+            this.grpNouveauContact.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nudContact)).EndInit();
+            this.grpEvenement.ResumeLayout(false);
+            this.grpEvenement.PerformLayout();
             this.grpNouvelleDepense.ResumeLayout(false);
             this.grpNouvelleDepense.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numDepense)).EndInit();
-            this.grpEvenement.ResumeLayout(false);
-            this.grpEvenement.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 

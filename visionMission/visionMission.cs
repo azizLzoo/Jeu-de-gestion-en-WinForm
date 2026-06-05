@@ -478,7 +478,7 @@ namespace ProjetStargate
         {
             RemplirCboTypeDepense(cboTypeDepense);
             grpEvenement.Visible = false;
-            grpContact.Visible = false;
+            grpNouveauContact.Visible = false;
             grpNouvelleDepense.Visible = true;
             grpNouvelleDepense.BringToFront();
             grpNouvelleDepense.Focus();
